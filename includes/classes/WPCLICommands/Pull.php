@@ -587,6 +587,8 @@ final class Pull extends WPCLICommand {
 	 * Gets the site mapping.
 	 *
 	 * @return array
+	 *
+	 * @throws SnapshotsException If a multisite snapshot has a site mapping entry without a blog_id.
 	 */
 	protected function get_site_mapping() : array {
 		$site_mapping     = [];
@@ -602,6 +604,8 @@ final class Pull extends WPCLICommand {
 			foreach ( $site_mapping_raw as $site ) {
 				if ( ! empty( $site['blog_id'] ) ) {
 					$site_mapping[ (int) $site['blog_id'] ] = $site;
+				} elseif ( ! empty( $this->get_meta()['multisite'] ) ) {
+					throw new SnapshotsException( 'Every site_mapping entry needs a blog_id for a multisite snapshot.' );
 				} else {
 					$site_mapping[] = $site;
 				}

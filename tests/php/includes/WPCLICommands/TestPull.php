@@ -719,10 +719,12 @@ class TestPull extends TestCase {
 			[
 				'old_url' => 'http://old-url.com',
 				'new_url' => 'http://new-url.com',
+				'blog_id' => 77,
 			],
 			[
 				'old_url' => 'http://old-url2.com',
 				'new_url' => 'http://new-url2.com',
+				'blog_id' => 99,
 			],
 		];
 
@@ -734,13 +736,40 @@ class TestPull extends TestCase {
 
 		$this->assertEquals(
 			[
-				$to_encode[0],
-				$to_encode[1],
+				77 => $to_encode[0],
+				99 => $to_encode[1],
 			],
 			$this->call_private_method( $this->command, 'get_site_mapping' )
 		);
 
 		unlink( $filename );
+	}
+
+	/** @covers ::get_site_mapping */
+	public function test_get_site_mapping_throws_for_multisite_entry_without_blog_id() {
+		$test_local_meta = [ 'contains_files' => true, 'contains_db' => true, 'multisite' => true ];
+
+		$this->mock_snapshot_meta( $test_local_meta );
+
+		$to_encode = [
+			[
+				'old_url' => 'http://old-url.com',
+				'new_url' => 'http://new-url.com',
+				'blog_id' => 77,
+			],
+			[
+				'old_url' => 'http://old-url2.com',
+				'new_url' => 'http://new-url2.com',
+			],
+		];
+
+		$this->command->set_assoc_arg( 'site_mapping', json_encode( $to_encode ) );
+		$this->command->set_assoc_arg( 'repository', '10up' );
+
+		$this->expectException( SnapshotsException::class );
+		$this->expectExceptionMessage( 'Every site_mapping entry needs a blog_id' );
+
+		$this->call_private_method( $this->command, 'get_site_mapping' );
 	}
 
 	/** @covers ::get_site_mapping */
