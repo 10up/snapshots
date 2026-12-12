@@ -12,6 +12,7 @@ use TenUp\Snapshots\Log\WPCLILogger;
 use TenUp\Snapshots\Snapshots;
 use TenUp\Snapshots\SnapshotsDirectory;
 use TenUp\Snapshots\Tests\Fixtures\PrivateAccess;
+use TenUp\Snapshots\Tests\Fixtures\WPCLIMock;
 use TenUp\Snapshots\Tests\Fixtures\WPCLIMocking;
 use TenUp\Snapshots\WordPress\Database;
 use TenUp\Snapshots\WPCLI\Prompt;
@@ -106,6 +107,84 @@ class TestSingleSiteURLReplacer extends TestCase {
 				],
 			]
 		);
+	}
+
+	/**
+	 * Search and replace logs a warning with the error text when the command fails.
+	 *
+	 * @covers ::run_search_and_replace
+	 */
+	public function test_run_search_and_replace_logs_warning_on_failure() {
+		$this->wpcli_mock = $this->get_runcommand_result_mock( 1, "Error: Couldn't find any tables matching" );
+
+		$this->call_private_method( $this->url_replacer, 'run_search_and_replace', [ 'http://search.com', 'http://replace.com', [ 'table1' ] ] );
+
+		$calls = $this->get_wp_cli_mock()->assertMethodCalled( 'line', 1 );
+
+		$this->assertStringContainsString( "Couldn't find any tables matching", $calls[0][0] );
+	}
+
+	/**
+	 * Search and replace does not log a warning when the command succeeds.
+	 *
+	 * @covers ::run_search_and_replace
+	 */
+	public function test_run_search_and_replace_does_not_log_on_success() {
+		$this->wpcli_mock = $this->get_runcommand_result_mock( 0, '' );
+
+		$this->call_private_method( $this->url_replacer, 'run_search_and_replace', [ 'http://search.com', 'http://replace.com', [ 'table1' ] ] );
+
+		$this->get_wp_cli_mock()->assertMethodCalled( 'line', 0 );
+	}
+
+	/**
+	 * Gets a WP-CLI mock whose runcommand returns a result.
+	 *
+	 * @param int    $return_code Return code.
+	 * @param string $stderr Error output.
+	 *
+	 * @return WPCLIMock
+	 */
+	private function get_runcommand_result_mock( int $return_code, string $stderr ) : WPCLIMock {
+		return new class( $this, $return_code, $stderr ) extends WPCLIMock {
+			/**
+			 * Result returned by runcommand.
+			 *
+			 * @var object
+			 */
+			public static $result;
+
+			/**
+			 * Constructor.
+			 *
+			 * @param object $test_case Test case.
+			 * @param int    $return_code Return code.
+			 * @param string $stderr Error output.
+			 */
+			public function __construct( $test_case, int $return_code, string $stderr ) {
+				parent::__construct( $test_case );
+
+				self::$result = (object) [
+					'stdout'      => '',
+					'stderr'      => $stderr,
+					'return_code' => $return_code,
+				];
+			}
+
+			/**
+			 * Records the call and returns the result for runcommand.
+			 *
+			 * @param string $name Method name.
+			 * @param array  $arguments Method arguments.
+			 *
+			 * @return mixed
+			 */
+			public static function __callStatic( $name, $arguments ) {
+				$return = parent::__callStatic( $name, $arguments );
+
+				return 'runcommand' === $name ? self::$result : $return;
+			}
+		};
 	}
 
 	/** @covers ::url_validator */

@@ -146,7 +146,7 @@ abstract class URLReplacer {
 		}
 
 		// Run search and replace.
-		wp_cli()::runcommand(
+		$result = wp_cli()::runcommand(
 			$command,
 			[
 				'launch'     => true,
@@ -154,6 +154,10 @@ abstract class URLReplacer {
 				'return'     => 'all',
 			]
 		);
+
+		if ( ! empty( $result->return_code ) ) {
+			$this->log( sprintf( 'Search and replace of %s with %s failed: %s', $search, $replace, trim( $result->stderr ) ), 'warning' );
+		}
 	}
 
 	/**
