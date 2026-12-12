@@ -423,7 +423,7 @@ The `create` command performs most of the same operations as `push`, but it does
 #### Command
 
 __wp snapshots create [--repository=\<repository\>] [--exclude=\<exclude\>] [--slug=\<slug\>] [--description=\<description\>] [--wp_version=\<wp_version\>] [--author_name=\<author_name\>]
-  [--author_email=\<author_email\>] [--exclude_uploads] [--small] [--include_files] [--include_db] [--format=\<format\>]__
+  [--author_email=\<author_email\>] [--exclude_uploads] [--small] [--include_files] [--include_db] [--scrub_config=\<scrub_config\>] [--format=\<format\>]__
 
 <details>
 <summary>Show Arguments</summary>
@@ -500,6 +500,9 @@ __wp snapshots create [--repository=\<repository\>] [--exclude=\<exclude\>] [--s
     ---
     default: text
     ---
+
+  [--scrub_config=<scrub_config>]
+    Path to a wp-scrubber JSON config file to run before the database dump. Note that this action will modify your local. Needs wp-scrubber 1.1 or newer.
 ```
 </details>
 
