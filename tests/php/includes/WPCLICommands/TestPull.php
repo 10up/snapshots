@@ -772,6 +772,29 @@ class TestPull extends TestCase {
 		$this->call_private_method( $this->command, 'get_site_mapping' );
 	}
 
+	/** @covers ::execute */
+	public function test_execute_checks_site_mapping_before_changing_the_database() {
+		$this->mock_snapshot_meta( [ 'multisite' => true ] );
+
+		$this->command->execute(
+			[ 'test-id' ],
+			[
+				'repository'    => '10up',
+				'include_db'    => true,
+				'include_files' => false,
+				'confirm'       => true,
+				'site_mapping'  => json_encode( [ [ 'home_url' => 'http://new-url.com' ] ] ),
+			]
+		);
+
+		$this->get_wp_cli_mock()->assertMethodCalled(
+			'error',
+			1,
+			[ [ 'Every site_mapping entry needs a blog_id for a multisite snapshot.' ] ]
+		);
+		$this->get_wp_cli_mock()->assertMethodCalled( 'runcommand', 0 );
+	}
+
 	/** @covers ::get_site_mapping */
 	public function test_get_site_mapping_with_single_site() {
 		$test_local_meta = [

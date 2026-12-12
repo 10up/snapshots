@@ -93,6 +93,10 @@ final class Pull extends WPCLICommand {
 				throw new SnapshotsException( 'You must include either the DB, the files, or both.' );
 			}
 
+			if ( $include_db ) {
+				$this->get_site_mapping();
+			}
+
 			if ( ! wp_cli()::get_flag_value( $this->get_assoc_args(), 'confirm' ) ) {
 				wp_cli()::confirm( 'Are you sure you want to pull this snapshot? This is a potentially destructive operation. Please run a backup first.' );
 			}
