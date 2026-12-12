@@ -7,6 +7,7 @@
 
 namespace TenUp\Snapshots\WPCLI;
 
+use TenUp\Snapshots\Exceptions\SnapshotsException;
 use TenUp\Snapshots\Exceptions\SnapshotsInputValidationException;
 use TenUp\Snapshots\Infrastructure\SharedService;
 
@@ -103,7 +104,7 @@ class Prompt implements SharedService {
 	 */
 	public function get_flag_or_prompt( array $assoc_args, string $flag, string $prompt, bool $default = true ) : bool {
 		if ( array_key_exists( $flag, $assoc_args ) ) {
-			return wp_cli()::get_flag_value( $assoc_args, $flag );
+			return filter_var( wp_cli()::get_flag_value( $assoc_args, $flag ), FILTER_VALIDATE_BOOLEAN );
 		}
 
 		/**
@@ -131,6 +132,8 @@ class Prompt implements SharedService {
 	 * @param string $default Default value.
 	 * @param ?mixed $validator Validator function.
 	 * @return string
+	 *
+	 * @throws SnapshotsException If there is no input to read.
 	 */
 	public function readline( string $prompt = '', $default = '', $validator = null ) : string {
 
@@ -142,6 +145,10 @@ class Prompt implements SharedService {
 		$readline = snapshots_apply_filters( 'snapshots_readline', 'readline' );
 
 		$result = $readline( $prompt );
+
+		if ( false === $result ) {
+			throw new SnapshotsException( 'A prompt has no input to read. Pass the missing flag or option instead.' );
+		}
 
 		if ( empty( trim( $result ) ) ) {
 			$result = $default;

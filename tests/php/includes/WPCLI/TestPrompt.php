@@ -223,6 +223,47 @@ class TestPrompt extends TestCase {
 
 		$this->assertEquals( true, $this->prompt->get_flag_or_prompt( $args, 'nonexistent_key', 'Prompt?', true ) );
 	}
+
+	/**
+	 * String flag values are read as booleans.
+	 *
+	 * @covers ::get_flag_or_prompt
+	 */
+	public function test_string_flag_values_are_read_as_booleans() {
+		$values = [
+			'false' => false,
+			'0'     => false,
+			'no'    => false,
+			'true'  => true,
+			'1'     => true,
+			'yes'   => true,
+		];
+
+		foreach ( $values as $value => $expected ) {
+			$args = [ 'include_files' => (string) $value ];
+
+			$this->assertSame( $expected, $this->prompt->get_flag_or_prompt( $args, 'include_files', 'Prompt?', true ), "Flag value $value was not read as expected." );
+		}
+	}
+
+	/**
+	 * A prompt with no input throws and names the prompt.
+	 *
+	 * @covers ::get_flag_or_prompt
+	 * @covers ::readline
+	 */
+	public function test_throws_when_prompt_has_no_input() {
+		$readline_mock = function() {
+			return function() {
+				return false;
+			};
+		};
+
+		add_filter( 'snapshots_readline', $readline_mock );
+
+		$this->expectException( SnapshotsException::class );
+		$this->expectExceptionMessage( 'A prompt has no input to read.' );
+
+		$this->prompt->get_flag_or_prompt( [], 'include_files', 'Include files?', true );
+	}
 }
-
-
