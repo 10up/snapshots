@@ -197,7 +197,7 @@ Pushing a snapshot will not replace older snapshots with the same name. Each tim
 #### Command
 
 __wp snapshots push [<snapshot_id>] [--repository=\<repository\>] [--exclude=\<exclude\>] [--slug=\<slug\>] [--description=\<description\>] [--wp_version=\<wp_version\>] [--author_name=\<author_name\>]
-  [--author_email=\<author_email\>] [--exclude_uploads] [--small] [--include_files] [--include_db]__
+  [--author_email=\<author_email\>] [--exclude_uploads] [--small] [--include_files] [--include_db] [--format=\<format\>]__
 
 <details>
 <summary>Show Arguments</summary>
@@ -271,6 +271,12 @@ __wp snapshots push [<snapshot_id>] [--repository=\<repository\>] [--exclude=\<e
     ---
     default: true
     ---
+
+  [--format=<format>]
+    Output format: text or json. With json, a JSON object is printed after the command finishes. Add --quiet to print only the JSON.
+    ---
+    default: text
+    ---
 ```
 </details>
 
@@ -283,7 +289,7 @@ After pulling, you can log in as admin with the user `snapshots`, password `pass
 #### Command
 
 __wp snapshots pull <snapshot_id> [--repository=\<repository\>] [--skip_table_search_replace=\<skip_table_search_replace\>] [--site_mapping=\<site_mapping\>] [--main_domain=\<main_domain\>]
-  [--confirm] [--confirm_wp_download] [--confirm_config_create] [--confirm_wp_version_change] [--confirm_ms_constant_update] [--overwrite_local_copy] [--include_files] [--include_db]__
+  [--confirm] [--confirm_wp_download] [--confirm_config_create] [--confirm_wp_version_change] [--confirm_ms_constant_update] [--overwrite_local_copy] [--include_files] [--include_db] [--format=\<format\>]__
 
 <details>
 <summary>Show Arguments</summary>
@@ -306,6 +312,12 @@ __wp snapshots pull <snapshot_id> [--repository=\<repository\>] [--skip_table_se
 
   [--main_domain=<main_domain>]
     Main domain for multisite snapshots.
+
+  [--format=<format>]
+    Output format: text or json. With json, a JSON object is printed after the command finishes. Add --quiet to print only the JSON.
+    ---
+    default: text
+    ---
 
   [--confirm]
     Confirm pull operation.
@@ -411,7 +423,7 @@ The `create` command performs most of the same operations as `push`, but it does
 #### Command
 
 __wp snapshots create [--repository=\<repository\>] [--exclude=\<exclude\>] [--slug=\<slug\>] [--description=\<description\>] [--wp_version=\<wp_version\>] [--author_name=\<author_name\>]
-  [--author_email=\<author_email\>] [--exclude_uploads] [--small] [--include_files] [--include_db]__
+  [--author_email=\<author_email\>] [--exclude_uploads] [--small] [--include_files] [--include_db] [--format=\<format\>]__
 
 <details>
 <summary>Show Arguments</summary>
@@ -481,6 +493,12 @@ __wp snapshots create [--repository=\<repository\>] [--exclude=\<exclude\>] [--s
     Include database in snapshot.
     ---
     default: true
+    ---
+
+  [--format=<format>]
+    Output format: text or json. With json, a JSON object is printed after the command finishes. Add --quiet to print only the JSON.
+    ---
+    default: text
     ---
 ```
 </details>

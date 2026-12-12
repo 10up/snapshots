@@ -68,6 +68,10 @@ class Create extends WPCLICommand {
 			$id = $this->run();
 
 			wp_cli()::success( $this->get_success_message( $id ) );
+
+			if ( 'json' === $this->get_assoc_arg( 'format' ) ) {
+				wp_cli()::line( wp_json_encode( $this->get_json_data( $id ) ) );
+			}
 		} catch ( Exception $e ) {
 			wp_cli()::error( $e->getMessage() );
 		}
@@ -181,6 +185,14 @@ class Create extends WPCLICommand {
 					'description' => 'Exclude vendor directory from snapshot.',
 					'optional'    => true,
 					'default'     => false,
+				],
+				[
+					'type'        => 'assoc',
+					'name'        => 'format',
+					'description' => 'Output format: text or json. With json, a JSON object is printed after the command finishes. Add --quiet to print only the JSON.',
+					'optional'    => true,
+					'default'     => 'text',
+					'options'     => [ 'text', 'json' ],
 				],
 			],
 			'when'      => 'after_wp_load',
@@ -332,6 +344,25 @@ class Create extends WPCLICommand {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Returns the data printed when the format is json.
+	 *
+	 * @param string $id The snapshot ID.
+	 *
+	 * @return array
+	 */
+	protected function get_json_data( string $id ) : array {
+		$meta = (array) $this->snapshot_meta->get_local( $id, $this->get_repository_name() );
+
+		return [
+			'id'             => $id,
+			'contains_db'    => ! empty( $meta['contains_db'] ),
+			'contains_files' => ! empty( $meta['contains_files'] ),
+			'db_size'        => $meta['db_size'] ?? 0,
+			'files_size'     => $meta['files_size'] ?? 0,
+		];
 	}
 
 	/**

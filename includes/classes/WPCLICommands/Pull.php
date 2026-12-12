@@ -111,6 +111,17 @@ final class Pull extends WPCLICommand {
 			}
 
 			$this->log( 'Admin login: username - "snapshots", password - "password"', 'success' );
+
+			if ( 'json' === $this->get_assoc_arg( 'format' ) ) {
+				wp_cli()::line(
+					wp_json_encode(
+						[
+							'id'       => $this->get_id(),
+							'home_url' => $this->new_home_url,
+						]
+					)
+				);
+			}
 		} catch ( Exception $e ) {
 			wp_cli()::error( $e->getMessage() );
 		}
@@ -220,6 +231,14 @@ final class Pull extends WPCLICommand {
 					'name'        => 'main_domain',
 					'description' => 'Main domain for multisite snapshots.',
 					'optional'    => true,
+				],
+				[
+					'type'        => 'assoc',
+					'name'        => 'format',
+					'description' => 'Output format: text or json. With json, a JSON object is printed after the command finishes. Add --quiet to print only the JSON.',
+					'optional'    => true,
+					'default'     => 'text',
+					'options'     => [ 'text', 'json' ],
 				],
 			],
 			'when'      => 'after_wp_load',

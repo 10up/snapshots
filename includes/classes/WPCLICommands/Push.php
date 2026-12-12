@@ -66,6 +66,17 @@ final class Push extends Create {
 	}
 
 	/**
+	 * Returns the data printed when the format is json.
+	 *
+	 * @param string $id The snapshot ID.
+	 *
+	 * @return array
+	 */
+	protected function get_json_data( string $id ) : array {
+		return [ 'id' => $id ];
+	}
+
+	/**
 	 * Returns the success message.
 	 *
 	 * @param string $id The snapshot ID.
