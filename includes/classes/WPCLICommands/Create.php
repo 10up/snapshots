@@ -189,7 +189,7 @@ class Create extends WPCLICommand {
 				[
 					'type'        => 'assoc',
 					'name'        => 'format',
-					'description' => 'Output format: text or json. With json, a JSON object is printed after the command finishes. Add --quiet to print only the JSON.',
+					'description' => 'Output format: text or json. With json, the last line of output is a JSON object.',
 					'optional'    => true,
 					'default'     => 'text',
 					'options'     => [ 'text', 'json' ],

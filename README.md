@@ -273,7 +273,7 @@ __wp snapshots push [<snapshot_id>] [--repository=\<repository\>] [--exclude=\<e
     ---
 
   [--format=<format>]
-    Output format: text or json. With json, a JSON object is printed after the command finishes. Add --quiet to print only the JSON.
+    Output format: text or json. With json, the last line of output is a JSON object.
     ---
     default: text
     ---
@@ -314,7 +314,7 @@ __wp snapshots pull <snapshot_id> [--repository=\<repository\>] [--skip_table_se
     Main domain for multisite snapshots.
 
   [--format=<format>]
-    Output format: text or json. With json, a JSON object is printed after the command finishes. Add --quiet to print only the JSON.
+    Output format: text or json. With json, the last line of output is a JSON object.
     ---
     default: text
     ---
@@ -496,7 +496,7 @@ __wp snapshots create [--repository=\<repository\>] [--exclude=\<exclude\>] [--s
     ---
 
   [--format=<format>]
-    Output format: text or json. With json, a JSON object is printed after the command finishes. Add --quiet to print only the JSON.
+    Output format: text or json. With json, the last line of output is a JSON object.
     ---
     default: text
     ---
