@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d385078f46c56916d2006fa7be321e37",
+    "content-hash": "adb744dc3bbd0c06aa045d763e6aa351",
     "packages": [
         {
             "name": "10up/wp-scrubber",
@@ -998,7 +998,7 @@
     "packages-dev": [
         {
             "name": "10up/phpcs-composer",
-            "version": "dev-master",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/10up/phpcs-composer.git",
@@ -1017,7 +1017,6 @@
                 "squizlabs/php_codesniffer": "3.7.1",
                 "wp-coding-standards/wpcs": "*"
             },
-            "default-branch": true,
             "type": "phpcodesniffer-standard",
             "notification-url": "https://packagist.org/downloads/",
             "license": [
@@ -1031,7 +1030,7 @@
             ],
             "support": {
                 "issues": "https://github.com/10up/phpcs-composer/issues",
-                "source": "https://github.com/10up/phpcs-composer/tree/master"
+                "source": "https://github.com/10up/phpcs-composer/tree/2.0.0"
             },
             "time": "2023-05-10T22:44:49+00:00"
         },
@@ -4116,7 +4115,6 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
-        "10up/phpcs-composer": 20,
         "civicrm/composer-downloads-plugin": 20,
         "jc21/clitable": 20,
         "wordpress/wordpress-develop": 20

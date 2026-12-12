@@ -31,7 +31,7 @@
     "10up/wp-scrubber": "^1.0.0"
   },
   "require-dev": {
-    "10up/phpcs-composer": "dev-master",
+    "10up/phpcs-composer": "^2.0.0",
     "yoast/wp-test-utils": "^1.1",
     "wp-cli/wp-cli": "^2.8.1",
     "civicrm/composer-downloads-plugin": "dev-master",
@@ -60,7 +60,7 @@
       "phpstan": {
         "path": "vendor/bin/phpstan",
         "type": "phar",
-        "url": "https://github.com/phpstan/phpstan/releases/latest/download/phpstan.phar"
+        "url": "https://github.com/phpstan/phpstan/releases/download/2.4.0/phpstan.phar"
       }
     }
   },
