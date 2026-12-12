@@ -9,6 +9,7 @@ namespace TenUp\Snapshots\Tests\Commands;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use TenUp\Snapshots\Exceptions\SnapshotsException;
+use TenUp\Snapshots\SnapshotsDirectory;
 use TenUp\Snapshots\Snapshots;
 use TenUp\Snapshots\Snapshots\FileZipper;
 use TenUp\Snapshots\Snapshots\SnapshotMeta;
@@ -356,6 +357,25 @@ class TestCreate extends TestCase {
 		$this->expectExceptionMessage( 'The --scrub_config option needs wp-scrubber 1.1 or newer.' );
 
 		$this->command->create( [ 'contains_db' => true, 'contains_files' => false, 'scrub_config' => 'scrub.json' ], 'test-id' );
+	}
+
+	/**
+	 * @covers ::run
+	 * @covers ::load_scrub_config
+	 */
+	public function test_run_checks_scrub_config_before_creating_the_directory() {
+		$mock_filesystem = $this->createMock( SnapshotsDirectory::class );
+		$mock_filesystem->expects( $this->never() )->method( 'create_directory' );
+
+		$this->set_private_property( $this->command, 'snapshots_filesystem', $mock_filesystem );
+
+		$this->command->set_assoc_arg( 'include_db', true );
+		$this->command->set_assoc_arg( 'include_files', false );
+		$this->command->set_assoc_arg( 'scrub_config', '/missing/scrub.json' );
+
+		$this->expectException( SnapshotsException::class );
+
+		$this->command->run();
 	}
 
 	/**
