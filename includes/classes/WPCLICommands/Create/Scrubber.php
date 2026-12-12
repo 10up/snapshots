@@ -54,6 +54,7 @@ class Scrubber implements SharedService {
 		$allowed_domains = [
 			'get10up.com',
 			'10up.com',
+			'fueled.com',
 		];
 
 		scrub_users( $allowed_domains, [], [ $this, 'log' ], false );
