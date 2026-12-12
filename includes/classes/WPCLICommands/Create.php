@@ -224,9 +224,15 @@ class Create extends WPCLICommand {
 			throw new SnapshotsException( 'You must include either the database or files in the snapshot.' );
 		}
 
+		$args = $this->get_create_args( $contains_db, $contains_files );
+
+		if ( $contains_db && ! empty( $args['scrub_config'] ) ) {
+			$this->load_scrub_config( $args['scrub_config'] );
+		}
+
 		$id = md5( time() . wp_rand() );
 		$this->snapshots_filesystem->create_directory( $id );
-		return $this->create( $this->get_create_args( $contains_db, $contains_files ), $id );
+		return $this->create( $args, $id );
 	}
 
 	/**
@@ -284,15 +290,15 @@ class Create extends WPCLICommand {
 	}
 
 	/**
-	 * Runs a wp-scrubber JSON config against the local database.
+	 * Loads and validates a wp-scrubber JSON config.
 	 *
 	 * @param string $file Path to the config file.
 	 *
-	 * @return string SHA-256 hash of the config file contents.
+	 * @return array The config object and the file contents.
 	 *
 	 * @throws SnapshotsException If the config cannot be loaded or is invalid.
 	 */
-	protected function scrub_with_config( string $file ) : string {
+	protected function load_scrub_config( string $file ) : array {
 		if ( ! class_exists( JSONValidation::class ) || ! class_exists( JSONScrubber::class ) ) {
 			throw new SnapshotsException( 'The --scrub_config option needs wp-scrubber 1.1 or newer.' );
 		}
@@ -313,6 +319,21 @@ class Create extends WPCLICommand {
 		if ( ! empty( $errors ) ) {
 			throw new SnapshotsException( 'Errors found in scrub config: ' . implode( ' ', $errors ) );
 		}
+
+		return [ $config, $contents ];
+	}
+
+	/**
+	 * Runs a wp-scrubber JSON config against the local database.
+	 *
+	 * @param string $file Path to the config file.
+	 *
+	 * @return string SHA-256 hash of the config file contents.
+	 *
+	 * @throws SnapshotsException If the config cannot be loaded or is invalid.
+	 */
+	protected function scrub_with_config( string $file ) : string {
+		list( $config, $contents ) = $this->load_scrub_config( $file );
 
 		$this->log( 'Scrubbing database...' );
 
