@@ -179,6 +179,31 @@ class TestWPCLIDBExport extends TestCase {
 	}
 
 	/**
+	 * @covers ::run_command
+	 */
+	public function test_dump_skips_tables_of_sites_that_do_not_exist() {
+		global $wpdb;
+
+		$wpdb->query( "CREATE TABLE IF NOT EXISTS {$wpdb->base_prefix}99_users LIKE {$wpdb->users}" );
+		$wpdb->query( "CREATE TABLE IF NOT EXISTS {$wpdb->base_prefix}2fa_test (id INT)" );
+
+		$this->set_private_property( $this->wpcli_dumper, 'trimmer', $this->createMock( Trimmer::class ) );
+		$this->set_private_property( $this->wpcli_dumper, 'scrubber', $this->createMock( Scrubber::class ) );
+
+		$this->create_file( $this->get_directory_path() . '/test-id/data.sql' );
+		$this->create_file( $this->get_directory_path() . '/test-id/data-empty.sql' );
+
+		$this->wpcli_dumper->dump( 'test-id', [] );
+
+		$wpdb->query( "DROP TABLE {$wpdb->base_prefix}99_users, {$wpdb->base_prefix}2fa_test" );
+
+		$command = $this->get_wp_cli_mock()->get_wpcli_mock_calls( 'runcommand' )[0][0];
+
+		$this->assertStringNotContainsString( 'wp_99_users', $command );
+		$this->assertStringContainsString( 'wp_2fa_test,', $command );
+	}
+
+	/**
 	 * Creates a test sql file.
 	 *
 	 * @param string $file_path File path.
