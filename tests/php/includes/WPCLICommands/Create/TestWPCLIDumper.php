@@ -135,6 +135,48 @@ class TestWPCLIDBExport extends TestCase {
 	}
 
 	/**
+	 * @covers ::run_command
+	 */
+	public function test_dump_exports_subsite_comments_signups_and_registration_log_without_rows() {
+		global $wpdb;
+
+		if ( ! is_multisite() ) {
+			$this->markTestSkipped( 'Multisite only.' );
+		}
+
+		$wpdb->query( "CREATE TABLE IF NOT EXISTS {$wpdb->base_prefix}2_comments LIKE {$wpdb->comments}" );
+		$wpdb->query( "CREATE TABLE IF NOT EXISTS {$wpdb->base_prefix}2_commentmeta LIKE {$wpdb->commentmeta}" );
+
+		$this->set_private_property( $this->wpcli_dumper, 'trimmer', $this->createMock( Trimmer::class ) );
+		$this->set_private_property( $this->wpcli_dumper, 'scrubber', $this->createMock( Scrubber::class ) );
+
+		$this->create_file( $this->get_directory_path() . '/test-id/data.sql' );
+		$this->create_file( $this->get_directory_path() . '/test-id/data-empty.sql' );
+
+		$this->wpcli_dumper->dump( 'test-id', [] );
+
+		$wpdb->query( "DROP TABLE {$wpdb->base_prefix}2_comments, {$wpdb->base_prefix}2_commentmeta" );
+
+		$calls = $this->get_wp_cli_mock()->assertMethodCalled(
+			'runcommand',
+			2,
+			[
+				1 => [
+					'db export ' . $this->get_directory_path() . '/test-id/data-empty.sql --no-data=true --tables=wp_2_commentmeta,wp_2_comments,wp_registration_log,wp_signups',
+					[
+						'launch'     => true,
+						'return'     => 'all',
+						'exit_error' => false,
+					],
+				],
+			]
+		);
+
+		$this->assertStringNotContainsString( 'wp_2_comments', $calls[0][0] );
+		$this->assertFalse( file_exists( $this->get_directory_path() . '/test-id/data-empty.sql' ) );
+	}
+
+	/**
 	 * Creates a test sql file.
 	 *
 	 * @param string $file_path File path.
