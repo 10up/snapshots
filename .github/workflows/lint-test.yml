@@ -143,3 +143,23 @@ jobs:
       - name: Run PHPUnit
         run: npm run test:php
 
+  package_install:
+    name: WP-CLI Package Install
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Set PHP version
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: wp-cli
+          coverage: none
+
+      - name: Install package
+        run: wp package install "$GITHUB_WORKSPACE"
+
+      - name: Check command is registered
+        run: wp help snapshots
