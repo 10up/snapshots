@@ -16,11 +16,11 @@
       "type": "package",
       "package": {
         "name": "wordpress/wordpress-develop",
-        "version": "dev-trunk",
+        "version": "7.2.0",
         "source": {
           "type": "git",
           "url": "https://github.com/WordPress/wordpress-develop",
-          "reference": "trunk"
+          "reference": "7.2.0"
         }
       }
     }
@@ -38,7 +38,7 @@
     "php-stubs/wordpress-stubs": "^6.1",
     "php-stubs/wordpress-tests-stubs": "^6.1",
     "php": ">=7.3",
-    "wordpress/wordpress-develop": "dev-trunk"
+    "wordpress/wordpress-develop": "7.2.0"
   },
   "scripts": {
     "lint": "phpcs .",
