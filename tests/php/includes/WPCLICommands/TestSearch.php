@@ -26,7 +26,9 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 class TestSearch extends TestCase {
 
-	use PrivateAccess, WPCLIMocking, CommandTests;
+	use PrivateAccess;
+	use WPCLIMocking;
+	use CommandTests;
 
 	/**
 	 * Search instance.

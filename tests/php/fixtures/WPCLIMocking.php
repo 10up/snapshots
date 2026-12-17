@@ -75,4 +75,3 @@ trait WPCLIMocking {
 		return $this->wpcli_mock;
 	}
 }
-

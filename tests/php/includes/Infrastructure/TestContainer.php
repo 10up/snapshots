@@ -36,7 +36,8 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 class TestContainer extends TestCase {
 
-	use PrivateAccess, WPCLIMocking;
+	use PrivateAccess;
+	use WPCLIMocking;
 
 	/**
 	 * Container instance.

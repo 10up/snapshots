@@ -23,7 +23,9 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 class TestPush extends TestCase {
 
-	use PrivateAccess, WPCLIMocking, CommandTests;
+	use PrivateAccess;
+	use WPCLIMocking;
+	use CommandTests;
 
 	/**
 	 * Push instance.
@@ -41,7 +43,6 @@ class TestPush extends TestCase {
 		$this->command = ( new Snapshots() )->get_instance( Push::class );
 
 		$this->set_up_wp_cli_mock();
-
 	}
 
 	/**

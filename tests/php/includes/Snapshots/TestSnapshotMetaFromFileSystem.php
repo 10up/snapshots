@@ -26,7 +26,8 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 class TestSnapshotMetaFromFileSystem extends TestCase {
 
-	use PrivateAccess, DirectoryFiltering;
+	use PrivateAccess;
+	use DirectoryFiltering;
 
 	/**
 	 * Test instance

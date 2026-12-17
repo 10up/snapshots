@@ -12,4 +12,4 @@ namespace TenUp\Snapshots\Infrastructure;
  *
  * @package TenUp\Snapshots
  */
-interface SharedService extends Service {};
+interface SharedService extends Service {}

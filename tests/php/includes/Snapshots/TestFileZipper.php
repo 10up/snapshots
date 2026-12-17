@@ -25,7 +25,8 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 class TestFileZipper extends TestCase {
 
-	use PrivateAccess, DirectoryFiltering;
+	use PrivateAccess;
+	use DirectoryFiltering;
 
 	/**
 	 * FileSystem instance.
@@ -484,6 +485,4 @@ class TestFileZipper extends TestCase {
 
 		return $path;
 	}
-
-
 }

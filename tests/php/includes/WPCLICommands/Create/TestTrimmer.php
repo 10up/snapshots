@@ -22,7 +22,8 @@ use Yoast\WPTestUtils\WPIntegration\TestCase;
  */
 class TestTrimmer extends TestCase {
 
-	use PrivateAccess, WPCLIMocking;
+	use PrivateAccess;
+	use WPCLIMocking;
 
 	/**
 	 * Test instance
@@ -165,6 +166,5 @@ class TestTrimmer extends TestCase {
 				]
 			)
 		);
-
 	}
 }

@@ -33,7 +33,10 @@ use function TenUp\Snapshots\Utils\snapshots_wp_content_dir;
  */
 class TestPull extends TestCase {
 
-	use PrivateAccess, WPCLIMocking, CommandTests, DirectoryFiltering;
+	use PrivateAccess;
+	use WPCLIMocking;
+	use CommandTests;
+	use DirectoryFiltering;
 
 	/**
 	 * Pull instance.

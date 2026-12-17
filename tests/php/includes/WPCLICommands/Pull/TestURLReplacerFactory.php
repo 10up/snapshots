@@ -75,6 +75,5 @@ class TestURLReplacerFactory extends TestCase {
 			[],
 			[]
 		);
-
 	}
 }

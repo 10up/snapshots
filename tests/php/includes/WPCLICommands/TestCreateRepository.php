@@ -25,7 +25,9 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 class TestCreateRepository extends TestCase {
 
-	use PrivateAccess, WPCLIMocking, CommandTests;
+	use PrivateAccess;
+	use WPCLIMocking;
+	use CommandTests;
 
 	/**
 	 * CreateRepository instance.
@@ -125,5 +127,4 @@ class TestCreateRepository extends TestCase {
 		// Check success message.
 		$this->get_wp_cli_mock()->assertMethodCalled( 'success', 1, [ [ 'Repository created.' ] ] );
 	}
-
 }

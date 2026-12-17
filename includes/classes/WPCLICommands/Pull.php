@@ -462,7 +462,6 @@ final class Pull extends WPCLICommand {
 		$this->filesystem->get_wp_filesystem()->delete( $this->snapshots_filesystem->get_file_path( 'data.sql', $this->get_id() ) );
 
 		$this->log( 'Database imported.', 'success' );
-
 	}
 
 	/**
@@ -600,10 +599,8 @@ final class Pull extends WPCLICommand {
 		if ( is_wp_error( $user_id ) ) {
 			$this->log( 'There was an error creating the snapshots user.', 'error' );
 			$this->log( $user_id->get_error_message(), 'error' );
-		} else {
-			if ( $multisite && function_exists( 'grant_super_admin' ) ) {
+		} elseif ( $multisite && function_exists( 'grant_super_admin' ) ) {
 				grant_super_admin( $user_id );
-			}
 		}
 	}
 

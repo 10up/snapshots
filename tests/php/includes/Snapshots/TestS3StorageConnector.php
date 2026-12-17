@@ -25,7 +25,8 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 class TestS3StorageConnector extends TestCase {
 
-	use PrivateAccess, DirectoryFiltering;
+	use PrivateAccess;
+	use DirectoryFiltering;
 
 	/**
 	 * S3StorageConnector instance.
@@ -222,7 +223,6 @@ class TestS3StorageConnector extends TestCase {
 				'role_arn'   => '',
 			]
 		);
-
 	}
 
 	/** @covers ::get_client */

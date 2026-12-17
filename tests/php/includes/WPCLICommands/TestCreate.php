@@ -27,7 +27,9 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 class TestCreate extends TestCase {
 
-	use PrivateAccess, WPCLIMocking, CommandTests;
+	use PrivateAccess;
+	use WPCLIMocking;
+	use CommandTests;
 
 	/**
 	 * Create instance.
@@ -45,7 +47,6 @@ class TestCreate extends TestCase {
 		$this->command = ( new Snapshots() )->get_instance( Create::class );
 
 		$this->set_up_wp_cli_mock();
-
 	}
 
 	/**

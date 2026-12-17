@@ -310,10 +310,10 @@ class Create extends WPCLICommand {
 					'prompt' => 'Snapshot Description (e.g. Local environment)',
 				]
 			),
-			'exclude_uploads'      => ! ! wp_cli()::get_flag_value( $this->get_assoc_args(), 'exclude_uploads' ),
-			'exclude_vendor'       => ! ! wp_cli()::get_flag_value( $this->get_assoc_args(), 'exclude_vendor' ),
+			'exclude_uploads'      => (bool) wp_cli()::get_flag_value( $this->get_assoc_args(), 'exclude_uploads' ),
+			'exclude_vendor'       => (bool) wp_cli()::get_flag_value( $this->get_assoc_args(), 'exclude_vendor' ),
 			'excludes'             => array_filter( array_map( 'trim', explode( ',', $this->get_assoc_arg( 'exclude' ) ) ) ),
-			'include_node_modules' => ! ! wp_cli()::get_flag_value( $this->get_assoc_args(), 'include_node_modules' ),
+			'include_node_modules' => (bool) wp_cli()::get_flag_value( $this->get_assoc_args(), 'include_node_modules' ),
 			'project'              => $this->get_assoc_arg(
 				'slug',
 				[
