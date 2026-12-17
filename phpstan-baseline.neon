@@ -1,0 +1,2875 @@
+parameters:
+	ignoreErrors:
+		-
+			rawMessage: 'Argument of an invalid type array<string, array<string, array|int|string|false>>|false supplied for foreach, only iterables are supported.'
+			identifier: foreach.nonIterable
+			count: 1
+			path: includes/classes/FileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\FileSystem::delete_directory_contents() has parameter $excluded_files with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/FileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\FileSystem::get_wp_filesystem() should return WP_Filesystem_Base but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/FileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\FileSystem::unzip_file() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/FileSystem.php
+
+		-
+			rawMessage: 'Parameter #1 $haystack of function strpos expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/FileSystem.php
+
+		-
+			rawMessage: 'Parameter #2 $needle of function strpos expects string, mixed given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/FileSystem.php
+
+		-
+			rawMessage: 'Cannot call static method is_needed() on string|null.'
+			identifier: staticMethod.nonObject
+			count: 1
+			path: includes/classes/Infrastructure/Container.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Infrastructure\Container::get_concrete_service_name() should return string but returns string|null.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/Infrastructure/Container.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Infrastructure\Container::get_dependency_instances_from_constructor() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Infrastructure/Container.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Infrastructure\Container::get_instance_from_parameter() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Infrastructure/Container.php
+
+		-
+			rawMessage: 'Parameter #1 $class of method TenUp\Snapshots\Infrastructure\Container::get_instance() expects string, string|null given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/Infrastructure/Container.php
+
+		-
+			rawMessage: 'Parameter #1 $constructor of method TenUp\Snapshots\Infrastructure\Container::get_dependency_instances_from_constructor() expects ReflectionMethod, ReflectionMethod|null given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/Infrastructure/Container.php
+
+		-
+			rawMessage: 'Parameter #1 $objectOrClass of class ReflectionClass constructor expects class-string<T of object>|T of object, string given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/Infrastructure/Container.php
+
+		-
+			rawMessage: 'Parameter #1 $object_or_class of function class_implements expects object|string, string|null given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/Infrastructure/Container.php
+
+		-
+			rawMessage: 'Parameter #1 $object_or_class of function is_a expects object|string, ReflectionType|null given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/Infrastructure/Container.php
+
+		-
+			rawMessage: 'Parameter #2 $haystack of function in_array expects array, array<string, class-string>|false given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/Infrastructure/Container.php
+
+		-
+			rawMessage: 'Property TenUp\Snapshots\Infrastructure\Container::$shared_instances (array<TenUp\Snapshots\Infrastructure\Module|TenUp\Snapshots\Infrastructure\Service>) does not accept array<object>.'
+			identifier: assign.propertyType
+			count: 1
+			path: includes/classes/Infrastructure/Container.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Log\LoggerInterface::log() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Log/LoggerInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsDirectory::log() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Log/Logging.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsDirectory::set_logger() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Log/Logging.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\Scrubber::log() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Log/Logging.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\Scrubber::set_logger() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Log/Logging.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\Trimmer::log() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Log/Logging.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\Trimmer::set_logger() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Log/Logging.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\WPCLIDBExport::log() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Log/Logging.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\WPCLIDBExport::set_logger() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Log/Logging.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\URLReplacer::log() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Log/Logging.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\URLReplacer::set_logger() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Log/Logging.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\URLReplacerFactory::log() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Log/Logging.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\URLReplacerFactory::set_logger() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Log/Logging.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::log() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Log/Logging.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::set_logger() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Log/Logging.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::colorize().'
+			identifier: staticMethod.notFound
+			count: 4
+			path: includes/classes/Log/WPCLILogger.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::line().'
+			identifier: staticMethod.notFound
+			count: 4
+			path: includes/classes/Log/WPCLILogger.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Log\WPCLILogger::log() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Log/WPCLILogger.php
+
+		-
+			rawMessage: Binary operation "-" between int and mixed results in an error.
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/ProgressBar/WPCLIProgressBar.php
+
+		-
+			rawMessage: Cannot access offset 'bar' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 4
+			path: includes/classes/ProgressBar/WPCLIProgressBar.php
+
+		-
+			rawMessage: Cannot access offset 'progress' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 3
+			path: includes/classes/ProgressBar/WPCLIProgressBar.php
+
+		-
+			rawMessage: 'Cannot call method finish() on mixed.'
+			identifier: method.nonObject
+			count: 1
+			path: includes/classes/ProgressBar/WPCLIProgressBar.php
+
+		-
+			rawMessage: 'Cannot call method tick() on mixed.'
+			identifier: method.nonObject
+			count: 1
+			path: includes/classes/ProgressBar/WPCLIProgressBar.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\ProgressBar\WPCLIProgressBar::create_progress_bar() should return cli\progress\Bar but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/ProgressBar/WPCLIProgressBar.php
+
+		-
+			rawMessage: Property TenUp\Snapshots\ProgressBar\WPCLIProgressBar::$progress_bars type has no value type specified in iterable type array.
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/ProgressBar/WPCLIProgressBar.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots::get_modules() should return array<string> but returns array<mixed, mixed>.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/Snapshots.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots::get_services() should return array<string> but returns array<mixed, mixed>.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/Snapshots.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DBConnectorInterface::create_tables() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Snapshots/DBConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DBConnectorInterface::create_tables() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DBConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DBConnectorInterface::delete_snapshot() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DBConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DBConnectorInterface::get_snapshot() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DBConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DBConnectorInterface::insert_snapshot() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DBConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DBConnectorInterface::insert_snapshot() has parameter $meta with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DBConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DBConnectorInterface::search() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DBConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DBConnectorInterface::search() has parameter $query with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DBConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DBConnectorInterface::search() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DBConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DBExportInterface::dump() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DBExportInterface.php
+
+		-
+			rawMessage: Binary operation "." between 'wpsnapshots-' and mixed results in an error.
+			identifier: binaryOp.invalid
+			count: 5
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: Cannot access offset 'error' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DynamoDBConnector::assume_role() has parameter $connection_parameters with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DynamoDBConnector::create_tables() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DynamoDBConnector::create_tables() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DynamoDBConnector::delete_snapshot() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DynamoDBConnector::get_client() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DynamoDBConnector::get_snapshot() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DynamoDBConnector::insert_snapshot() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DynamoDBConnector::insert_snapshot() has parameter $meta with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DynamoDBConnector::search() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DynamoDBConnector::search() has parameter $query with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\DynamoDBConnector::search() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Parameter #1 $data of method Aws\DynamoDb\Marshaler::unmarshalItem() expects array, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Parameter #1 $json of method Aws\DynamoDb\Marshaler::marshalJson() expects string, string|false given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Parameter #1 $string of function strtolower expects string, mixed given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Parameter #2 ...$values of function sprintf expects bool|float|int|string|null, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Argument of an invalid type mixed supplied for foreach, only iterables are supported.'
+			identifier: foreach.nonIterable
+			count: 1
+			path: includes/classes/Snapshots/FileZipper.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\FileZipper::zip_files() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/FileZipper.php
+
+		-
+			rawMessage: 'Parameter #1 $string of function trim expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/Snapshots/FileZipper.php
+
+		-
+			rawMessage: 'Argument of an invalid type mixed supplied for foreach, only iterables are supported.'
+			identifier: foreach.nonIterable
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: Binary operation "." between mixed and '/' results in an error.
+			identifier: binaryOp.invalid
+			count: 6
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: Binary operation "." between mixed and '_' results in an error.
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: Binary operation "." between non-falsy-string and mixed results in an error.
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: Cannot access offset 'Name' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: Cannot access offset 'contains_db' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: Cannot access offset 'contains_files' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: Cannot access offset 'project' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 4
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: Cannot cast mixed to int.
+			identifier: cast.int
+			count: 4
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\S3StorageConnector::assume_role() has parameter $connection_parameters with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\S3StorageConnector::create_bucket() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\S3StorageConnector::create_bucket() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\S3StorageConnector::delete_snapshot() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\S3StorageConnector::download_snapshot() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\S3StorageConnector::download_snapshot() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\S3StorageConnector::download_snapshot() has parameter $snapshot_meta with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\S3StorageConnector::get_client() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\S3StorageConnector::put_snapshot() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\S3StorageConnector::test() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\S3StorageConnector::test() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Parameter #1 $repository of method TenUp\Snapshots\Snapshots\S3StorageConnector::get_bucket_name() expects string, mixed given.'
+			identifier: argument.type
+			count: 9
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Parameter #1 $size of method TenUp\Snapshots\Snapshots\S3StorageConnector::format_bytes() expects int, int<0, max>|false given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Parameter #1 $size of method TenUp\Snapshots\Snapshots\S3StorageConnector::format_bytes() expects int, mixed given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Parameter #1 $string of function base64_encode expects string, string|false given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Parameter #2 $repository of method TenUp\Snapshots\Snapshots\SnapshotMetaInterface::get_local() expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Parameter #2 ...$values of function sprintf expects bool|float|int|string|null, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Parameter #3 $size of method TenUp\Snapshots\ProgressBar\ProgressBarInterface::create_progress_bar() expects float, int<0, max>|false given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Parameter #3 $size of method TenUp\Snapshots\ProgressBar\ProgressBarInterface::create_progress_bar() expects float, mixed given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: Cannot access offset 'contains_db' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: includes/classes/Snapshots/SnapshotMeta.php
+
+		-
+			rawMessage: Cannot access offset 'contains_files' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: includes/classes/Snapshots/SnapshotMeta.php
+
+		-
+			rawMessage: Cannot access offset 'repository' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMeta.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\SnapshotMeta::get_remote() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMeta.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\SnapshotMeta::get_remote() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMeta.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\SnapshotMeta::get_remote() should return array but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMeta.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\SnapshotMeta::save_local() has parameter $meta with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMeta.php
+
+		-
+			rawMessage: 'Argument of an invalid type array|int supplied for foreach, only iterables are supported.'
+			identifier: foreach.nonIterable
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMetaFromFileSystem.php
+
+		-
+			rawMessage: Cannot access offset 'contains_db' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 3
+			path: includes/classes/Snapshots/SnapshotMetaFromFileSystem.php
+
+		-
+			rawMessage: Cannot access offset 'contains_files' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 3
+			path: includes/classes/Snapshots/SnapshotMetaFromFileSystem.php
+
+		-
+			rawMessage: Cannot access offset 'repository' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMetaFromFileSystem.php
+
+		-
+			rawMessage: Cannot access property $blog_id on mixed.
+			identifier: property.nonObject
+			count: 4
+			path: includes/classes/Snapshots/SnapshotMetaFromFileSystem.php
+
+		-
+			rawMessage: Cannot access property $domain on mixed.
+			identifier: property.nonObject
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMetaFromFileSystem.php
+
+		-
+			rawMessage: Cannot access property $path on mixed.
+			identifier: property.nonObject
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMetaFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\SnapshotMetaFromFileSystem::__construct() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMetaFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\SnapshotMetaFromFileSystem::generate() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMetaFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\SnapshotMetaFromFileSystem::save_local() has parameter $meta with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMetaFromFileSystem.php
+
+		-
+			rawMessage: 'Parameter #1 $blog_id of method TenUp\Snapshots\WordPress\Database::get_blog_prefix() expects int|null, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMetaFromFileSystem.php
+
+		-
+			rawMessage: 'Parameter #1 $id of function get_blog_option expects int, mixed given.'
+			identifier: argument.type
+			count: 3
+			path: includes/classes/Snapshots/SnapshotMetaFromFileSystem.php
+
+		-
+			rawMessage: 'Parameter #2 $contents of method TenUp\Snapshots\SnapshotsDirectory::update_file_contents() expects string, string|false given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMetaFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\SnapshotMetaInterface::generate() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMetaInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\SnapshotMetaInterface::get_remote() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMetaInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\SnapshotMetaInterface::get_remote() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMetaInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\SnapshotMetaInterface::save_local() has parameter $meta with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/SnapshotMetaInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\StorageConnectorInterface::create_bucket() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Snapshots/StorageConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\StorageConnectorInterface::create_bucket() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/StorageConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\StorageConnectorInterface::delete_snapshot() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/StorageConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\StorageConnectorInterface::download_snapshot() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Snapshots/StorageConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\StorageConnectorInterface::download_snapshot() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/StorageConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\StorageConnectorInterface::download_snapshot() has parameter $snapshot_meta with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/StorageConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\StorageConnectorInterface::put_snapshot() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/StorageConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\StorageConnectorInterface::test() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/Snapshots/StorageConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\Snapshots\StorageConnectorInterface::test() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/StorageConnectorInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::get_config() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::get_default_repository_name() should return string|null but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::get_defaults() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::get_repositories() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::get_repositories() should return array but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::get_repository_profile() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::get_repository_region() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::get_repository_role_arn() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::get_repository_settings() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::get_repository_settings() should return array|null but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::get_user_email() should return string|null but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::get_user_name() should return string|null but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::load() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::save() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::set_repositories() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::set_repositories() has parameter $repositories with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: Offset 'user_email' might not exist on array|null.
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: Offset 'user_name' might not exist on array|null.
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Parameter #2 $contents of method TenUp\Snapshots\SnapshotsDirectory::update_file_contents() expects string, string|false given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: Property TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigFromFileSystem::$config type has no value type specified in iterable type array.
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigFromFileSystem.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigInterface::get_repositories() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigInterface::get_repository_settings() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigInterface::save() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigInterface::set_repositories() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigInterface.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigInterface::set_repositories() has parameter $repositories with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/SnapshotsConfig/SnapshotsConfigInterface.php
+
+		-
+			rawMessage: Binary operation "." between 'Unable to create ' and mixed results in an error.
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/SnapshotsDirectory.php
+
+		-
+			rawMessage: Binary operation "." between mixed and ''|non-falsy-string results in an error.
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/SnapshotsDirectory.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsDirectory::create_directory() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/SnapshotsDirectory.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsDirectory::delete_file() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/SnapshotsDirectory.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsDirectory::get_file_lines() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/SnapshotsDirectory.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsDirectory::get_file_size() should return int but returns int|false.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/SnapshotsDirectory.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsDirectory::get_tmp_dir() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/SnapshotsDirectory.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\SnapshotsDirectory::update_file_contents() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/SnapshotsDirectory.php
+
+		-
+			rawMessage: 'Parameter #1 $path of method WP_Filesystem_Base::is_dir() expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/SnapshotsDirectory.php
+
+		-
+			rawMessage: 'Parameter #1 $path of method WP_Filesystem_Base::is_writable() expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/SnapshotsDirectory.php
+
+		-
+			rawMessage: 'Parameter #1 $path of method WP_Filesystem_Base::mkdir() expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/SnapshotsDirectory.php
+
+		-
+			rawMessage: 'Parameter #1 $value of function trailingslashit expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/SnapshotsDirectory.php
+
+		-
+			rawMessage: Binary operation "." between mixed and ''|non-falsy-string results in an error.
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/WPCLI/Prompt.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::get_flag_value().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLI/Prompt.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::line().'
+			identifier: staticMethod.notFound
+			count: 3
+			path: includes/classes/WPCLI/Prompt.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\Prompt::get_arg_or_prompt() has parameter $assoc_args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLI/Prompt.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\Prompt::get_arg_or_prompt() has parameter $config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLI/Prompt.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\Prompt::get_arg_or_prompt() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLI/Prompt.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\Prompt::get_flag_or_prompt() has parameter $assoc_args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLI/Prompt.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\Prompt::get_flag_or_prompt() should return bool but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLI/Prompt.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\Prompt::readline() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLI/Prompt.php
+
+		-
+			rawMessage: 'Parameter #1 $callback of function call_user_func expects callable(): mixed, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLI/Prompt.php
+
+		-
+			rawMessage: 'Parameter #1 $string of function trim expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLI/Prompt.php
+
+		-
+			rawMessage: 'Parameter #2 $default of method TenUp\Snapshots\WPCLI\Prompt::readline() expects string, callable given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLI/Prompt.php
+
+		-
+			rawMessage: 'Part $default (mixed) of encapsed string cannot be cast to string.'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: includes/classes/WPCLI/Prompt.php
+
+		-
+			rawMessage: Possibly invalid array key type mixed.
+			identifier: offsetAccess.invalidOffset
+			count: 5
+			path: includes/classes/WPCLI/Prompt.php
+
+		-
+			rawMessage: Trying to invoke mixed but it's not a callable.
+			identifier: callable.nonCallable
+			count: 1
+			path: includes/classes/WPCLI/Prompt.php
+
+		-
+			rawMessage: 'Argument of an invalid type mixed supplied for foreach, only iterables are supported.'
+			identifier: foreach.nonIterable
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::add_command().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: Cannot access offset 'default' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: Cannot access offset 'name' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::execute() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::execute() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::execute() has parameter $assoc_args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::get_args() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::get_assoc_arg() has parameter $prompt_config with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::get_assoc_args() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::get_aws_config() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::get_command_parameters() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::get_profile_for_repository() should return string but returns string|null.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::get_region() should return string but returns string|null.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::get_repository_name() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::get_role_arn() should return string but returns string|null.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::set_args() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::set_args() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::set_assoc_arg() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::set_assoc_args() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLI\WPCLICommand::set_assoc_args() has parameter $assoc_args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: Property TenUp\Snapshots\WPCLI\WPCLICommand::$args type has no value type specified in iterable type array.
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: Property TenUp\Snapshots\WPCLI\WPCLICommand::$assoc_args type has no value type specified in iterable type array.
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLI/WPCLICommand.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::confirm().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Configure.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::error().'
+			identifier: staticMethod.notFound
+			count: 2
+			path: includes/classes/WPCLICommands/Configure.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::success().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Configure.php
+
+		-
+			rawMessage: Cannot access offset 'profile' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLICommands/Configure.php
+
+		-
+			rawMessage: Cannot access offset 'region' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLICommands/Configure.php
+
+		-
+			rawMessage: Cannot access offset 'role_arn' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLICommands/Configure.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Configure::execute() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Configure.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Configure::execute() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Configure.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Configure::execute() has parameter $assoc_args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Configure.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Configure::get_command_parameters() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Configure.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Configure::get_profile() should return string|null but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLICommands/Configure.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Configure::get_region_arg() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLICommands/Configure.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Configure::get_role_arn_arg() should return string|null but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLICommands/Configure.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Configure::get_updated_repository_info() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Configure.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Configure::get_user_email() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLICommands/Configure.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Configure::get_user_name() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLICommands/Configure.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::error().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Create.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::get_flag_value().'
+			identifier: staticMethod.notFound
+			count: 3
+			path: includes/classes/WPCLICommands/Create.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::success().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Create.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create::create() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Create.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create::execute() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Create.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create::execute() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Create.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create::execute() has parameter $assoc_args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Create.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create::get_command_parameters() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Create.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create::get_create_args() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Create.php
+
+		-
+			rawMessage: 'Parameter #1 $repository_name of method TenUp\Snapshots\WPCLI\WPCLICommand::get_region() expects string|null, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Create.php
+
+		-
+			rawMessage: 'Parameter #2 $string of function explode expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Create.php
+
+		-
+			rawMessage: Binary operation "." between '#`' and mixed results in an error.
+			identifier: binaryOp.invalid
+			count: 4
+			path: includes/classes/WPCLICommands/Create/Scrubber.php
+
+		-
+			rawMessage: Binary operation "." between mixed and '_temp' results in an error.
+			identifier: binaryOp.invalid
+			count: 4
+			path: includes/classes/WPCLICommands/Create/Scrubber.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::runcommand().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Scrubber.php
+
+		-
+			rawMessage: Cannot access property $commentmeta on mixed.
+			identifier: property.nonObject
+			count: 4
+			path: includes/classes/WPCLICommands/Create/Scrubber.php
+
+		-
+			rawMessage: Cannot access property $comments on mixed.
+			identifier: property.nonObject
+			count: 4
+			path: includes/classes/WPCLICommands/Create/Scrubber.php
+
+		-
+			rawMessage: Cannot access property $usermeta on mixed.
+			identifier: property.nonObject
+			count: 4
+			path: includes/classes/WPCLICommands/Create/Scrubber.php
+
+		-
+			rawMessage: Cannot access property $users on mixed.
+			identifier: property.nonObject
+			count: 4
+			path: includes/classes/WPCLICommands/Create/Scrubber.php
+
+		-
+			rawMessage: 'Cannot call method query() on mixed.'
+			identifier: method.nonObject
+			count: 4
+			path: includes/classes/WPCLICommands/Create/Scrubber.php
+
+		-
+			rawMessage: 'Parameter #2 $replacement of function preg_replace expects array<float|int|string>|string, mixed given.'
+			identifier: argument.type
+			count: 4
+			path: includes/classes/WPCLICommands/Create/Scrubber.php
+
+		-
+			rawMessage: 'Part $wpdb->commentmeta (mixed) of encapsed string cannot be cast to string.'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Scrubber.php
+
+		-
+			rawMessage: 'Part $wpdb->comments (mixed) of encapsed string cannot be cast to string.'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Scrubber.php
+
+		-
+			rawMessage: 'Part $wpdb->usermeta (mixed) of encapsed string cannot be cast to string.'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Scrubber.php
+
+		-
+			rawMessage: 'Part $wpdb->users (mixed) of encapsed string cannot be cast to string.'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Scrubber.php
+
+		-
+			rawMessage: 'Argument of an invalid type mixed supplied for foreach, only iterables are supported.'
+			identifier: foreach.nonIterable
+			count: 3
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: Cannot access offset 'comment_ID' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: Cannot access offset 'term_id' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: Cannot access offset 'term_taxonomy_id' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: Cannot access property $prefix on mixed.
+			identifier: property.nonObject
+			count: 15
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Cannot call method get_results() on mixed.'
+			identifier: method.nonObject
+			count: 3
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Cannot call method prepare() on mixed.'
+			identifier: method.nonObject
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Cannot call method query() on mixed.'
+			identifier: method.nonObject
+			count: 9
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: Cannot cast mixed to int.
+			identifier: cast.int
+			count: 3
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\Trimmer::get_post_ids() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\Trimmer::set_limits() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\Trimmer::set_limits() has parameter $limits with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\Trimmer::trim() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\Trimmer::trim_comments() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\Trimmer::trim_posts() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\Trimmer::trim_posts() has parameter $post_ids with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\Trimmer::trim_terms() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\Trimmer::trim_terms() has parameter $post_ids with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Parameter #2 $array of function implode expects array<string>, array given.'
+			identifier: argument.type
+			count: 4
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Parameter #3 $length of function array_slice expects int|null, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Part $wpdb->prefix (mixed) of encapsed string cannot be cast to string.'
+			identifier: encapsedStringPart.nonString
+			count: 12
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Property TenUp\Snapshots\WPCLICommands\Create\Trimmer::$limits (array) does not accept mixed.'
+			identifier: assign.propertyType
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: Property TenUp\Snapshots\WPCLICommands\Create\Trimmer::$limits type has no value type specified in iterable type array.
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Create/Trimmer.php
+
+		-
+			rawMessage: 'Binary operation "." between mixed and '','' results in an error.'
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::runcommand().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: Cannot access property $commentmeta on mixed.
+			identifier: property.nonObject
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: Cannot access property $comments on mixed.
+			identifier: property.nonObject
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: Cannot access property $usermeta on mixed.
+			identifier: property.nonObject
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: Cannot access property $users on mixed.
+			identifier: property.nonObject
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\WPCLIDBExport::dump() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\WPCLIDBExport::dump() should return int but returns int|false.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\WPCLIDBExport::run_command() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Create\WPCLIDBExport::scrub() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: 'Parameter #1 $sites of method TenUp\Snapshots\WPCLICommands\Create\Trimmer::trim() expects array<WP_Site>|null, array|int|null given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: 'Parameter #1 $stream of function fclose expects resource, resource|false given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: 'Parameter #1 $stream of function feof expects resource, resource|false given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: 'Parameter #1 $stream of function fread expects resource, resource|false given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: 'Parameter #1 $stream of function gzclose expects resource, resource|false given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: 'Parameter #1 $stream of function gzwrite expects resource, resource|false given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: 'Parameter #1 $string of function substr expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: 'Parameter #2 $data of function gzwrite expects string, string|false given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::error().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/CreateRepository.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::success().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/CreateRepository.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\CreateRepository::execute() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/CreateRepository.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\CreateRepository::execute() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/CreateRepository.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\CreateRepository::execute() has parameter $assoc_args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/CreateRepository.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\CreateRepository::get_command_parameters() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/CreateRepository.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::error().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Delete.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::success().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Delete.php
+
+		-
+			rawMessage: Cannot access offset 'project' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLICommands/Delete.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Delete::execute() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Delete.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Delete::execute() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Delete.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Delete::execute() has parameter $assoc_args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Delete.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Delete::get_command_parameters() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Delete.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Delete::get_id() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLICommands/Delete.php
+
+		-
+			rawMessage: 'Parameter #2 $project of method TenUp\Snapshots\Snapshots\StorageConnectorInterface::delete_snapshot() expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Delete.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::error().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Download.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::success().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Download.php
+
+		-
+			rawMessage: Cannot cast mixed to int.
+			identifier: cast.int
+			count: 2
+			path: includes/classes/WPCLICommands/Download.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Download::execute() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Download.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Download::execute() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Download.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Download::execute() has parameter $assoc_args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Download.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Download::get_command_parameters() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Download.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Download::get_formatted_size() has parameter $meta with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Download.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Download::get_id() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLICommands/Download.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Download::get_meta() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Download.php
+
+		-
+			rawMessage: 'Parameter #1 $size of method TenUp\Snapshots\WPCLI\WPCLICommand::format_bytes() expects int, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Download.php
+
+		-
+			rawMessage: 'Argument of an invalid type mixed supplied for foreach, only iterables are supported.'
+			identifier: foreach.nonIterable
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: Binary operation "." between '/^' and mixed results in an error.
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Binary operation "." between ''Main domain ('' and mixed results in an error.'
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: Binary operation "." between 'Main domain …' and mixed results in an error.
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: Binary operation "." between 'Make sure the…' and mixed results in an error.
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: Binary operation "." between 'This snapshot is…' and mixed results in an error.
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: Binary operation "." between non-falsy-string and mixed results in an error.
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Call to an undefined method object::replace_urls().'
+			identifier: method.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::confirm().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::error().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::get_flag_value().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::runcommand().'
+			identifier: staticMethod.notFound
+			count: 4
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: Cannot access offset 'blog_id' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: Cannot access offset 'contains_db' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: Cannot access offset 'contains_files' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: Cannot access offset 'home_url' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: Cannot access offset 0 on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: Cannot cast mixed to int.
+			identifier: cast.int
+			count: 3
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::__construct() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::activate_this_plugin() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::download_snapshot() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::execute() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::execute() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::execute() has parameter $assoc_args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::get_command_parameters() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::get_id() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::get_main_domain() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::get_meta() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::get_meta() should return array but returns array|null.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::get_should_download() should return bool but returns bool|null.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::get_site_mapping() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::get_skip_table_search_replace() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::pull_db() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::pull_files() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::rename_tables() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::replace_urls() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::set_up_meta() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull::update_wp() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: Offset 'subdomain_install' might not exist on array|null.
+			identifier: offsetAccess.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Parameter #1 $blog_id of method TenUp\Snapshots\WordPress\Database::get_blog_prefix() expects int|null, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Parameter #1 $file of method WP_Filesystem_Base::get_contents() expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Parameter #1 $haystack of function strpos expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Parameter #1 $json of function json_decode expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Parameter #1 $multisite of method TenUp\Snapshots\WPCLICommands\Pull::create_snapshots_user() expects bool, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Parameter #1 $old_name of method TenUp\Snapshots\WordPress\Database::rename_table() expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Parameter #1 $path of method WP_Filesystem_Base::exists() expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Parameter #1 $url of function wp_parse_url expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Parameter #1 $wp_version of method TenUp\Snapshots\WPCLICommands\Pull::update_wp() expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Parameter #2 $default of method TenUp\Snapshots\WPCLI\Prompt::readline() expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Parameter #2 $needle of function strpos expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Parameter #2 $string of function explode expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Parameter #3 $subject of function preg_replace expects array<float|int|string>|string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Parameter #4 $default of method TenUp\Snapshots\WPCLI\Prompt::get_flag_or_prompt() expects bool, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Property TenUp\Snapshots\WPCLICommands\Pull::$main_domain (string|null) does not accept mixed.'
+			identifier: assign.propertyType
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Property TenUp\Snapshots\WPCLICommands\Pull::$meta (array|null) does not accept mixed.'
+			identifier: assign.propertyType
+			count: 2
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: Property TenUp\Snapshots\WPCLICommands\Pull::$meta type has no value type specified in iterable type array.
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Property TenUp\Snapshots\WPCLICommands\Pull::$new_home_url (string|null) does not accept mixed.'
+			identifier: assign.propertyType
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Argument of an invalid type array|false supplied for foreach, only iterables are supported.'
+			identifier: foreach.nonIterable
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Argument of an invalid type mixed supplied for foreach, only iterables are supported.'
+			identifier: foreach.nonIterable
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: Binary operation "." between ':' and mixed results in an error.
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Binary operation "." between ''Home URL (defaults…'' and mixed results in an error.'
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: Binary operation "." between 'Replacing URLs for…' and mixed results in an error.
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Binary operation "." between ''Site URL (defaults…'' and mixed results in an error.'
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: Binary operation "." between non-falsy-string and mixed results in an error.
+			identifier: binaryOp.invalid
+			count: 5
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: Binary operation "." between string and mixed results in an error.
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Binary operation ".=" between mixed and non-falsy-string results in an error.'
+			identifier: assignOp.invalid
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: Cannot access offset 'home_url' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: Cannot access offset 'site_url' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Cannot call method get_var() on mixed.'
+			identifier: method.nonObject
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Cannot call method prepare() on mixed.'
+			identifier: method.nonObject
+			count: 2
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Cannot call method query() on mixed.'
+			identifier: method.nonObject
+			count: 2
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: Cannot cast mixed to int.
+			identifier: cast.int
+			count: 5
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\MultisiteURLReplacer::get_tables_to_update() has parameter $site with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\MultisiteURLReplacer::get_tables_to_update() has parameter $skip_table_search_replace with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\MultisiteURLReplacer::get_tables_to_update() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\MultisiteURLReplacer::replace_urls_for_site() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\MultisiteURLReplacer::replace_urls_for_site() has parameter $site with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\MultisiteURLReplacer::replace_urls_for_site() has parameter $site_mapping with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\MultisiteURLReplacer::replace_urls_for_site() has parameter $skip_table_search_replace with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\MultisiteURLReplacer::write_constants_to_wp_config() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\MultisiteURLReplacer::write_constants_to_wp_config() has parameter $constants with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Parameter #1 $site of method TenUp\Snapshots\WPCLICommands\Pull\MultisiteURLReplacer::replace_urls_for_site() expects array, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Parameter #1 $string of function trim expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Parameter #1 $string of function trim expects string, string|null given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Parameter #1 $url of function wp_parse_url expects string, mixed given.'
+			identifier: argument.type
+			count: 4
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Parameter #1 $value of function trailingslashit expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Parameter #2 $default of method TenUp\Snapshots\WPCLI\Prompt::readline() expects string, mixed given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Parameter #2 $subject of function preg_match expects string, mixed given.'
+			identifier: argument.type
+			count: 4
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Parameter #2 ...$values of function sprintf expects bool|float|int|string|null, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Parameter #3 $subject of function str_replace expects array<string>|string, mixed given.'
+			identifier: argument.type
+			count: 6
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: Property TenUp\Snapshots\WPCLICommands\Pull\MultisiteURLReplacer::$used_home_urls type has no value type specified in iterable type array.
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: Property TenUp\Snapshots\WPCLICommands\Pull\MultisiteURLReplacer::$used_site_urls type has no value type specified in iterable type array.
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Property TenUp\Snapshots\WPCLICommands\Pull\URLReplacer::$new_home_url (string) does not accept mixed.'
+			identifier: assign.propertyType
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Binary operation "." between ''Home URL (defaults…'' and mixed results in an error.'
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/SingleSiteURLReplacer.php
+
+		-
+			rawMessage: 'Binary operation "." between ''Site URL (defaults…'' and mixed results in an error.'
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/SingleSiteURLReplacer.php
+
+		-
+			rawMessage: Cannot access offset 'home_url' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 5
+			path: includes/classes/WPCLICommands/Pull/SingleSiteURLReplacer.php
+
+		-
+			rawMessage: Cannot access offset 'site_url' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 5
+			path: includes/classes/WPCLICommands/Pull/SingleSiteURLReplacer.php
+
+		-
+			rawMessage: Cannot access offset 0 on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 8
+			path: includes/classes/WPCLICommands/Pull/SingleSiteURLReplacer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\SingleSiteURLReplacer::replace_urls() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/SingleSiteURLReplacer.php
+
+		-
+			rawMessage: 'Parameter #1 $search of method TenUp\Snapshots\WPCLICommands\Pull\URLReplacer::run_search_and_replace() expects string, mixed given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/WPCLICommands/Pull/SingleSiteURLReplacer.php
+
+		-
+			rawMessage: 'Parameter #2 $array of function implode expects array<string>, list given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/SingleSiteURLReplacer.php
+
+		-
+			rawMessage: 'Parameter #2 $default of method TenUp\Snapshots\WPCLI\Prompt::readline() expects string, mixed given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/WPCLICommands/Pull/SingleSiteURLReplacer.php
+
+		-
+			rawMessage: 'Parameter #2 $replace of method TenUp\Snapshots\WPCLICommands\Pull\URLReplacer::run_search_and_replace() expects string, mixed given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/WPCLICommands/Pull/SingleSiteURLReplacer.php
+
+		-
+			rawMessage: 'Parameter #3 $subject of function str_replace expects array<string>|string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/SingleSiteURLReplacer.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::runcommand().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/URLReplacer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\URLReplacer::__construct() has parameter $meta with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/URLReplacer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\URLReplacer::__construct() has parameter $site_mapping with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/URLReplacer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\URLReplacer::__construct() has parameter $skip_table_search_replace with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/URLReplacer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\URLReplacer::run_search_and_replace() has parameter $tables_to_update with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/URLReplacer.php
+
+		-
+			rawMessage: 'Parameter #2 $array of function implode expects array<string>, array given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/URLReplacer.php
+
+		-
+			rawMessage: Property TenUp\Snapshots\WPCLICommands\Pull\URLReplacer::$meta type has no value type specified in iterable type array.
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/URLReplacer.php
+
+		-
+			rawMessage: Property TenUp\Snapshots\WPCLICommands\Pull\URLReplacer::$site_mapping type has no value type specified in iterable type array.
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/URLReplacer.php
+
+		-
+			rawMessage: Property TenUp\Snapshots\WPCLICommands\Pull\URLReplacer::$skip_table_search_replace type has no value type specified in iterable type array.
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/URLReplacer.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Pull\URLReplacerFactory::get() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/URLReplacerFactory.php
+
+		-
+			rawMessage: 'Parameter #4 $logger of class TenUp\Snapshots\WPCLICommands\Pull\MultisiteURLReplacer constructor expects TenUp\Snapshots\Log\LoggerInterface, TenUp\Snapshots\Log\LoggerInterface|null given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/URLReplacerFactory.php
+
+		-
+			rawMessage: 'Parameter #4 $logger of class TenUp\Snapshots\WPCLICommands\Pull\SingleSiteURLReplacer constructor expects TenUp\Snapshots\Log\LoggerInterface, TenUp\Snapshots\Log\LoggerInterface|null given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Pull/URLReplacerFactory.php
+
+		-
+			rawMessage: Cannot access an offset on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLICommands/Push.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Push::get_command_parameters() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Push.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Push::run() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLICommands/Push.php
+
+		-
+			rawMessage: 'Parameter #1 $id of method TenUp\Snapshots\Snapshots\DBConnectorInterface::insert_snapshot() expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Push.php
+
+		-
+			rawMessage: 'Parameter #1 $id of method TenUp\Snapshots\Snapshots\SnapshotMetaInterface::get_local() expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Push.php
+
+		-
+			rawMessage: 'Parameter #1 $id of method TenUp\Snapshots\Snapshots\StorageConnectorInterface::put_snapshot() expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Push.php
+
+		-
+			rawMessage: 'Parameter #3 $meta of method TenUp\Snapshots\Snapshots\DBConnectorInterface::insert_snapshot() expects array, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Push.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::error().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::format_items().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: Cannot access offset 'Created' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 4
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: Cannot access offset 'Description' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 3
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: Cannot access offset 'Project' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 3
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: Cannot access offset 'name' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: Cannot cast mixed to int.
+			identifier: cast.int
+			count: 3
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Search::display_results() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Search::display_results() has parameter $results with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Search::execute() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Search::execute() has parameter $args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Search::execute() has parameter $assoc_args with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Search::format_row() has parameter $instance with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Search::format_row() has parameter $rows with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Search::format_row() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Search::get_command_parameters() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Search::get_output_format() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Search::get_search_string() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WPCLICommands\Search::search() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Parameter #1 $array of function array_keys expects array, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Parameter #1 $haystack of function strpos expects string, mixed given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Parameter #1 $string of function strlen expects string, mixed given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Parameter #1 $string of function substr expects string, mixed given.'
+			identifier: argument.type
+			count: 3
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Parameter #2 $timestamp of function gmdate expects int|null, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Parameter #3 $length of function substr expects int|null, int<0, max>|false given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: Possibly invalid array key type mixed.
+			identifier: offsetAccess.invalidOffset
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Argument of an invalid type array|object|null supplied for foreach, only iterables are supported.'
+			identifier: foreach.nonIterable
+			count: 1
+			path: includes/classes/WordPress/Database.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WordPress\Database::get_tables() return type has no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/WordPress/Database.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WordPress\Database::get_wpdb() should return wpdb but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/classes/WordPress/Database.php
+
+		-
+			rawMessage: 'Method TenUp\Snapshots\WordPress\Database::rename_table() has no return type specified.'
+			identifier: missingType.return
+			count: 1
+			path: includes/classes/WordPress/Database.php
+
+		-
+			rawMessage: 'Parameter #1 $array of function array_values expects array<mixed>, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WordPress/Database.php
+
+		-
+			rawMessage: 'Parameter #1 $haystack of function strpos expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WordPress/Database.php
+
+		-
+			rawMessage: 'Parameter #1 $query of method wpdb::prepare() expects literal-string, non-falsy-string given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WordPress/Database.php
+
+		-
+			rawMessage: 'Parameter #1 $query of method wpdb::query() expects string, string|null given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WordPress/Database.php
+
+		-
+			rawMessage: 'Parameter #2 $output of method wpdb::get_results() expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/WordPress/Database.php
+
+		-
+			rawMessage: 'Function TenUp\Snapshots\Utils\snapshots_wp_content_dir() should return string but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/utils.php
+
+		-
+			rawMessage: 'Function TenUp\Snapshots\Utils\wp_cli() should return object but returns mixed.'
+			identifier: return.type
+			count: 1
+			path: includes/utils.php
+
+		-
+			rawMessage: 'Method class@anonymous/utils.php:48::__callStatic() has parameter $arguments with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: includes/utils.php
+
+		-
+			rawMessage: 'Parameter #1 $callback of function call_user_func_array expects callable(): mixed, array{''WP_CLI'', string} given.'
+			identifier: argument.type
+			count: 1
+			path: includes/utils.php
