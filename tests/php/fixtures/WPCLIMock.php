@@ -37,7 +37,7 @@ class WPCLIMock {
 	}
 
 	public static function __callStatic( $name, $arguments ) {
-		if ( in_array( $name, [ 'success', 'error', 'confirm', 'halt', 'line', 'readline', 'add_command', 'format_items', 'prompt', 'runcommand' ] ) ) {
+		if ( in_array( $name, [ 'success', 'warning', 'error', 'confirm', 'halt', 'line', 'readline', 'add_command', 'format_items', 'prompt', 'runcommand' ] ) ) {
 			self::$wpcli_mock_calls[ $name ][] = $arguments;
 			return;
 		}
