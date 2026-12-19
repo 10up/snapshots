@@ -201,7 +201,7 @@ parameters:
 		-
 			rawMessage: 'Call to an undefined static method object::line().'
 			identifier: staticMethod.notFound
-			count: 4
+			count: 1
 			path: includes/classes/Log/WPCLILogger.php
 
 		-
@@ -1033,12 +1033,6 @@ parameters:
 			path: includes/classes/SnapshotsDirectory.php
 
 		-
-			rawMessage: Binary operation "." between mixed and ''|non-falsy-string results in an error.
-			identifier: binaryOp.invalid
-			count: 1
-			path: includes/classes/WPCLI/Prompt.php
-
-		-
 			rawMessage: 'Call to an undefined static method object::get_flag_value().'
 			identifier: staticMethod.notFound
 			count: 1
@@ -1048,6 +1042,12 @@ parameters:
 			rawMessage: 'Call to an undefined static method object::line().'
 			identifier: staticMethod.notFound
 			count: 3
+			path: includes/classes/WPCLI/Prompt.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::warning().'
+			identifier: staticMethod.notFound
+			count: 1
 			path: includes/classes/WPCLI/Prompt.php
 
 		-
@@ -1075,12 +1075,6 @@ parameters:
 			path: includes/classes/WPCLI/Prompt.php
 
 		-
-			rawMessage: 'Method TenUp\Snapshots\WPCLI\Prompt::get_flag_or_prompt() should return bool but returns mixed.'
-			identifier: return.type
-			count: 1
-			path: includes/classes/WPCLI/Prompt.php
-
-		-
 			rawMessage: 'Method TenUp\Snapshots\WPCLI\Prompt::readline() should return string but returns mixed.'
 			identifier: return.type
 			count: 1
@@ -1101,12 +1095,6 @@ parameters:
 		-
 			rawMessage: 'Parameter #2 $default of method TenUp\Snapshots\WPCLI\Prompt::readline() expects string, callable given.'
 			identifier: argument.type
-			count: 1
-			path: includes/classes/WPCLI/Prompt.php
-
-		-
-			rawMessage: 'Part $default (mixed) of encapsed string cannot be cast to string.'
-			identifier: encapsedStringPart.nonString
 			count: 1
 			path: includes/classes/WPCLI/Prompt.php
 
@@ -1366,6 +1354,12 @@ parameters:
 			rawMessage: 'Call to an undefined static method object::get_flag_value().'
 			identifier: staticMethod.notFound
 			count: 3
+			path: includes/classes/WPCLICommands/Create.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::line().'
+			identifier: staticMethod.notFound
+			count: 1
 			path: includes/classes/WPCLICommands/Create.php
 
 		-
@@ -1964,6 +1958,12 @@ parameters:
 
 		-
 			rawMessage: 'Call to an undefined static method object::get_flag_value().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Pull.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::line().'
 			identifier: staticMethod.notFound
 			count: 1
 			path: includes/classes/WPCLICommands/Pull.php

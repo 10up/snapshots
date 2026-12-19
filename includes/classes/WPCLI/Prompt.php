@@ -50,8 +50,8 @@ class Prompt implements SharedService {
 		);
 
 		$key               = $args['key'];
-		$prompt            = $args['prompt'];
-		$default           = $args['default'];
+		$prompt            = is_string( $args['prompt'] ) ? $args['prompt'] : '';
+		$default           = is_string( $args['default'] ) ? $args['default'] : '';
 		$validate_callback = $args['validate_callback'];
 		$sanitize_callback = $args['sanitize_callback'];
 
