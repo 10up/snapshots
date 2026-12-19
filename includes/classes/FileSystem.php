@@ -33,28 +33,17 @@ class FileSystem implements SharedService {
 	 * @return WP_Filesystem_Base $wp_filesystem WP_Filesystem instance.
 	 */
 	public function get_wp_filesystem() {
-		global $wp_filesystem;
-
 		if ( ! $this->wp_filesystem ) {
-			if ( ! $wp_filesystem ) {
-				if ( function_exists( 'WP_Filesystem' ) ) {
-					add_filter(
-						'filesystem_method',
-						static function () {
-							return 'direct';
-						},
-						PHP_INT_MAX
-					);
-					WP_Filesystem( false, false, true );
+			if ( defined( 'ABSPATH' ) && file_exists( ABSPATH . 'wp-admin/includes/class-wp-filesystem-direct.php' ) ) {
+				require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-base.php';
+				require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-direct.php';
 
-				} else {
-					require_once TENUP_SNAPSHOTS_DIR . '/includes/lib/wp-file-system-direct-shim.php';
+				$this->wp_filesystem = new \WP_Filesystem_Direct( null );
+			} else {
+				require_once TENUP_SNAPSHOTS_DIR . '/includes/lib/wp-file-system-direct-shim.php';
 
-					$wp_filesystem = new \WP_Filesystem_Direct_Shim(); // @phpstan-ignore-line
-				}
+				$this->wp_filesystem = new \WP_Filesystem_Direct_Shim(); // @phpstan-ignore-line
 			}
-
-			$this->wp_filesystem = $wp_filesystem;
 		}
 
 		return $this->wp_filesystem;
