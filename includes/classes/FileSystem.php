@@ -39,11 +39,11 @@ class FileSystem implements SharedService {
 				require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-direct.php';
 
 				if ( ! defined( 'FS_CHMOD_DIR' ) ) {
-					define( 'FS_CHMOD_DIR', ( fileperms( ABSPATH ) & 0777 | 0755 ) );
+					define( 'FS_CHMOD_DIR', 0755 );
 				}
 
 				if ( ! defined( 'FS_CHMOD_FILE' ) ) {
-					define( 'FS_CHMOD_FILE', ( fileperms( ABSPATH . 'index.php' ) & 0777 | 0644 ) );
+					define( 'FS_CHMOD_FILE', 0644 );
 				}
 
 				$this->wp_filesystem = new \WP_Filesystem_Direct( null );
@@ -127,7 +127,14 @@ class FileSystem implements SharedService {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 		}
 
+		global $wp_filesystem;
+
+		$previous_filesystem = $wp_filesystem;
+		$wp_filesystem       = $this->get_wp_filesystem();
+
 		$result = unzip_file( $file, $destination );
+
+		$wp_filesystem = $previous_filesystem;
 
 		if ( true === $result ) {
 			return;
