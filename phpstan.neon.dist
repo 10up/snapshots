@@ -10,9 +10,6 @@ parameters:
 	bootstrapFiles:
 		- %currentWorkingDirectory%/vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
 		- %currentWorkingDirectory%/snapshots.php
-		- %currentWorkingDirectory%/vendor/wordpress/wordpress-develop/tests/phpunit/includes/phpunit-adapter-testcase.php
-		- %currentWorkingDirectory%/vendor/wordpress/wordpress-develop/tests/phpunit/includes/abstract-testcase.php
-		- %currentWorkingDirectory%/vendor/wordpress/wordpress-develop/tests/phpunit/includes/testcase.php
 	excludePaths:
 		- %currentWorkingDirectory%/includes/lib/wp-file-system-direct-shim.php
 	ignoreErrors:
