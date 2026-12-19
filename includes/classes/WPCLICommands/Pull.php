@@ -93,6 +93,10 @@ final class Pull extends WPCLICommand {
 				throw new SnapshotsException( 'You must include either the DB, the files, or both.' );
 			}
 
+			if ( $include_db ) {
+				$this->get_site_mapping();
+			}
+
 			if ( ! wp_cli()::get_flag_value( $this->get_assoc_args(), 'confirm' ) ) {
 				wp_cli()::confirm( 'Are you sure you want to pull this snapshot? This is a potentially destructive operation. Please run a backup first.' );
 			}
@@ -587,6 +591,8 @@ final class Pull extends WPCLICommand {
 	 * Gets the site mapping.
 	 *
 	 * @return array
+	 *
+	 * @throws SnapshotsException If a multisite snapshot has a site mapping entry without a blog_id.
 	 */
 	protected function get_site_mapping() : array {
 		$site_mapping     = [];
@@ -602,6 +608,8 @@ final class Pull extends WPCLICommand {
 			foreach ( $site_mapping_raw as $site ) {
 				if ( ! empty( $site['blog_id'] ) ) {
 					$site_mapping[ (int) $site['blog_id'] ] = $site;
+				} elseif ( ! empty( $this->get_meta()['multisite'] ) ) {
+					throw new SnapshotsException( 'Every site_mapping entry needs a blog_id for a multisite snapshot.' );
 				} else {
 					$site_mapping[] = $site;
 				}
