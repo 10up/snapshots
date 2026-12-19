@@ -1,5 +1,6 @@
 {
   "name": "10up/snapshots",
+  "description": "A WP-CLI based project sharing tool for WordPress.",
   "type": "wordpress-plugin",
   "license": "MIT",
   "minimum-stability": "dev",

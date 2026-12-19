@@ -46,6 +46,13 @@ jobs:
       - name: composer install
         run: composer install
 
+      - name: Validate composer.json
+        run: composer validate
+
+      - name: Lint PHP
+        run: |
+          find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -print0 | xargs -0 -n1 -P4 php -l
+
       - name: PHPCS check
         run: composer run lint
 
