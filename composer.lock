@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2e59989319c60149246a318a2ec6da49",
+    "content-hash": "31a01e1c59181f3e95e0ce1411256869",
     "packages": [
         {
             "name": "10up/wp-scrubber",
@@ -4217,16 +4217,6 @@
             ],
             "time": "2025-11-17T20:03:58+00:00",
             "published-time": "2025-11-17T20:04:52+00:00"
-        },
-        {
-            "name": "wordpress/wordpress-develop",
-            "version": "7.2.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/WordPress/wordpress-develop",
-                "reference": "7.2.0"
-            },
-            "type": "library"
         },
         {
             "name": "wp-cli/mustache",

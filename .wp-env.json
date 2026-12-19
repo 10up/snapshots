@@ -5,21 +5,12 @@
             "config": {
                 "WP_DEBUG": true
             },
-            "themes": [
-                "https://downloads.wordpress.org/theme/twentytwentytwo.zip"
-            ],
             "plugins": [
                 "."
-            ],
-            "mappings": {
-                "../wordpress-develop": "WordPress/wordpress-develop#trunk"
-            }
+            ]
         },
         "development": {
             "phpVersion": "8.2",
-            "themes": [
-                "https://downloads.wordpress.org/theme/twentytwentytwo.zip"
-            ],
             "plugins": [
                 "."
             ]
