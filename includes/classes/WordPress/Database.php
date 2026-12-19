@@ -55,7 +55,7 @@ class Database implements SharedService {
 	public function rename_table( string $old_name, string $new_name ) {
 		$wpdb = $this->get_wpdb();
 
-		$wpdb->query( $wpdb->prepare( 'RENAME TABLE ' . $old_name . ' TO ' . $new_name ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		$wpdb->query( 'RENAME TABLE ' . $old_name . ' TO ' . $new_name ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 	}
 
 	/**

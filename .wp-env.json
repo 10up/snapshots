@@ -2,6 +2,9 @@
     "env": {
         "tests": {
             "phpVersion": "8.2",
+            "config": {
+                "WP_DEBUG": true
+            },
             "themes": [
                 "https://downloads.wordpress.org/theme/twentytwentytwo.zip"
             ],
