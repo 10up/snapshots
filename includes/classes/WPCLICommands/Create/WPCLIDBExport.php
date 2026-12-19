@@ -156,6 +156,7 @@ class WPCLIDBExport implements DBExportInterface {
 			}
 
 			if ( preg_match( '/^' . preg_quote( $wpdb->base_prefix, '/' ) . '(\d+)_/', $table, $matches ) && ! in_array( (int) $matches[1], $site_ids, true ) ) {
+				$this->log( "Skipped table {$table}: site {$matches[1]} does not exist in this install.", 'warning' );
 				continue;
 			}
 
