@@ -123,6 +123,7 @@ class WPCLIDBExport implements DBExportInterface {
 	 * @param string $id The snapshot ID.
 	 */
 	private function run_command( string $id ) {
+		/** @var \wpdb $wpdb */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort
 		global $wpdb;
 
 		$result_file = $this->snapshot_files->get_file_path( 'data.sql', $id );
@@ -135,9 +136,14 @@ class WPCLIDBExport implements DBExportInterface {
 		 */
 		$this->log( 'Getting WordPress tables...' );
 
-		$tables = $this->wordpress_database->get_tables();
+		$tables       = $this->wordpress_database->get_tables();
+		$empty_tables = [];
 
 		foreach ( $tables as $table ) {
+			if ( ! is_string( $table ) ) {
+				continue;
+			}
+
 			// These tables will be handled by the scrubber
 			if ( in_array( $table, [ $wpdb->users, $wpdb->usermeta, $wpdb->comments, $wpdb->commentmeta ], true ) ) {
 				continue;
@@ -145,6 +151,11 @@ class WPCLIDBExport implements DBExportInterface {
 
 			// Skip if table ends with _temp
 			if ( substr( $table, -5 ) === '_temp' ) {
+				continue;
+			}
+
+			if ( in_array( $table, [ $wpdb->signups, $wpdb->registration_log ], true ) || preg_match( '/^' . preg_quote( $wpdb->base_prefix, '/' ) . '\d+_comment(s|meta)$/', $table ) ) {
+				$empty_tables[] = $table;
 				continue;
 			}
 
@@ -161,6 +172,24 @@ class WPCLIDBExport implements DBExportInterface {
 				'exit_error' => false,
 			]
 		);
+
+		if ( empty( $empty_tables ) ) {
+			return;
+		}
+
+		$empty_file = $this->snapshot_files->get_file_path( 'data-empty.sql', $id );
+
+		wp_cli()::runcommand(
+			"db export {$empty_file} --no-data=true --tables=" . implode( ',', $empty_tables ),
+			[
+				'launch'     => true,
+				'return'     => 'all',
+				'exit_error' => false,
+			]
+		);
+
+		file_put_contents( $result_file, $this->snapshot_files->get_file_contents( 'data-empty.sql', $id ), FILE_APPEND ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read_file_put_contents
+		$this->snapshot_files->delete_file( 'data-empty.sql', $id );
 	}
 
 	/**
