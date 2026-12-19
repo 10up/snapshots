@@ -54,6 +54,20 @@ class TestFileSystem extends TestCase {
 		$this->tear_down_directory_filtering();
 	}
 
+	public function test_get_wp_filesystem_ignores_filesystem_method_filter() {
+		$callback = static function () {
+			return 'ftpext';
+		};
+
+		add_filter( 'filesystem_method', $callback, PHP_INT_MAX );
+
+		$result = ( new FileSystem() )->get_wp_filesystem();
+
+		remove_filter( 'filesystem_method', $callback, PHP_INT_MAX );
+
+		$this->assertInstanceOf( \WP_Filesystem_Direct::class, $result );
+	}
+
 	public function test_constructor() {
 		$this->assertInstanceOf( FileSystem::class, $this->filesystem );
 	}
