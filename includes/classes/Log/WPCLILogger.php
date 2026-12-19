@@ -17,6 +17,20 @@ use function TenUp\Snapshots\Utils\wp_cli;
 class WPCLILogger implements LoggerInterface {
 
 	/**
+	 * Stream to write to instead of stdout.
+	 *
+	 * @var ?resource
+	 */
+	protected $stream;
+
+	/**
+	 * Writes log messages to stderr instead of stdout.
+	 */
+	public function use_stderr() {
+		$this->stream = STDERR;
+	}
+
+	/**
 	 * Logs a message.
 	 *
 	 * @param string $message Message to log.
@@ -27,17 +41,24 @@ class WPCLILogger implements LoggerInterface {
 
 		switch ( $type ) {
 			case 'error':
-				$wp_cli::line( $wp_cli::colorize( '%R' . $message . '%n' ) );
+				$line = $wp_cli::colorize( '%R' . $message . '%n' );
 				break;
 			case 'warning':
-				$wp_cli::line( $wp_cli::colorize( '%Y' . $message . '%n' ) );
+				$line = $wp_cli::colorize( '%Y' . $message . '%n' );
 				break;
 			case 'success':
-				$wp_cli::line( $wp_cli::colorize( '%G' . $message . '%n' ) );
+				$line = $wp_cli::colorize( '%G' . $message . '%n' );
 				break;
 			default:
-				$wp_cli::line( $wp_cli::colorize( '%B' . $message . '%n' ) );
+				$line = $wp_cli::colorize( '%B' . $message . '%n' );
 				break;
 		}
+
+		if ( $this->stream ) {
+			fwrite( $this->stream, $line . PHP_EOL ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
+			return;
+		}
+
+		$wp_cli::line( $line );
 	}
 }

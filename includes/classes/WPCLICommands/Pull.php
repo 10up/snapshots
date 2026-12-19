@@ -81,6 +81,7 @@ final class Pull extends WPCLICommand {
 		try {
 			$this->set_args( $args );
 			$this->set_assoc_args( $assoc_args );
+			$this->set_up_logger_for_format();
 
 			$this->log( 'Security Warning: Snapshots creates copies of your codebase and database. This could result in data retention policy issues, please exercise extreme caution when using production data.', 'warning' );
 
@@ -115,6 +116,17 @@ final class Pull extends WPCLICommand {
 			}
 
 			$this->log( 'Admin login: username - "snapshots", password - "password"', 'success' );
+
+			if ( 'json' === $this->get_assoc_arg( 'format' ) ) {
+				wp_cli()::line(
+					wp_json_encode(
+						[
+							'id'       => $this->get_id(),
+							'home_url' => $this->new_home_url,
+						]
+					)
+				);
+			}
 		} catch ( Exception $e ) {
 			wp_cli()::error( $e->getMessage() );
 		}
@@ -224,6 +236,14 @@ final class Pull extends WPCLICommand {
 					'name'        => 'main_domain',
 					'description' => 'Main domain for multisite snapshots.',
 					'optional'    => true,
+				],
+				[
+					'type'        => 'assoc',
+					'name'        => 'format',
+					'description' => 'Output format: text or json. With json, stdout contains only a JSON object and log messages go to stderr.',
+					'optional'    => true,
+					'default'     => 'text',
+					'options'     => [ 'text', 'json' ],
 				],
 			],
 			'when'      => 'after_wp_load',

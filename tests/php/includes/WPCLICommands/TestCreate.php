@@ -289,4 +289,54 @@ class TestCreate extends TestCase {
 
 		$this->command->create( [], 'test-id' );
 	}
+
+	/**
+	 * @covers ::execute
+	 * @covers ::get_json_data
+	 */
+	public function test_execute_prints_json() {
+		$mock_snapshot_meta = $this->createMock( SnapshotMeta::class );
+		$mock_snapshot_meta->method( 'get_local' )->willReturn(
+			[
+				'contains_db'    => true,
+				'contains_files' => false,
+				'db_size'        => 123,
+			]
+		);
+
+		$this->set_private_property( $this->command, 'dumper', $this->createMock( WPCLIDBExport::class ) );
+		$this->set_private_property( $this->command, 'file_zipper', $this->createMock( FileZipper::class ) );
+		$this->set_private_property( $this->command, 'snapshot_meta', $mock_snapshot_meta );
+
+		$this->command->execute(
+			[],
+			[
+				'author_name'   => 'Test Author',
+				'author_email'  => 'email@email.com',
+				'description'   => 'Description!',
+				'format'        => 'json',
+				'include_db'    => true,
+				'include_files' => false,
+				'repository'    => 'my-repo',
+				'slug'          => 'slug3',
+			]
+		);
+
+		$lines = $this->get_wp_cli_mock()->get_wpcli_mock_calls( 'line' );
+		$data  = json_decode( end( $lines )[0], true );
+		$id    = $data['id'];
+
+		$this->assertCount( 1, $lines );
+
+		$this->assertSame(
+			[
+				'id'             => $id,
+				'contains_db'    => true,
+				'contains_files' => false,
+				'db_size'        => 123,
+				'files_size'     => 0,
+			],
+			$data
+		);
+	}
 }

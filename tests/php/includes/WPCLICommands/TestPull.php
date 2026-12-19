@@ -962,4 +962,52 @@ class TestPull extends TestCase {
 
 		$this->set_private_property( $this->command, 'snapshot_meta', $snapshot_meta_mock );
 	}
+
+	/**
+	 * @covers ::execute
+	 */
+	public function test_execute_prints_json() {
+		global $wp_version;
+
+		$snapshot_meta_mock = $this->createMock( SnapshotMeta::class );
+		$snapshot_meta_mock->method( 'get_remote' )->willReturn( [] );
+		$snapshot_meta_mock->method( 'get_local' )->willReturn(
+			[
+				'contains_files' => true,
+				'contains_db'    => false,
+				'wp_version'     => $wp_version,
+			]
+		);
+
+		$snapshots_filesystem_mock = $this->createMock( SnapshotsDirectory::class );
+		$snapshots_filesystem_mock->method( 'unzip_snapshot_files' )->willReturn( [] );
+
+		$this->set_private_property( $this->command, 'snapshot_meta', $snapshot_meta_mock );
+		$this->set_private_property( $this->command, 'snapshots_filesystem', $snapshots_filesystem_mock );
+
+		$this->command->execute(
+			[ 'test-id' ],
+			[
+				'confirm'       => true,
+				'format'        => 'json',
+				'include_files' => true,
+				'repository'    => 'test-repository',
+			]
+		);
+
+		$lines = $this->get_wp_cli_mock()->get_wpcli_mock_calls( 'line' );
+
+		$this->assertCount( 1, $lines );
+		$this->assertSame(
+			[
+				wp_json_encode(
+					[
+						'id'       => 'test-id',
+						'home_url' => home_url(),
+					]
+				),
+			],
+			end( $lines )
+		);
+	}
 }

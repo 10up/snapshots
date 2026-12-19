@@ -8,6 +8,7 @@
 namespace TenUp\Snapshots\Tests\Commands;
 
 use TenUp\Snapshots\Snapshots;
+use TenUp\Snapshots\Snapshots\{DBConnectorInterface, SnapshotMeta, StorageConnectorInterface};
 use TenUp\Snapshots\Tests\Fixtures\{CommandTests, PrivateAccess, WPCLIMocking};
 use TenUp\Snapshots\WPCLI\WPCLICommand;
 use TenUp\Snapshots\WPCLICommands\Push;
@@ -65,5 +66,49 @@ class TestPush extends TestCase {
 	/** @covers ::get_command */
 	public function test_get_command() {
 		$this->assertEquals( 'push', $this->call_private_method( $this->command, 'get_command' ) );
+	}
+
+	/**
+	 * @covers ::execute
+	 * @covers ::get_json_data
+	 */
+	public function test_execute_prints_json() {
+		$this->set_private_property( $this->command, 'storage_connector', $this->createMock( StorageConnectorInterface::class ) );
+		$this->set_private_property( $this->command, 'db_connector', $this->createMock( DBConnectorInterface::class ) );
+		$mock_snapshot_meta = $this->createMock( SnapshotMeta::class );
+		$mock_snapshot_meta->method( 'get_local' )->willReturn(
+			[
+				'contains_db'    => true,
+				'contains_files' => false,
+				'db_size'        => 100,
+			]
+		);
+
+		$this->set_private_property( $this->command, 'snapshot_meta', $mock_snapshot_meta );
+
+		$this->command->execute(
+			[ 'test-id' ],
+			[
+				'format'     => 'json',
+				'repository' => 'my-repo',
+			]
+		);
+
+		$lines = $this->get_wp_cli_mock()->get_wpcli_mock_calls( 'line' );
+
+		$this->assertSame(
+			[
+				wp_json_encode(
+					[
+						'id'             => 'test-id',
+						'contains_db'    => true,
+						'contains_files' => false,
+						'db_size'        => 100,
+						'files_size'     => 0,
+					]
+				),
+			],
+			end( $lines )
+		);
 	}
 }
