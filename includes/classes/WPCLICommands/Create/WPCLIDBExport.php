@@ -138,7 +138,12 @@ class WPCLIDBExport implements DBExportInterface {
 
 		$tables       = $this->wordpress_database->get_tables();
 		$empty_tables = [];
-		$site_ids     = is_multisite() ? get_sites( 'fields=ids&number=0' ) : [];
+		$site_ids     = is_multisite() ? (array) get_sites(
+			[
+				'fields' => 'ids',
+				'number' => 0,
+			]
+		) : [];
 
 		foreach ( $tables as $table ) {
 			if ( ! is_string( $table ) ) {
