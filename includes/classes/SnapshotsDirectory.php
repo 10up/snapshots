@@ -295,7 +295,21 @@ class SnapshotsDirectory implements SharedService {
 	private function get_directory( ?string $id = null ) : string {
 
 		$directory = getenv( 'TENUP_SNAPSHOTS_DIR' );
-		$directory = ! empty( $directory ) ? rtrim( $directory, '/' ) . '/' : rtrim( (string) getenv( 'HOME' ), '/' ) . '/.wpsnapshots/';
+		if ( ! empty( $directory ) ) {
+			$directory = rtrim( $directory, '/' ) . '/';
+		} else {
+			$home = getenv( 'HOME' );
+
+			if ( empty( $home ) ) {
+				$home = getenv( 'USERPROFILE' );
+			}
+
+			if ( empty( $home ) ) {
+				$home = (string) getenv( 'HOMEDRIVE' ) . (string) getenv( 'HOMEPATH' );
+			}
+
+			$directory = rtrim( $home, '/' ) . '/.wpsnapshots/';
+		}
 
 		/**
 		 * Filters the wpsnapshots directory.

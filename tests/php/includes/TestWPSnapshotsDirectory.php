@@ -86,6 +86,33 @@ class TestSnapshotsDirectory extends TestCase {
 		remove_filter( 'snapshots_directory', $filter );
 	}
 
+	/** @covers ::get_directory */
+	public function test_get_snapshots_directory_falls_back_to_userprofile_when_home_is_empty() {
+		$home          = getenv( 'HOME' );
+		$userprofile   = getenv( 'USERPROFILE' );
+		$snapshots_dir = getenv( 'TENUP_SNAPSHOTS_DIR' );
+		$profile_path  = sys_get_temp_dir() . '/tenup-snapshots-profile-' . uniqid();
+
+		mkdir( $profile_path );
+		remove_all_filters( 'snapshots_directory' );
+
+		putenv( 'TENUP_SNAPSHOTS_DIR' );
+		putenv( 'HOME' );
+		putenv( 'USERPROFILE=' . $profile_path );
+
+		try {
+			$directory = $this->call_private_method( $this->snapshots_fs, 'get_directory' );
+		} finally {
+			false === $home ? putenv( 'HOME' ) : putenv( 'HOME=' . $home );
+			false === $userprofile ? putenv( 'USERPROFILE' ) : putenv( 'USERPROFILE=' . $userprofile );
+			false === $snapshots_dir ? putenv( 'TENUP_SNAPSHOTS_DIR' ) : putenv( 'TENUP_SNAPSHOTS_DIR=' . $snapshots_dir );
+
+			exec( 'rm -rf ' . escapeshellarg( $profile_path ) );
+		}
+
+		$this->assertEquals( $profile_path . '/.wpsnapshots', $directory );
+	}
+
 	/**
 	 * @covers ::update_file_contents
 	 * @covers ::delete_file
