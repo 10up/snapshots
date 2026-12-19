@@ -403,7 +403,19 @@ parameters:
 			path: includes/classes/Snapshots/DynamoDBConnector.php
 
 		-
-			rawMessage: 'Parameter #1 $data of method Aws\DynamoDb\Marshaler::unmarshalItem() expects array, mixed given.'
+			rawMessage: 'Parameter #1 $args of method Aws\Sts\StsClient::assumeRole() expects array{RoleArn?: string, RoleSessionName?: string, PolicyArns?: list<array{arn?: string, ...}>, Policy?: string, DurationSeconds?: int, Tags?: list<array{Key?: string, Value?: string, ...}>, TransitiveTagKeys?: list<string>, ExternalId?: string, ..., ...}, array{RoleArn: mixed, RoleSessionName: ''wpsnapshots''} given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Parameter #1 $data of method Aws\DynamoDb\Marshaler::unmarshalItem() expects array<string, array{S?: string, N?: string, B?: string, SS?: list<string>, NS?: list<string>, BS?: list<string>, M?: array<string, array>, L?: list<array>, ..., ...}>, array<mixed, mixed> given.'
+			identifier: argument.type
+			count: 1
+			path: includes/classes/Snapshots/DynamoDBConnector.php
+
+		-
+			rawMessage: 'Parameter #1 $data of method Aws\DynamoDb\Marshaler::unmarshalItem() expects array<string, array{S?: string, N?: string, B?: string, SS?: list<string>, NS?: list<string>, BS?: list<string>, M?: array<string, array>, L?: list<array>, ..., ...}>, mixed given.'
 			identifier: argument.type
 			count: 1
 			path: includes/classes/Snapshots/DynamoDBConnector.php
@@ -561,6 +573,12 @@ parameters:
 		-
 			rawMessage: 'Method TenUp\Snapshots\Snapshots\S3StorageConnector::test() has parameter $config with no value type specified in iterable type array.'
 			identifier: missingType.iterableValue
+			count: 1
+			path: includes/classes/Snapshots/S3StorageConnector.php
+
+		-
+			rawMessage: 'Parameter #1 $args of method Aws\Sts\StsClient::assumeRole() expects array{RoleArn?: string, RoleSessionName?: string, PolicyArns?: list<array{arn?: string, ...}>, Policy?: string, DurationSeconds?: int, Tags?: list<array{Key?: string, Value?: string, ...}>, TransitiveTagKeys?: list<string>, ExternalId?: string, ..., ...}, array{RoleArn: mixed, RoleSessionName: ''wpsnapshots''} given.'
+			identifier: argument.type
 			count: 1
 			path: includes/classes/Snapshots/S3StorageConnector.php
 
