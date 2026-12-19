@@ -123,6 +123,7 @@ class WPCLIDBExport implements DBExportInterface {
 	 * @param string $id The snapshot ID.
 	 */
 	private function run_command( string $id ) {
+		/** @var \wpdb $wpdb */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort
 		global $wpdb;
 
 		$result_file = $this->snapshot_files->get_file_path( 'data.sql', $id );
@@ -139,6 +140,10 @@ class WPCLIDBExport implements DBExportInterface {
 		$empty_tables = [];
 
 		foreach ( $tables as $table ) {
+			if ( ! is_string( $table ) ) {
+				continue;
+			}
+
 			// These tables will be handled by the scrubber
 			if ( in_array( $table, [ $wpdb->users, $wpdb->usermeta, $wpdb->comments, $wpdb->commentmeta ], true ) ) {
 				continue;
