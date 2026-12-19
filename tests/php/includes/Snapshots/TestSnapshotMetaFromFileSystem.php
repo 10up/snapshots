@@ -256,6 +256,34 @@ class TestSnapshotMetaFromFileSystem extends TestCase {
 	}
 
 	/** @covers ::generate */
+	public function test_generate_reads_files_size_from_files_tar_gz() {
+		$directory = $this->get_directory_path() . '/test-id-files';
+
+		mkdir( $directory, 0755, true );
+		file_put_contents( $directory . '/files.tar.gz', 'abcde' );
+		file_put_contents( $directory . '/files.zip', 'abcdefghij' );
+
+		$this->meta->generate(
+			'test-id-files',
+			[
+				'author'         => [
+					'name'  => 'Test Author',
+					'email' => 'e@ma.il',
+				],
+				'repository'     => 'test-repo',
+				'description'    => 'Test description',
+				'project'        => 'test-project',
+				'contains_files' => true,
+				'contains_db'    => false,
+			]
+		);
+
+		$meta = json_decode( file_get_contents( $directory . '/meta.json' ), true );
+
+		$this->assertSame( 5, $meta['files_size'] );
+	}
+
+	/** @covers ::generate */
 	public function test_generate_when_multisite() {
 		global $wp_version;
 

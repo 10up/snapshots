@@ -69,7 +69,7 @@ class SnapshotsDirectory implements SharedService {
 	 *
 	 * @throws SnapshotsException If unable to read file.
 	 */
-	public function get_file_contents( string $file_name, string $id = null ) : string {
+	public function get_file_contents( string $file_name, ?string $id = null ) : string {
 		$file = $this->get_file_path( $file_name, $id );
 
 		try {
@@ -94,7 +94,7 @@ class SnapshotsDirectory implements SharedService {
 	 *
 	 * @throws SnapshotsException If unable to write to file.
 	 */
-	public function update_file_contents( string $file_name, string $contents, bool $append = false, string $id = null ) {
+	public function update_file_contents( string $file_name, string $contents, bool $append = false, ?string $id = null ) {
 		$file = $this->get_file_path( $file_name, $id );
 
 		if ( ! is_null( $id ) && ! $this->directory_exists( $id ) ) {
