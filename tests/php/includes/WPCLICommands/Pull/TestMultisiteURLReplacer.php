@@ -101,6 +101,37 @@ class TestMultisiteURLReplacer extends TestCase {
 		}
 	}
 
+	/**
+	 * Replaces the database with a mock that lists single site core tables.
+	 */
+	protected function mock_core_tables() {
+		/**
+		 * Mock Database class.
+		 *
+		 * @var MockObject|Database $database
+		 */
+		$database = $this->getMockBuilder( Database::class )->onlyMethods( [ 'get_tables' ] )->getMock();
+		$database->method( 'get_tables' )->willReturn(
+			[
+				'wp_blogs',
+				'wp_commentmeta',
+				'wp_comments',
+				'wp_links',
+				'wp_options',
+				'wp_postmeta',
+				'wp_posts',
+				'wp_term_relationships',
+				'wp_term_taxonomy',
+				'wp_termmeta',
+				'wp_terms',
+				'wp_usermeta',
+				'wp_users',
+			]
+		);
+
+		$this->set_private_property( $this->url_replacer, 'wordpress_database', $database );
+	}
+
 	/** @covers ::__construct */
 	public function test_constructor() {
 		$this->assertInstanceOf( MultisiteURLReplacer::class, $this->url_replacer );
@@ -129,6 +160,7 @@ class TestMultisiteURLReplacer extends TestCase {
 		];
 
 		$this->set_private_property( $this->url_replacer, 'meta', $meta );
+		$this->mock_core_tables();
 
 		$new_url = $this->url_replacer->replace_urls();
 		$this->assertEquals( 'readline0', $new_url );
@@ -220,6 +252,8 @@ define( 'SOME_OTHER_CONSTANT', 'somevalue' );",
 
 	/** @covers ::get_tables_to_update */
 	public function test_get_tables_to_update() {
+		$this->mock_core_tables();
+
 		$this->assertEquals(
 			[
 				'wp_blogs',
@@ -242,6 +276,8 @@ define( 'SOME_OTHER_CONSTANT', 'somevalue' );",
 
 	/** @covers ::get_tables_to_update */
 	public function test_get_tables_to_update_with_excluded_tables() {
+		$this->mock_core_tables();
+
 		$this->assertEquals(
 			[
 				'wp_blogs',

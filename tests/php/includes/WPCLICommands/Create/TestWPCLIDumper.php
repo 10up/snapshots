@@ -69,6 +69,10 @@ class TestWPCLIDBExport extends TestCase {
 	 * @covers ::scrub
 	 */
 	public function test_dump() {
+		if ( is_multisite() ) {
+			$this->markTestSkipped( 'Single site only.' );
+		}
+
 		/**
 		 * Trimmer mock object
 		 *

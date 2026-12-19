@@ -203,6 +203,10 @@ class TestSnapshotMetaFromFileSystem extends TestCase {
 
 	/** @covers ::generate */
 	public function test_generate() {
+		if ( is_multisite() ) {
+			$this->markTestSkipped( 'Single site only.' );
+		}
+
 		global $wp_version;
 
 		$this->meta->generate(
@@ -305,29 +309,44 @@ class TestSnapshotMetaFromFileSystem extends TestCase {
 
 		$this->assertFileExists( $this->get_directory_path() . '/test-id-2/meta.json' );
 
-		$this->assertEquals(
-			[
-				'author'               => [
-					'name'  => 'Test Author',
-					'email' => 'e@ma.il',
-				],
-				'repository'           => 'test-repo',
-				'description'          => 'Test description',
-				'project'              => 'test-project',
-				'contains_files'       => true,
-				'contains_db'          => true,
-				'multisite'            => true,
-				'subdomain_install'    => false,
-				'domain_current_site'  => false,
-				'path_current_site'    => false,
-				'site_id_current_site' => false,
-				'blog_id_current_site' => false,
-				'wp_version'           => $wp_version,
-				'sites'                => [],
-				'table_prefix'         => 'wp_',
-				'db_size'              => 0,
-				'files_size'           => 0,
+		$expected = [
+			'author'               => [
+				'name'  => 'Test Author',
+				'email' => 'e@ma.il',
 			],
+			'repository'           => 'test-repo',
+			'description'          => 'Test description',
+			'project'              => 'test-project',
+			'contains_files'       => true,
+			'contains_db'          => true,
+			'multisite'            => true,
+			'subdomain_install'    => false,
+			'domain_current_site'  => false,
+			'path_current_site'    => false,
+			'site_id_current_site' => false,
+			'blog_id_current_site' => false,
+			'wp_version'           => $wp_version,
+			'sites'                => [],
+			'table_prefix'         => 'wp_',
+			'db_size'              => 0,
+			'files_size'           => 0,
+		];
+
+		if ( is_multisite() ) {
+			$expected['sites'] = [
+				[
+					'blog_id'  => '1',
+					'domain'   => get_site( 1 )->domain,
+					'path'     => get_site( 1 )->path,
+					'site_url' => get_option( 'siteurl' ),
+					'home_url' => get_option( 'home' ),
+					'blogname' => get_option( 'blogname' ),
+				],
+			];
+		}
+
+		$this->assertEquals(
+			$expected,
 			json_decode( file_get_contents( $this->get_directory_path() . '/test-id-2/meta.json' ), true )
 		);
 	}
