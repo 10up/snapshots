@@ -34,7 +34,7 @@
     "10up/phpcs-composer": "3.0.0",
     "yoast/wp-test-utils": "1.2.1",
     "wp-cli/wp-cli": "2.12.0",
-    "civicrm/composer-downloads-plugin": "4.0.0",
+    "phpstan/phpstan": "2.4.0",
     "php-stubs/wordpress-stubs": "6.2.1",
     "php-stubs/wordpress-tests-stubs": "6.2.0",
     "wordpress/wordpress-develop": "7.2.0"
@@ -42,7 +42,7 @@
   "scripts": {
     "lint": "phpcs .",
     "lint-fix": "phpcbf .",
-    "static": "WP_TESTS_DIR=vendor/wordpress/wordpress-develop/tests/phpunit phpstan analyze --ansi --memory-limit=2G",
+    "static": "WP_TESTS_DIR=vendor/wordpress/wordpress-develop/tests/phpunit vendor/bin/phpstan analyze --ansi --memory-limit=2G",
     "test": "phpunit",
     "post-install-cmd": [
       "php -r \"copy('vendor/wordpress/wordpress-develop/wp-tests-config-sample.php', 'vendor/wordpress/wordpress-develop/wp-tests-config.php');\""
@@ -50,20 +50,10 @@
   },
   "config": {
     "allow-plugins": {
-      "dealerdirect/phpcodesniffer-composer-installer": true,
-      "civicrm/composer-downloads-plugin": true
+      "dealerdirect/phpcodesniffer-composer-installer": true
     },
     "platform": {
       "php": "8.2.0"
-    }
-  },
-  "extra": {
-    "downloads": {
-      "phpstan": {
-        "path": "vendor/bin/phpstan",
-        "type": "phar",
-        "url": "https://github.com/phpstan/phpstan/releases/download/2.4.0/phpstan.phar"
-      }
     }
   },
   "archive": {
