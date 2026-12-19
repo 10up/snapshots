@@ -162,7 +162,9 @@ jobs:
         run: git archive --prefix=snapshots/ --format=zip -o "$RUNNER_TEMP/snapshots.zip" HEAD
 
       - name: Install package
+        working-directory: ${{ runner.temp }}
         run: wp package install "$RUNNER_TEMP/snapshots.zip"
 
       - name: Check command is registered
+        working-directory: ${{ runner.temp }}
         run: wp help snapshots
