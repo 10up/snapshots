@@ -1,5 +1,6 @@
 {
   "name": "10up/snapshots",
+  "description": "A WP-CLI based project sharing tool for WordPress.",
   "type": "wordpress-plugin",
   "license": "MIT",
   "minimum-stability": "dev",
@@ -60,7 +61,7 @@
       "phpstan": {
         "path": "vendor/bin/phpstan",
         "type": "phar",
-        "url": "https://github.com/phpstan/phpstan/releases/latest/download/phpstan.phar"
+        "url": "https://github.com/phpstan/phpstan/releases/download/2.4.0/phpstan.phar"
       }
     }
   },
