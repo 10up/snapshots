@@ -1633,39 +1633,9 @@ parameters:
 			path: includes/classes/WPCLICommands/Create/Trimmer.php
 
 		-
-			rawMessage: 'Binary operation "." between mixed and '','' results in an error.'
-			identifier: binaryOp.invalid
-			count: 1
-			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
-
-		-
 			rawMessage: 'Call to an undefined static method object::runcommand().'
 			identifier: staticMethod.notFound
-			count: 1
-			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
-
-		-
-			rawMessage: Cannot access property $commentmeta on mixed.
-			identifier: property.nonObject
-			count: 1
-			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
-
-		-
-			rawMessage: Cannot access property $comments on mixed.
-			identifier: property.nonObject
-			count: 1
-			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
-
-		-
-			rawMessage: Cannot access property $usermeta on mixed.
-			identifier: property.nonObject
-			count: 1
-			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
-
-		-
-			rawMessage: Cannot access property $users on mixed.
-			identifier: property.nonObject
-			count: 1
+			count: 2
 			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
 
 		-
@@ -1724,12 +1694,6 @@ parameters:
 
 		-
 			rawMessage: 'Parameter #1 $stream of function gzwrite expects resource, resource|false given.'
-			identifier: argument.type
-			count: 1
-			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
-
-		-
-			rawMessage: 'Parameter #1 $string of function substr expects string, mixed given.'
 			identifier: argument.type
 			count: 1
 			path: includes/classes/WPCLICommands/Create/WPCLIDBExport.php
