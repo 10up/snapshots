@@ -26,7 +26,9 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 class TestWPCLIDBExport extends TestCase {
 
-	use WPCLIMocking, PrivateAccess, DirectoryFiltering;
+	use WPCLIMocking;
+	use PrivateAccess;
+	use DirectoryFiltering;
 
 	/**
 	 * WPCLIDBExport instance.

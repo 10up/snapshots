@@ -103,4 +103,4 @@ class WPCLIMock {
 
 		return 'readline' . ( $readline_count++ );
 	}
-};
+}

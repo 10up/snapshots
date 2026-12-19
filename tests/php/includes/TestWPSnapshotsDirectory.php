@@ -26,7 +26,8 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 class TestSnapshotsDirectory extends TestCase {
 
-	use PrivateAccess, DirectoryFiltering;
+	use PrivateAccess;
+	use DirectoryFiltering;
 
 	/**
 	 * SnapshotsDirectory instance.

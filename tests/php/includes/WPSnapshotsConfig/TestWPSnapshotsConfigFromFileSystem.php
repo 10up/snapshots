@@ -79,6 +79,3 @@ class TestConfigFromFileSystem extends TestCase {
 		$this->assertEquals( [ 'test' => 'test' ], $this->config->get_repository_settings( 'test' ) );
 	}
 }
-
-
-

@@ -284,18 +284,15 @@ define('BLOG_ID_CURRENT_SITE', " . ( ( ! empty( $this->meta['blog_id_current_sit
 						$tables_to_update[] = $table;
 					}
 				}
-			} else {
-				if ( preg_match( '#^' . $current_table_prefix . $site['blog_id'] . '_#', $table ) ) {
+			} elseif ( preg_match( '#^' . $current_table_prefix . $site['blog_id'] . '_#', $table ) ) {
 					$raw_table = str_replace( $current_table_prefix . $site['blog_id'] . '_', '', $table );
 
-					if ( ! in_array( $raw_table, $skip_table_search_replace, true ) ) {
-						$tables_to_update[] = $table;
-					}
+				if ( ! in_array( $raw_table, $skip_table_search_replace, true ) ) {
+					$tables_to_update[] = $table;
 				}
 			}
 		}
 
 		return $tables_to_update;
 	}
-
 }

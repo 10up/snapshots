@@ -29,7 +29,8 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 class TestMultisiteURLReplacer extends TestCase {
 
-	use WPCLIMocking, PrivateAccess;
+	use WPCLIMocking;
+	use PrivateAccess;
 
 	/**
 	 * URLReplacer instance.

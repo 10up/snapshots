@@ -25,7 +25,9 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 class TestDownload extends TestCase {
 
-	use PrivateAccess, WPCLIMocking, CommandTests;
+	use PrivateAccess;
+	use WPCLIMocking;
+	use CommandTests;
 
 	/**
 	 * Download instance.

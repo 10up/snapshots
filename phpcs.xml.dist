@@ -6,6 +6,19 @@
   </rule>
   <rule ref="PHPCompatibilityWP" />
 
+  <!-- 10up-Default 3.0 pulls in PSR rules that conflict with the existing ") : type" style used across the codebase. -->
+  <rule ref="PSR12.Functions.ReturnTypeDeclaration.SpaceBeforeColon">
+    <severity>0</severity>
+  </rule>
+  <rule ref="Squiz.Functions.MultiLineFunctionDeclaration.SpaceAfterFunction">
+    <severity>0</severity>
+  </rule>
+
+  <!-- Exception messages go to WP-CLI output, never to HTML. -->
+  <rule ref="WordPress.Security.EscapeOutput.ExceptionNotEscaped">
+    <severity>0</severity>
+  </rule>
+
   <!-- Test docblocks only carry @covers annotations; don't require full documentation in tests. -->
   <rule ref="Generic.Commenting.DocComment.MissingShort">
     <exclude-pattern>tests/*</exclude-pattern>

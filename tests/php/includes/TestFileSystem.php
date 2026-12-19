@@ -24,7 +24,8 @@ use ZipArchive;
  */
 class TestFileSystem extends TestCase {
 
-	use PrivateAccess, DirectoryFiltering;
+	use PrivateAccess;
+	use DirectoryFiltering;
 
 	/**
 	 * SnapshotsDirectory instance.
@@ -114,7 +115,6 @@ class TestFileSystem extends TestCase {
 		$this->assertFileExists( $directory );
 
 		$this->filesystem->get_wp_filesystem()->delete( $directory, true );
-
 	}
 
 	/** @covers ::delete_directory_contents */

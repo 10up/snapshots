@@ -33,7 +33,7 @@
     "10up/wp-scrubber": "^1.0.0"
   },
   "require-dev": {
-    "10up/phpcs-composer": "dev-master",
+    "10up/phpcs-composer": "3.0.0",
     "yoast/wp-test-utils": "^1.1",
     "wp-cli/wp-cli": "^2.8.1",
     "civicrm/composer-downloads-plugin": "dev-master",

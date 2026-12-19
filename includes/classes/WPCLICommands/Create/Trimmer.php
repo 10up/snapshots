@@ -159,7 +159,7 @@ class Trimmer implements SharedService {
 					break;
 				}
 
-				$paged++;
+				++$paged;
 			} while ( $paged * $posts_per_page < $limit );
 
 			$post_ids = array_merge( $post_ids, $posts_for_post_type );

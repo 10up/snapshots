@@ -25,7 +25,10 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 class TestConfigure extends TestCase {
 
-	use PrivateAccess, DirectoryFiltering, WPCLIMocking, CommandTests;
+	use PrivateAccess;
+	use DirectoryFiltering;
+	use WPCLIMocking;
+	use CommandTests;
 
 	/**
 	 * Configure instance.

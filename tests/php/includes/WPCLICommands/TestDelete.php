@@ -22,7 +22,9 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 class TestDelete extends TestCase {
 
-	use PrivateAccess, WPCLIMocking, CommandTests;
+	use PrivateAccess;
+	use WPCLIMocking;
+	use CommandTests;
 
 	/**
 	 * Delete instance.
@@ -40,7 +42,6 @@ class TestDelete extends TestCase {
 		$this->command = ( new Snapshots() )->get_instance( Delete::class );
 
 		$this->set_up_wp_cli_mock();
-
 	}
 
 	/**

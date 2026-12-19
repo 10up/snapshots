@@ -89,7 +89,6 @@ class TestDatabase extends TestCase {
 		// Clean up.
 		$wpdb->query( 'DROP TABLE IF EXISTS test_table_renamed' );
 		$wpdb->query( 'DROP TABLE IF EXISTS test_table' );
-
 	}
 
 	/** @covers ::get_blog_prefix */
@@ -100,6 +99,4 @@ class TestDatabase extends TestCase {
 
 		$this->assertEquals( 'wp_', $prefix );
 	}
-
-
 }
