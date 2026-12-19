@@ -311,14 +311,14 @@ class TestCreate extends TestCase {
 		$this->command->execute(
 			[],
 			[
-				'author_name'    => 'Test Author',
-				'author_email'   => 'email@email.com',
-				'description'    => 'Description!',
-				'format'         => 'json',
-				'include_db'     => true,
-				'include_files'  => false,
-				'repository'     => 'my-repo',
-				'slug'           => 'slug3',
+				'author_name'   => 'Test Author',
+				'author_email'  => 'email@email.com',
+				'description'   => 'Description!',
+				'format'        => 'json',
+				'include_db'    => true,
+				'include_files' => false,
+				'repository'    => 'my-repo',
+				'slug'          => 'slug3',
 			]
 		);
 

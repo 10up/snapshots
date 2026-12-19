@@ -906,6 +906,16 @@ class TestPull extends TestCase {
 		$lines = $this->get_wp_cli_mock()->get_wpcli_mock_calls( 'line' );
 
 		$this->assertCount( 1, $lines );
-		$this->assertSame( [ wp_json_encode( [ 'id' => 'test-id', 'home_url' => home_url() ] ) ], end( $lines ) );
+		$this->assertSame(
+			[
+				wp_json_encode(
+					[
+						'id'       => 'test-id',
+						'home_url' => home_url(),
+					]
+				),
+			],
+			end( $lines )
+		);
 	}
 }

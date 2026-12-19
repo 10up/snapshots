@@ -86,7 +86,13 @@ class TestPush extends TestCase {
 
 		$this->set_private_property( $this->command, 'snapshot_meta', $mock_snapshot_meta );
 
-		$this->command->execute( [ 'test-id' ], [ 'format' => 'json', 'repository' => 'my-repo' ] );
+		$this->command->execute(
+			[ 'test-id' ],
+			[
+				'format'     => 'json',
+				'repository' => 'my-repo',
+			]
+		);
 
 		$lines = $this->get_wp_cli_mock()->get_wpcli_mock_calls( 'line' );
 
