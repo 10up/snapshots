@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "48b3da458c3ce93a6d996cb70a243c94",
+    "content-hash": "c70a21745ca673dee9b6c722869369f8",
     "packages": [
         {
             "name": "10up/wp-scrubber",
@@ -2107,47 +2107,6 @@
             },
             "time": "2023-05-18T04:35:23+00:00",
             "published-time": "2023-05-25T20:10:22+00:00"
-        },
-        {
-            "name": "php-stubs/wordpress-tests-stubs",
-            "version": "v6.2.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/php-stubs/wordpress-tests-stubs.git",
-                "reference": "175f395c814d9f52ebd2c1c64069a3b01ef764e8"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/php-stubs/wordpress-tests-stubs/zipball/175f395c814d9f52ebd2c1c64069a3b01ef764e8",
-                "reference": "175f395c814d9f52ebd2c1c64069a3b01ef764e8",
-                "shasum": ""
-            },
-            "require-dev": {
-                "php": "~7.3 || ~8.0",
-                "php-stubs/generator": "^0.8.0"
-            },
-            "suggest": {
-                "symfony/polyfill-php73": "Symfony polyfill backporting some PHP 7.3+ features to lower PHP versions",
-                "szepeviktor/phpstan-wordpress": "WordPress extensions for PHPStan"
-            },
-            "type": "library",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "description": "WordPress Tests function and class declaration stubs for static analysis.",
-            "homepage": "https://github.com/php-stubs/wordpress-tests-stubs",
-            "keywords": [
-                "PHPStan",
-                "static analysis",
-                "wordpress"
-            ],
-            "support": {
-                "issues": "https://github.com/php-stubs/wordpress-tests-stubs/issues",
-                "source": "https://github.com/php-stubs/wordpress-tests-stubs/tree/v6.2.0"
-            },
-            "time": "2023-05-15T07:50:52+00:00",
-            "published-time": "2023-05-15T07:46:09+00:00"
         },
         {
             "name": "phpcompatibility/php-compatibility",
