@@ -138,9 +138,7 @@ class FileSystem implements SharedService {
 
 		// @phpstan-ignore-next-line
 		if ( is_wp_error( $result ) && 'incompatible_archive' === $result->get_error_code() && strpos( $file, '.sql.gz' ) !== false ) {
-			// Unzip with gzip.
-			$unzip_gzip = sprintf( 'gunzip -c %s > %s', escapeshellarg( $file ), escapeshellarg( snapshots_add_trailing_slash( $destination ) . basename( $file, '.gz' ) ) );
-			$result     = exec( $unzip_gzip ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_exec
+			$result = $this->gunzip_file( $file, snapshots_add_trailing_slash( $destination ) . basename( $file, '.gz' ) );
 
 			if ( false === $result ) {
 				throw new SnapshotsException( 'Unable to unzip file.' );
@@ -152,5 +150,43 @@ class FileSystem implements SharedService {
 		}
 
 		return $result;
+	}
+
+	/**
+	 * Decompresses a gzip file.
+	 *
+	 * @param string $file Gzip file.
+	 * @param string $target File to write to.
+	 * @return bool
+	 */
+	private function gunzip_file( string $file, string $target ) : bool {
+		$source = gzopen( $file, 'rb' );
+
+		if ( false === $source ) {
+			return false;
+		}
+
+		$output = fopen( $target, 'wb' );
+
+		if ( false === $output ) {
+			gzclose( $source );
+			return false;
+		}
+
+		$success = true;
+
+		while ( ! gzeof( $source ) ) {
+			$chunk = gzread( $source, 1048576 );
+
+			if ( false === $chunk || false === fwrite( $output, $chunk ) ) {
+				$success = false;
+				break;
+			}
+		}
+
+		gzclose( $source );
+		fclose( $output );
+
+		return $success;
 	}
 }
