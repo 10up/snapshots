@@ -193,6 +193,64 @@ class TestSearch extends TestCase {
 			);
 	}
 
+	/** @covers ::display_results */
+	public function test_display_results_as_table_shortens_long_values() {
+		$time = time();
+
+		$this->call_private_method(
+			$this->command,
+			'display_results',
+			[
+				[
+					[
+						'time'           => $time,
+						'project'        => str_repeat( 'p', 31 ),
+						'description'    => str_repeat( 'd', 41 ),
+						'contains_files' => 'Yes',
+						'contains_db'    => 'Yes',
+						'files_size'     => 123123,
+						'db_size'        => 123123,
+					],
+				],
+			]
+		);
+
+		$this->get_wp_cli_mock()
+			->assertMethodCalled(
+				'format_items',
+				1,
+				[
+					[
+						'table',
+						[
+							$time => [
+								'ID'                => '',
+								'Project'           => str_repeat( 'p', 27 ) . '...',
+								'Contains files'    => 'Yes',
+								'Contains database' => 'Yes',
+								'Description'       => str_repeat( 'd', 37 ) . '...',
+								'Author'            => '',
+								'Size'              => '240.47 KB',
+								'Multisite'         => 'No',
+								'Created'           => gmdate( 'F j, Y', $time ),
+							],
+						],
+						[
+							'ID',
+							'Project',
+							'Contains files',
+							'Contains database',
+							'Description',
+							'Author',
+							'Size',
+							'Multisite',
+							'Created',
+						],
+					],
+				]
+			);
+	}
+
 	/**  @covers ::display_results */
 	public function test_display_results_logs_message_if_no_results() {
 		$this->call_private_method( $this->command, 'display_results', [ [] ] );

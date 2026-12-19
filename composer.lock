@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "13ed0e9972c4b13fe92ec70c321aefbb",
+    "content-hash": "dbf39368ef4edf070f1f91e807d87550",
     "packages": [
         {
             "name": "10up/wp-scrubber",
@@ -523,57 +523,6 @@
                 }
             ],
             "time": "2023-04-17T16:11:26+00:00"
-        },
-        {
-            "name": "jc21/clitable",
-            "version": "dev-master",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/jc21/clitable.git",
-                "reference": "a9ff1fcdff131d25e90a9ae839a5805f6963b3da"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/jc21/clitable/zipball/a9ff1fcdff131d25e90a9ae839a5805f6963b3da",
-                "reference": "a9ff1fcdff131d25e90a9ae839a5805f6963b3da",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=5.3.0"
-            },
-            "require-dev": {
-                "victorjonsson/markdowndocs": "dev-master"
-            },
-            "default-branch": true,
-            "type": "library",
-            "autoload": {
-                "psr-0": {
-                    "jc21": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-1-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Jamie Curnow",
-                    "email": "jc@jc21.com"
-                }
-            ],
-            "description": "CLI Table output for PHP scripts",
-            "homepage": "https://github.com/jc21/clitable",
-            "keywords": [
-                "cli",
-                "command",
-                "line",
-                "table"
-            ],
-            "support": {
-                "issues": "https://github.com/jc21/clitable/issues",
-                "source": "https://github.com/jc21/clitable/tree/1.2"
-            },
-            "time": "2019-04-28T00:06:48+00:00"
         },
         {
             "name": "mtdowling/jmespath.php",
@@ -4403,7 +4352,6 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "civicrm/composer-downloads-plugin": 20,
-        "jc21/clitable": 20,
         "wordpress/wordpress-develop": 20
     },
     "prefer-stable": false,

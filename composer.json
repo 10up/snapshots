@@ -29,7 +29,6 @@
   "require": {
     "php": ">=8.2",
     "aws/aws-sdk-php": "^3.254",
-    "jc21/clitable": "dev-master",
     "10up/wp-scrubber": "^1.0.0"
   },
   "require-dev": {

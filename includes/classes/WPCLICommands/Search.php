@@ -10,7 +10,6 @@ namespace TenUp\Snapshots\WPCLICommands;
 use Exception;
 use TenUp\Snapshots\Exceptions\SnapshotsException;
 use TenUp\Snapshots\WPCLI\WPCLICommand;
-use jc21\CliTable;
 
 use function TenUp\Snapshots\Utils\wp_cli;
 
@@ -122,20 +121,6 @@ final class Search extends WPCLICommand {
 		$output_format = $this->get_output_format();
 
 		if ( 'table' === $output_format ) {
-			$table = new CliTable();
-			$table->setTableColor( 'blue' );
-			$table->setHeaderColor( 'cyan' );
-
-			$table->addField( 'ID', 'ID', false );
-			$table->addField( 'Project', 'Project', false );
-			$table->addField( 'Files', 'Contains files', false );
-			$table->addField( 'DB', 'Contains database', false );
-			$table->addField( 'Description', 'Description', false );
-			$table->addField( 'Author', 'Author', false );
-			$table->addField( 'Size', 'Size', false );
-			$table->addField( 'Multisite', 'Multisite', false );
-			$table->addField( 'Created', 'Created', false );
-
 			// Max out the description at 40 chars and the project at 35, and remove the time from the created field.
 			$rows = array_map(
 				function( $row ) {
@@ -154,18 +139,13 @@ final class Search extends WPCLICommand {
 				},
 				$rows
 			);
-
-			$table->injectData( $rows );
-
-			$table->display();
-
-		} else {
-			wp_cli()::format_items(
-				$output_format,
-				$rows,
-				array_keys( reset( $rows ) )
-			);
 		}
+
+		wp_cli()::format_items(
+			$output_format,
+			$rows,
+			array_keys( reset( $rows ) )
+		);
 	}
 
 	/**
