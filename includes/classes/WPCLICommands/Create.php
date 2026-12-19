@@ -226,7 +226,7 @@ class Create extends WPCLICommand {
 
 		$args = $this->get_create_args( $contains_db, $contains_files );
 
-		if ( $contains_db && ! empty( $args['scrub_config'] ) ) {
+		if ( $contains_db && is_string( $args['scrub_config'] ) && '' !== $args['scrub_config'] ) {
 			$this->load_scrub_config( $args['scrub_config'] );
 		}
 
@@ -258,7 +258,7 @@ class Create extends WPCLICommand {
 		}
 
 		if ( $args['contains_db'] ) {
-			if ( ! empty( $args['scrub_config'] ) ) {
+			if ( is_string( $args['scrub_config'] ?? null ) && '' !== $args['scrub_config'] ) {
 				$args['scrub_config_hash'] = $this->scrub_with_config( $args['scrub_config'] );
 			}
 
@@ -294,7 +294,7 @@ class Create extends WPCLICommand {
 	 *
 	 * @param string $file Path to the config file.
 	 *
-	 * @return array The config object and the file contents.
+	 * @return array{0: object, 1: string} The config object and the file contents.
 	 *
 	 * @throws SnapshotsException If the config cannot be loaded or is invalid.
 	 */
@@ -308,6 +308,11 @@ class Create extends WPCLICommand {
 		}
 
 		$contents = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+
+		if ( false === $contents ) {
+			throw new SnapshotsException( sprintf( 'Scrub config file %s cannot be read.', $file ) );
+		}
+
 		$config   = json_decode( $contents );
 
 		if ( ! is_object( $config ) ) {
@@ -316,8 +321,8 @@ class Create extends WPCLICommand {
 
 		$errors = ( new JSONValidation( $config ) )->get_errors();
 
-		if ( ! empty( $errors ) ) {
-			throw new SnapshotsException( 'Errors found in scrub config: ' . implode( ' ', $errors ) );
+		if ( is_array( $errors ) && ! empty( $errors ) ) {
+			throw new SnapshotsException( 'Errors found in scrub config: ' . implode( ' ', array_filter( $errors, 'is_string' ) ) );
 		}
 
 		return [ $config, $contents ];
@@ -335,9 +340,23 @@ class Create extends WPCLICommand {
 	protected function scrub_with_config( string $file ) : string {
 		list( $config, $contents ) = $this->load_scrub_config( $file );
 
+		if ( ! class_exists( JSONScrubber::class ) ) {
+			throw new SnapshotsException( 'The --scrub_config option needs wp-scrubber 1.1 or newer.' );
+		}
+
 		$this->log( 'Scrubbing database...' );
 
-		$site_ids = is_multisite() ? get_sites( [ 'fields' => 'ids', 'number' => 0 ] ) : [ get_current_blog_id() ];
+		$site_ids = [ get_current_blog_id() ];
+
+		if ( is_multisite() ) {
+			$site_ids = [];
+
+			foreach ( (array) get_sites( [ 'number' => 0 ] ) as $site ) {
+				if ( $site instanceof \WP_Site ) {
+					$site_ids[] = (int) $site->blog_id;
+				}
+			}
+		}
 
 		foreach ( $site_ids as $site_id ) {
 			switch_to_blog( $site_id );

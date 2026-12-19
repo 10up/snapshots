@@ -356,7 +356,14 @@ class TestCreate extends TestCase {
 		$this->expectException( SnapshotsException::class );
 		$this->expectExceptionMessage( 'The --scrub_config option needs wp-scrubber 1.1 or newer.' );
 
-		$this->command->create( [ 'contains_db' => true, 'contains_files' => false, 'scrub_config' => 'scrub.json' ], 'test-id' );
+		$this->command->create(
+			[
+				'contains_db'    => true,
+				'contains_files' => false,
+				'scrub_config'   => 'scrub.json',
+			],
+			'test-id'
+		);
 	}
 
 	/**
@@ -387,7 +394,10 @@ class TestCreate extends TestCase {
 		$this->set_private_property( $this->command, 'dumper', $mock_dumper );
 		$this->set_private_property( $this->command, 'snapshot_meta', $this->createMock( SnapshotMeta::class ) );
 
-		$test_args = [ 'contains_db' => true, 'contains_files' => false ];
+		$test_args = [
+			'contains_db'    => true,
+			'contains_files' => false,
+		];
 		$calls     = [];
 
 		add_action(
