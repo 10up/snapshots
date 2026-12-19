@@ -70,7 +70,7 @@ class TestSingleSiteURLReplacer extends TestCase {
 
 		// Drop wp_blogs if it exists.
 		global $wpdb;
-		if ( $wpdb->get_var( "SHOW TABLES LIKE 'wp_blogs'" ) === 'wp_blogs' ) {
+		if ( ! is_multisite() && $wpdb->get_var( "SHOW TABLES LIKE 'wp_blogs'" ) === 'wp_blogs' ) {
 			$wpdb->query( 'DROP TABLE wp_blogs' );
 		}
 	}
@@ -204,6 +204,8 @@ class TestSingleSiteURLReplacer extends TestCase {
 
 	/** @covers ::replace_urls */
 	public function test_replace_urls() {
+		$tables = is_multisite() ? 'wp_blogmeta wp_blogs wp_commentmeta wp_comments wp_links wp_options wp_postmeta wp_posts wp_registration_log wp_signups wp_site wp_sitemeta wp_termmeta wp_usermeta wp_users' : 'wp_commentmeta wp_comments wp_links wp_options wp_postmeta wp_posts wp_termmeta wp_usermeta wp_users';
+
 		$this->url_replacer->replace_urls();
 
 		$this->get_wp_cli_mock()->assertMethodCalled(
@@ -211,7 +213,7 @@ class TestSingleSiteURLReplacer extends TestCase {
 			2,
 			[
 				[
-					'search-replace http://home-url.com readline2 wp_commentmeta wp_comments wp_links wp_options wp_postmeta wp_posts wp_termmeta wp_usermeta wp_users --precise --skip-themes --skip-plugins --skip-packages',
+					'search-replace http://home-url.com readline2 ' . $tables . ' --precise --skip-themes --skip-plugins --skip-packages',
 					[
 						'launch'     => true,
 						'exit_error' => false,
@@ -219,7 +221,7 @@ class TestSingleSiteURLReplacer extends TestCase {
 					],
 				],
 				[
-					'search-replace http://site-url.com readline3 wp_commentmeta wp_comments wp_links wp_options wp_postmeta wp_posts wp_termmeta wp_usermeta wp_users --precise --skip-themes --skip-plugins --skip-packages',
+					'search-replace http://site-url.com readline3 ' . $tables . ' --precise --skip-themes --skip-plugins --skip-packages',
 					[
 						'launch'     => true,
 						'exit_error' => false,
