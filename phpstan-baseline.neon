@@ -2833,18 +2833,6 @@ parameters:
 			path: includes/classes/WordPress/Database.php
 
 		-
-			rawMessage: 'Parameter #1 $query of method wpdb::prepare() expects literal-string, non-falsy-string given.'
-			identifier: argument.type
-			count: 1
-			path: includes/classes/WordPress/Database.php
-
-		-
-			rawMessage: 'Parameter #1 $query of method wpdb::query() expects string, string|null given.'
-			identifier: argument.type
-			count: 1
-			path: includes/classes/WordPress/Database.php
-
-		-
 			rawMessage: 'Parameter #2 $output of method wpdb::get_results() expects string, mixed given.'
 			identifier: argument.type
 			count: 1
