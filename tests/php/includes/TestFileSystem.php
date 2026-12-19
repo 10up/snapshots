@@ -55,7 +55,11 @@ class TestFileSystem extends TestCase {
 	}
 
 	public function test_get_wp_filesystem_ignores_filesystem_method_filter() {
-		$callback = static function () {
+		global $wp_filesystem;
+
+		$original      = $wp_filesystem;
+		$wp_filesystem = null;
+		$callback      = static function () {
 			return 'ftpext';
 		};
 
@@ -64,8 +68,9 @@ class TestFileSystem extends TestCase {
 		$result = ( new FileSystem() )->get_wp_filesystem();
 
 		remove_filter( 'filesystem_method', $callback, PHP_INT_MAX );
+		$wp_filesystem = $original;
 
-		$this->assertInstanceOf( \WP_Filesystem_Direct_Shim::class, $result );
+		$this->assertInstanceOf( \WP_Filesystem_Direct::class, $result );
 	}
 
 	public function test_constructor() {
