@@ -64,13 +64,15 @@ class Create extends WPCLICommand {
 		try {
 			$this->set_args( $args );
 			$this->set_assoc_args( $assoc_args );
+			$this->set_up_logger_for_format();
 
 			$id = $this->run();
 
-			wp_cli()::success( $this->get_success_message( $id ) );
-
 			if ( 'json' === $this->get_assoc_arg( 'format' ) ) {
+				$this->log( $this->get_success_message( $id ), 'success' );
 				wp_cli()::line( wp_json_encode( $this->get_json_data( $id ) ) );
+			} else {
+				wp_cli()::success( $this->get_success_message( $id ) );
 			}
 		} catch ( Exception $e ) {
 			wp_cli()::error( $e->getMessage() );
@@ -189,7 +191,7 @@ class Create extends WPCLICommand {
 				[
 					'type'        => 'assoc',
 					'name'        => 'format',
-					'description' => 'Output format: text or json. With json, the last line of output is a JSON object.',
+					'description' => 'Output format: text or json. With json, stdout contains only a JSON object and log messages go to stderr.',
 					'optional'    => true,
 					'default'     => 'text',
 					'options'     => [ 'text', 'json' ],

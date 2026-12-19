@@ -326,6 +326,8 @@ class TestCreate extends TestCase {
 		$data  = json_decode( end( $lines )[0], true );
 		$id    = $data['id'];
 
+		$this->assertCount( 1, $lines );
+
 		$this->assertSame(
 			[
 				'id'             => $id,

@@ -81,6 +81,7 @@ final class Pull extends WPCLICommand {
 		try {
 			$this->set_args( $args );
 			$this->set_assoc_args( $assoc_args );
+			$this->set_up_logger_for_format();
 
 			$this->log( 'Security Warning: Snapshots creates copies of your codebase and database. This could result in data retention policy issues, please exercise extreme caution when using production data.', 'warning' );
 
@@ -235,7 +236,7 @@ final class Pull extends WPCLICommand {
 				[
 					'type'        => 'assoc',
 					'name'        => 'format',
-					'description' => 'Output format: text or json. With json, the last line of output is a JSON object.',
+					'description' => 'Output format: text or json. With json, stdout contains only a JSON object and log messages go to stderr.',
 					'optional'    => true,
 					'default'     => 'text',
 					'options'     => [ 'text', 'json' ],
