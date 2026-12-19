@@ -90,8 +90,16 @@ jobs:
         run: composer run static
 
   phpunit_single_site:
-    name: PHP Unit (Single Site)
+    name: PHP Unit (Single Site, PHP ${{ matrix.php }})
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4', '8.5']
+
+    env:
+      WP_ENV_PHP_VERSION: ${{ matrix.php }}
 
     steps:
       - name: Checkout
