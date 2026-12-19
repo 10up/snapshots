@@ -110,7 +110,7 @@ class TestSnapshotsDirectory extends TestCase {
 			exec( 'rm -rf ' . escapeshellarg( $profile_path ) );
 		}
 
-		$this->assertEquals( $profile_path . '/.wpsnapshots/', $directory );
+		$this->assertEquals( $profile_path . '/.wpsnapshots', $directory );
 	}
 
 	/**
