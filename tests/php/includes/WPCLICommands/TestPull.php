@@ -747,7 +747,11 @@ class TestPull extends TestCase {
 
 	/** @covers ::get_site_mapping */
 	public function test_get_site_mapping_throws_for_multisite_entry_without_blog_id() {
-		$test_local_meta = [ 'contains_files' => true, 'contains_db' => true, 'multisite' => true ];
+		$test_local_meta = [
+			'contains_files' => true,
+			'contains_db'    => true,
+			'multisite'      => true,
+		];
 
 		$this->mock_snapshot_meta( $test_local_meta );
 
