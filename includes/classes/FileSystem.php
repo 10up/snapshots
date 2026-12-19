@@ -38,6 +38,14 @@ class FileSystem implements SharedService {
 				require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-base.php';
 				require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-direct.php';
 
+				if ( ! defined( 'FS_CHMOD_DIR' ) ) {
+					define( 'FS_CHMOD_DIR', ( fileperms( ABSPATH ) & 0777 | 0755 ) );
+				}
+
+				if ( ! defined( 'FS_CHMOD_FILE' ) ) {
+					define( 'FS_CHMOD_FILE', ( fileperms( ABSPATH . 'index.php' ) & 0777 | 0644 ) );
+				}
+
 				$this->wp_filesystem = new \WP_Filesystem_Direct( null );
 			} else {
 				require_once TENUP_SNAPSHOTS_DIR . '/includes/lib/wp-file-system-direct-shim.php';
