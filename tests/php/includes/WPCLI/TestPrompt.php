@@ -223,6 +223,85 @@ class TestPrompt extends TestCase {
 
 		$this->assertEquals( true, $this->prompt->get_flag_or_prompt( $args, 'nonexistent_key', 'Prompt?', true ) );
 	}
+
+	/**
+	 * String flag values are read as booleans.
+	 *
+	 * @covers ::get_flag_or_prompt
+	 */
+	public function test_string_flag_values_are_read_as_booleans() {
+		$values = [
+			'false' => false,
+			'0'     => false,
+			'no'    => false,
+			'true'  => true,
+			'1'     => true,
+			'yes'   => true,
+		];
+
+		foreach ( $values as $value => $expected ) {
+			$args = [ 'include_files' => (string) $value ];
+
+			$this->assertSame( $expected, $this->prompt->get_flag_or_prompt( $args, 'include_files', 'Prompt?', true ), "Flag value $value was not read as expected." );
+		}
+	}
+
+	/**
+	 * A prompt with no input uses its default and warns.
+	 *
+	 * @covers ::get_arg_or_prompt
+	 * @covers ::get_flag_or_prompt
+	 * @covers ::readline
+	 */
+	public function test_uses_default_when_prompt_has_no_input() {
+		$readline_mock = function() {
+			return function() {
+				return false;
+			};
+		};
+
+		add_filter( 'snapshots_readline', $readline_mock );
+
+		$config = [
+			'key'     => 'test',
+			'prompt'  => 'Test?',
+			'default' => 'fallback',
+		];
+
+		$this->assertSame( [ 'test' => 'fallback' ], $this->prompt->get_arg_or_prompt( [], $config ) );
+		$this->assertTrue( $this->prompt->get_flag_or_prompt( [], 'include_files', 'Include files?', true ) );
+		$this->assertFalse( $this->prompt->get_flag_or_prompt( [], 'include_files', 'Include files?', false ) );
+
+		$this->get_wp_cli_mock()->assertMethodCalled( 'warning', 3 );
+		$this->assertSame( [ 'No input for prompt "Test?". Using the default: fallback.' ], $this->get_wp_cli_mock()->get_wpcli_mock_calls( 'warning' )[0] );
+
+		remove_filter( 'snapshots_readline', $readline_mock );
+	}
+
+	/**
+	 * A prompt with no input and no default throws and names the prompt.
+	 *
+	 * @covers ::get_arg_or_prompt
+	 * @covers ::readline
+	 */
+	public function test_throws_when_prompt_has_no_input_and_no_default() {
+		$readline_mock = function() {
+			return function() {
+				return false;
+			};
+		};
+
+		add_filter( 'snapshots_readline', $readline_mock );
+
+		$this->expectException( SnapshotsException::class );
+		$this->expectExceptionMessage( 'The prompt "Test?" has no input to read and no default.' );
+
+		$this->prompt->get_arg_or_prompt(
+			[],
+			[
+				'key'    => 'test',
+				'prompt' => 'Test?',
+			]
+		);
+	}
 }
-
-
