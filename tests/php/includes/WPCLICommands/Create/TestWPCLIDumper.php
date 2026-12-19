@@ -8,6 +8,7 @@
 namespace TenUp\Snapshots\Tests\WPCLICommands\Create;
 
 use PHPUnit\Framework\MockObject\MockObject;
+use TenUp\Snapshots\Log\LoggerInterface;
 use TenUp\Snapshots\Snapshots;
 use TenUp\Snapshots\Tests\Fixtures\DirectoryFiltering;
 use TenUp\Snapshots\Tests\Fixtures\PrivateAccess;
@@ -176,6 +177,41 @@ class TestWPCLIDBExport extends TestCase {
 
 		$this->assertStringNotContainsString( 'wp_' . $site_id . '_comments', $calls[0][0] );
 		$this->assertFalse( file_exists( $this->get_directory_path() . '/test-id/data-empty.sql' ) );
+	}
+
+	/**
+	 * @covers ::run_command
+	 */
+	public function test_dump_skips_tables_of_sites_that_do_not_exist() {
+		global $wpdb;
+
+		$wpdb->query( "CREATE TABLE IF NOT EXISTS {$wpdb->base_prefix}99_users LIKE {$wpdb->users}" );
+		$wpdb->query( "CREATE TABLE IF NOT EXISTS {$wpdb->base_prefix}2fa_test (id INT)" );
+
+		$this->set_private_property( $this->wpcli_dumper, 'trimmer', $this->createMock( Trimmer::class ) );
+		$this->set_private_property( $this->wpcli_dumper, 'scrubber', $this->createMock( Scrubber::class ) );
+
+		$logged = [];
+		$logger = $this->createMock( LoggerInterface::class );
+		$logger->method( 'log' )->willReturnCallback(
+			function ( $message, $type = 'info' ) use ( &$logged ) {
+				$logged[] = [ $message, $type ];
+			}
+		);
+		$this->wpcli_dumper->set_logger( $logger );
+
+		$this->create_file( $this->get_directory_path() . '/test-id/data.sql' );
+		$this->create_file( $this->get_directory_path() . '/test-id/data-empty.sql' );
+
+		$this->wpcli_dumper->dump( 'test-id', [] );
+
+		$wpdb->query( "DROP TABLE {$wpdb->base_prefix}99_users, {$wpdb->base_prefix}2fa_test" );
+
+		$command = $this->get_wp_cli_mock()->get_wpcli_mock_calls( 'runcommand' )[0][0];
+
+		$this->assertStringNotContainsString( 'wp_99_users', $command );
+		$this->assertStringContainsString( 'wp_2fa_test,', $command );
+		$this->assertContains( [ 'Skipped table wp_99_users: site 99 does not exist in this install.', 'warning' ], $logged );
 	}
 
 	/**

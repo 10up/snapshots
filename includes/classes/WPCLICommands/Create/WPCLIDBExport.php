@@ -138,6 +138,12 @@ class WPCLIDBExport implements DBExportInterface {
 
 		$tables       = $this->wordpress_database->get_tables();
 		$empty_tables = [];
+		$site_ids     = is_multisite() ? (array) get_sites(
+			[
+				'fields' => 'ids',
+				'number' => 0,
+			]
+		) : [];
 
 		foreach ( $tables as $table ) {
 			if ( ! is_string( $table ) ) {
@@ -151,6 +157,11 @@ class WPCLIDBExport implements DBExportInterface {
 
 			// Skip if table ends with _temp
 			if ( substr( $table, -5 ) === '_temp' ) {
+				continue;
+			}
+
+			if ( preg_match( '/^' . preg_quote( $wpdb->base_prefix, '/' ) . '(\d+)_/', $table, $matches ) && ! in_array( (int) $matches[1], $site_ids, true ) ) {
+				$this->log( "Skipped table {$table}: site {$matches[1]} does not exist in this install.", 'warning' );
 				continue;
 			}
 
