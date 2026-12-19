@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b6e80f46cd80c17721b306a7e680b416",
+    "content-hash": "1dfcf1b09c157263294b9a3650d4f99c",
     "packages": [
         {
             "name": "10up/wp-scrubber",
@@ -4123,9 +4123,9 @@
     },
     "prefer-stable": false,
     "prefer-lowest": false,
-    "platform": {},
-    "platform-dev": {
-        "php": ">=7.3"
+    "platform": {
+        "php": ">=8.2"
     },
+    "platform-dev": {},
     "plugin-api-version": "2.6.0"
 }
