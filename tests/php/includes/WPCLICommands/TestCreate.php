@@ -9,6 +9,7 @@ namespace TenUp\Snapshots\Tests\Commands;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use TenUp\Snapshots\Exceptions\SnapshotsException;
+use TenUp\Snapshots\SnapshotsDirectory;
 use TenUp\Snapshots\Snapshots;
 use TenUp\Snapshots\Snapshots\FileZipper;
 use TenUp\Snapshots\Snapshots\SnapshotMeta;
@@ -339,5 +340,89 @@ class TestCreate extends TestCase {
 			],
 			$data
 		);
+	}
+
+	/**
+	 * @covers ::create
+	 * @covers ::scrub_with_config
+	 */
+	public function test_create_throws_when_scrubber_classes_are_missing() {
+		if ( class_exists( 'TenUpWPScrubber\\JSONScrubber' ) ) {
+			$this->markTestSkipped( 'wp-scrubber 1.1 or newer is installed.' );
+		}
+
+		$this->set_private_property( $this->command, 'dumper', $this->createMock( WPCLIDBExport::class ) );
+
+		$this->expectException( SnapshotsException::class );
+		$this->expectExceptionMessage( 'The --scrub_config option needs wp-scrubber 1.1 or newer.' );
+
+		$this->command->create(
+			[
+				'contains_db'    => true,
+				'contains_files' => false,
+				'scrub_config'   => 'scrub.json',
+			],
+			'test-id'
+		);
+	}
+
+	/**
+	 * @covers ::run
+	 * @covers ::load_scrub_config
+	 */
+	public function test_run_checks_scrub_config_before_creating_the_directory() {
+		$mock_filesystem = $this->createMock( SnapshotsDirectory::class );
+		$mock_filesystem->expects( $this->never() )->method( 'create_directory' );
+
+		$this->set_private_property( $this->command, 'snapshots_filesystem', $mock_filesystem );
+
+		$this->command->set_assoc_arg( 'include_db', true );
+		$this->command->set_assoc_arg( 'include_files', false );
+		$this->command->set_assoc_arg( 'scrub_config', '/missing/scrub.json' );
+
+		$this->expectException( SnapshotsException::class );
+
+		$this->command->run();
+	}
+
+	/**
+	 * @covers ::create
+	 */
+	public function test_create_fires_before_dump_action() {
+		$mock_dumper = $this->createMock( WPCLIDBExport::class );
+
+		$this->set_private_property( $this->command, 'dumper', $mock_dumper );
+		$this->set_private_property( $this->command, 'snapshot_meta', $this->createMock( SnapshotMeta::class ) );
+
+		$test_args = [
+			'contains_db'    => true,
+			'contains_files' => false,
+		];
+		$calls     = [];
+
+		add_action(
+			'snapshots_before_dump',
+			function ( $id, $args ) use ( &$calls ) {
+				$calls[] = [ $id, $args ];
+			},
+			10,
+			2
+		);
+
+		$mock_dumper->expects( $this->once() )
+			->method( 'dump' )
+			->willReturnCallback(
+				function () use ( &$calls ) {
+					$this->assertCount( 1, $calls );
+
+					return 0;
+				}
+			);
+
+		$this->command->create( $test_args, 'test-id' );
+
+		$this->assertSame( [ [ 'test-id', $test_args ] ], $calls );
+
+		remove_all_actions( 'snapshots_before_dump' );
 	}
 }

@@ -8,6 +8,8 @@
 namespace TenUp\Snapshots\WPCLICommands;
 
 use Exception;
+use TenUpWPScrubber\JSONScrubber;
+use TenUpWPScrubber\JSONValidation;
 use TenUp\Snapshots\Exceptions\SnapshotsException;
 use TenUp\Snapshots\Infrastructure\Service;
 use TenUp\Snapshots\Snapshots\DBExportInterface;
@@ -196,6 +198,12 @@ class Create extends WPCLICommand {
 					'default'     => 'text',
 					'options'     => [ 'text', 'json' ],
 				],
+				[
+					'type'        => 'assoc',
+					'name'        => 'scrub_config',
+					'description' => 'Path to a wp-scrubber JSON config file to run before the database dump. Note that this action will modify your local.',
+					'optional'    => true,
+				],
 			],
 			'when'      => 'after_wp_load',
 		];
@@ -216,9 +224,15 @@ class Create extends WPCLICommand {
 			throw new SnapshotsException( 'You must include either the database or files in the snapshot.' );
 		}
 
+		$args = $this->get_create_args( $contains_db, $contains_files );
+
+		if ( $contains_db && is_string( $args['scrub_config'] ) && '' !== $args['scrub_config'] ) {
+			$this->load_scrub_config( $args['scrub_config'] );
+		}
+
 		$id = md5( time() . wp_rand() );
 		$this->snapshots_filesystem->create_directory( $id );
-		return $this->create( $this->get_create_args( $contains_db, $contains_files ), $id );
+		return $this->create( $args, $id );
 	}
 
 	/**
@@ -244,7 +258,19 @@ class Create extends WPCLICommand {
 		}
 
 		if ( $args['contains_db'] ) {
+			if ( is_string( $args['scrub_config'] ?? null ) && '' !== $args['scrub_config'] ) {
+				$args['scrub_config_hash'] = $this->scrub_with_config( $args['scrub_config'] );
+			}
+
 			$this->log( 'Saving database...' );
+
+			/**
+			 * Fires right before the database is dumped.
+			 *
+			 * @param string $id   Snapshot ID.
+			 * @param array  $args Snapshot arguments.
+			 */
+			do_action( 'snapshots_before_dump', $id, $args );
 
 			$args['db_size'] = $this->dumper->dump( $id, $args );
 		}
@@ -261,6 +287,92 @@ class Create extends WPCLICommand {
 		$this->snapshot_meta->generate( $id, $args );
 
 		return $id;
+	}
+
+	/**
+	 * Loads and validates a wp-scrubber JSON config.
+	 *
+	 * @param string $file Path to the config file.
+	 *
+	 * @return array{0: object, 1: string} The config object and the file contents.
+	 *
+	 * @throws SnapshotsException If the config cannot be loaded or is invalid.
+	 */
+	protected function load_scrub_config( string $file ) : array {
+		if ( ! class_exists( JSONValidation::class ) || ! class_exists( JSONScrubber::class ) ) {
+			throw new SnapshotsException( 'The --scrub_config option needs wp-scrubber 1.1 or newer.' );
+		}
+
+		if ( ! is_readable( $file ) ) {
+			throw new SnapshotsException( sprintf( 'Scrub config file %s cannot be read.', $file ) );
+		}
+
+		$contents = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+
+		if ( false === $contents ) {
+			throw new SnapshotsException( sprintf( 'Scrub config file %s cannot be read.', $file ) );
+		}
+
+		$config   = json_decode( $contents );
+
+		if ( ! is_object( $config ) ) {
+			throw new SnapshotsException( 'Scrub config file is not valid JSON.' );
+		}
+
+		$errors = ( new JSONValidation( $config ) )->get_errors();
+
+		if ( is_array( $errors ) && ! empty( $errors ) ) {
+			throw new SnapshotsException( 'Errors found in scrub config: ' . implode( ' ', array_filter( $errors, 'is_string' ) ) );
+		}
+
+		return [ $config, $contents ];
+	}
+
+	/**
+	 * Runs a wp-scrubber JSON config against the local database.
+	 *
+	 * @param string $file Path to the config file.
+	 *
+	 * @return string SHA-256 hash of the config file contents.
+	 *
+	 * @throws SnapshotsException If the config cannot be loaded or is invalid.
+	 */
+	protected function scrub_with_config( string $file ) : string {
+		list( $config, $contents ) = $this->load_scrub_config( $file );
+
+		if ( ! class_exists( JSONScrubber::class ) ) {
+			throw new SnapshotsException( 'The --scrub_config option needs wp-scrubber 1.1 or newer.' );
+		}
+
+		$this->log( 'Scrubbing database...' );
+
+		$site_ids = [ get_current_blog_id() ];
+
+		if ( is_multisite() ) {
+			$site_ids = [];
+
+			foreach ( (array) get_sites( [ 'number' => 0 ] ) as $site ) {
+				if ( $site instanceof \WP_Site ) {
+					$site_ids[] = (int) $site->blog_id;
+				}
+			}
+		}
+
+		foreach ( $site_ids as $site_id ) {
+			switch_to_blog( $site_id );
+
+			$scrubber = new JSONScrubber( $config );
+			$scrubber->scrub_users();
+			$scrubber->scrub_post_types();
+			$scrubber->scrub_taxonomies();
+			$scrubber->scrub_options();
+			$scrubber->scrub_custom_tables();
+			$scrubber->truncate_tables();
+
+			restore_current_blog();
+		}
+
+		return hash( 'sha256', $contents );
 	}
 
 	/**
@@ -325,6 +437,7 @@ class Create extends WPCLICommand {
 			),
 			'region'               => $this->get_region( $repository ),
 			'repository'           => $repository,
+			'scrub_config'         => $this->get_assoc_arg( 'scrub_config' ),
 			'small'                => $this->get_assoc_arg( 'small' ),
 			'wp_version'           => $this->get_assoc_arg( 'wp_version' ),
 		];

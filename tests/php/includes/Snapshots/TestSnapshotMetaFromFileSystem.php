@@ -332,4 +332,27 @@ class TestSnapshotMetaFromFileSystem extends TestCase {
 			json_decode( file_get_contents( $this->get_directory_path() . '/test-id-2/meta.json' ), true )
 		);
 	}
+
+	/** @covers ::generate */
+	public function test_generate_records_scrub_config_hash() {
+		$this->meta->generate(
+			'test-id-3',
+			[
+				'author' => [
+					'name' => 'Test Author',
+					'email' => 'e@ma.il',
+				],
+				'repository' => 'test-repo',
+				'description' => 'Test description',
+				'project' => 'test-project',
+				'contains_files' => true,
+				'contains_db' => true,
+				'scrub_config_hash' => 'abc123',
+			]
+		);
+
+		$meta = json_decode( file_get_contents( $this->get_directory_path() . '/test-id-3/meta.json' ), true );
+
+		$this->assertSame( 'abc123', $meta['scrub_config_hash'] );
+	}
 }
