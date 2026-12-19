@@ -158,8 +158,11 @@ jobs:
           tools: wp-cli
           coverage: none
 
+      - name: Build package zip
+        run: git archive --prefix=snapshots/ --format=zip -o "$RUNNER_TEMP/snapshots.zip" HEAD
+
       - name: Install package
-        run: wp package install "$GITHUB_WORKSPACE"
+        run: wp package install "$RUNNER_TEMP/snapshots.zip"
 
       - name: Check command is registered
         run: wp help snapshots
