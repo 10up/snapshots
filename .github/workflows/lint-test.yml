@@ -143,3 +143,28 @@ jobs:
       - name: Run PHPUnit
         run: npm run test:php
 
+  package_install:
+    name: WP-CLI Package Install
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Set PHP version
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: wp-cli
+          coverage: none
+
+      - name: Build package zip
+        run: git archive --prefix=snapshots/ --format=zip -o "$RUNNER_TEMP/snapshots.zip" HEAD
+
+      - name: Install package
+        working-directory: ${{ runner.temp }}
+        run: wp package install "$RUNNER_TEMP/snapshots.zip"
+
+      - name: Check command is registered
+        working-directory: ${{ runner.temp }}
+        run: wp help snapshots
