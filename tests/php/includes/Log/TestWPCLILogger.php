@@ -20,7 +20,8 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 class TestWPCLILogger extends TestCase {
 
-	use PrivateAccess, WPCLIMocking;
+	use PrivateAccess;
+	use WPCLIMocking;
 
 	/**
 	 * Test setup.
