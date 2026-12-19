@@ -8,6 +8,7 @@
 namespace TenUp\Snapshots\Tests\WPCLICommands\Create;
 
 use PHPUnit\Framework\MockObject\MockObject;
+use TenUp\Snapshots\Log\LoggerInterface;
 use TenUp\Snapshots\Snapshots;
 use TenUp\Snapshots\Tests\Fixtures\DirectoryFiltering;
 use TenUp\Snapshots\Tests\Fixtures\PrivateAccess;
@@ -190,6 +191,15 @@ class TestWPCLIDBExport extends TestCase {
 		$this->set_private_property( $this->wpcli_dumper, 'trimmer', $this->createMock( Trimmer::class ) );
 		$this->set_private_property( $this->wpcli_dumper, 'scrubber', $this->createMock( Scrubber::class ) );
 
+		$logged = [];
+		$logger = $this->createMock( LoggerInterface::class );
+		$logger->method( 'log' )->willReturnCallback(
+			function ( $message, $type = 'info' ) use ( &$logged ) {
+				$logged[] = [ $message, $type ];
+			}
+		);
+		$this->wpcli_dumper->set_logger( $logger );
+
 		$this->create_file( $this->get_directory_path() . '/test-id/data.sql' );
 		$this->create_file( $this->get_directory_path() . '/test-id/data-empty.sql' );
 
@@ -201,6 +211,7 @@ class TestWPCLIDBExport extends TestCase {
 
 		$this->assertStringNotContainsString( 'wp_99_users', $command );
 		$this->assertStringContainsString( 'wp_2fa_test,', $command );
+		$this->assertContains( [ 'Skipped table wp_99_users: site 99 does not exist in this install.', 'warning' ], $logged );
 	}
 
 	/**
