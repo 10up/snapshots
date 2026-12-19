@@ -156,7 +156,7 @@ abstract class WPCLICommand implements Conditional, Module {
 	/**
 	 * Sends log output to stderr when the output format is json.
 	 */
-	protected function set_up_logger_for_format() {
+	protected function set_up_logger_for_format() : void {
 		if ( 'json' === $this->get_assoc_arg( 'format' ) && $this->logger instanceof WPCLILogger ) {
 			$this->logger->use_stderr();
 		}

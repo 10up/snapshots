@@ -353,7 +353,7 @@ class Create extends WPCLICommand {
 	 *
 	 * @param string $id The snapshot ID.
 	 *
-	 * @return array
+	 * @return array<string, mixed>
 	 */
 	protected function get_json_data( string $id ) : array {
 		$meta = (array) $this->snapshot_meta->get_local( $id, $this->get_repository_name() );

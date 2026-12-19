@@ -26,7 +26,7 @@ class WPCLILogger implements LoggerInterface {
 	/**
 	 * Writes log messages to stderr instead of stdout.
 	 */
-	public function use_stderr() {
+	public function use_stderr() : void {
 		$this->stream = STDERR;
 	}
 
@@ -54,7 +54,7 @@ class WPCLILogger implements LoggerInterface {
 				break;
 		}
 
-		if ( $this->stream ) {
+		if ( $this->stream && is_string( $line ) ) {
 			fwrite( $this->stream, $line . PHP_EOL ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
 			return;
 		}
