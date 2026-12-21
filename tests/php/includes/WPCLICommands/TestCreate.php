@@ -351,6 +351,7 @@ class TestCreate extends TestCase {
 		$mock_config = $this->createMock( SnapshotsConfigInterface::class );
 		$mock_config->method( 'get_user_name' )->willReturn( 'Config Author' );
 		$mock_config->method( 'get_user_email' )->willReturn( 'config@email.com' );
+		$mock_config->method( 'get_repository_region' )->willReturn( 'us-west-1' );
 
 		$this->set_private_property( $this->command, 'config', $mock_config );
 
@@ -384,6 +385,7 @@ class TestCreate extends TestCase {
 		$mock_config = $this->createMock( SnapshotsConfigInterface::class );
 		$mock_config->method( 'get_user_name' )->willReturn( 'Config Author' );
 		$mock_config->method( 'get_user_email' )->willReturn( 'config@email.com' );
+		$mock_config->method( 'get_repository_region' )->willReturn( 'us-west-1' );
 
 		$this->set_private_property( $this->command, 'config', $mock_config );
 
