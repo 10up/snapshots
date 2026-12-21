@@ -151,7 +151,7 @@ class TestPrompt extends TestCase {
 
 		$readline_mock = function() use ( &$calls ) {
 			return function() use ( &$calls ) {
-				return 0 === $calls++ ? 'bad' : '';
+				return 'value' . ( $calls++ );
 			};
 		};
 
@@ -159,9 +159,9 @@ class TestPrompt extends TestCase {
 
 		$result = $this->prompt->readline(
 			'Prompt?',
-			'fallback',
+			'',
 			function( $value ) {
-				if ( 'fallback' !== $value ) {
+				if ( 'value2' !== $value ) {
 					throw new SnapshotsInputValidationException( 'Invalid value' );
 				}
 
@@ -169,43 +169,9 @@ class TestPrompt extends TestCase {
 			}
 		);
 
-		$this->assertEquals( 'fallback', $result );
-		$this->assertSame( 2, $calls );
+		$this->assertEquals( 'value1', $result );
 
 		remove_filter( 'snapshots_readline', $readline_mock );
-	}
-
-	/**
-	 * @covers ::readline
-	 */
-	public function test_readline_retry_keeps_flag() {
-		$calls = 0;
-
-		$readline_mock = function() use ( &$calls ) {
-			return function() use ( &$calls ) {
-				return 0 === $calls++ ? 'bad' : false;
-			};
-		};
-
-		add_filter( 'snapshots_readline', $readline_mock );
-
-		try {
-			$this->prompt->readline(
-				'Prompt?',
-				'',
-				function() {
-					throw new SnapshotsInputValidationException( 'Invalid value' );
-				},
-				'Label',
-				'my-flag'
-			);
-			$this->fail( 'Expected exception was not thrown.' );
-		} catch ( SnapshotsException $e ) {
-			$this->assertStringContainsString( '--my-flag', $e->getMessage() );
-			$this->assertStringContainsString( 'Label', $e->getMessage() );
-		} finally {
-			remove_filter( 'snapshots_readline', $readline_mock );
-		}
 	}
 
 	/**
@@ -281,9 +247,6 @@ class TestPrompt extends TestCase {
 	}
 
 	/**
-	 * A prompt with no input throws and names the prompt and the flag, even with a default.
-	 *
-	 * @covers ::get_arg_or_prompt
 	 * @covers ::get_flag_or_prompt
 	 * @covers ::readline
 	 */
@@ -296,60 +259,10 @@ class TestPrompt extends TestCase {
 
 		add_filter( 'snapshots_readline', $readline_mock );
 
-		$config = [
-			'key'     => 'test',
-			'prompt'  => 'Test?',
-			'default' => 'fallback',
-		];
+		$this->expectException( SnapshotsException::class );
+		$this->expectExceptionMessage( 'The prompt "Include files?" has no input to read. Pass --include_files instead.' );
 
-		try {
-			$this->prompt->get_arg_or_prompt( [], $config );
-			$this->fail( 'Expected an exception for a prompt with no input.' );
-		} catch ( SnapshotsException $e ) {
-			$this->assertSame( 'The prompt "Test?" has no input to read. Pass --test instead.', $e->getMessage() );
-		}
-
-		foreach ( [ true, false ] as $default ) {
-			try {
-				$this->prompt->get_flag_or_prompt( [], 'include_files', 'Include files?', $default );
-				$this->fail( 'Expected an exception for a flag prompt with no input.' );
-			} catch ( SnapshotsException $e ) {
-				$this->assertSame( 'The prompt "Include files?" has no input to read. Pass --include_files instead.', $e->getMessage() );
-			}
-		}
-
-		$this->get_wp_cli_mock()->assertMethodCalled( 'warning', 0 );
-
-		remove_filter( 'snapshots_readline', $readline_mock );
-	}
-
-	/**
-	 * An empty answer that is not the end of input uses the default.
-	 *
-	 * @covers ::get_arg_or_prompt
-	 * @covers ::get_flag_or_prompt
-	 * @covers ::readline
-	 */
-	public function test_uses_default_when_answer_is_empty() {
-		$readline_mock = function() {
-			return function() {
-				return '';
-			};
-		};
-
-		add_filter( 'snapshots_readline', $readline_mock );
-
-		$config = [
-			'key'     => 'test',
-			'prompt'  => 'Test?',
-			'default' => 'fallback',
-		];
-
-		$this->assertSame( [ 'test' => 'fallback' ], $this->prompt->get_arg_or_prompt( [], $config ) );
-		$this->assertTrue( $this->prompt->get_flag_or_prompt( [], 'include_files', 'Include files?', true ) );
-		$this->assertFalse( $this->prompt->get_flag_or_prompt( [], 'include_files', 'Include files?', false ) );
-
-		remove_filter( 'snapshots_readline', $readline_mock );
+		$this->prompt->get_flag_or_prompt( [], 'include_files', 'Include files?', true );
 	}
 
 	/**

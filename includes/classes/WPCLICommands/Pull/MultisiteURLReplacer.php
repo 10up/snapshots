@@ -202,7 +202,7 @@ define('BLOG_ID_CURRENT_SITE', " . ( ( ! empty( $this->meta['blog_id_current_sit
 		} else {
 			$new_home_url = null;
 			while ( ! $new_home_url ) {
-				$new_home_url = $this->prompt->readline( 'Home URL (defaults home URL in snapshot: ' . $site['home_url'] . '): ', $site['home_url'], [ $this, 'url_validator' ], '', 'site_mapping' );
+				$new_home_url = $this->prompt->readline( 'Home URL (defaults home URL in snapshot: ' . $site['home_url'] . '): ', $site['home_url'], [ $this, 'url_validator' ] );
 
 				if ( in_array( $new_home_url, $this->used_home_urls, true ) ) {
 					$new_home_url = null;
@@ -213,7 +213,7 @@ define('BLOG_ID_CURRENT_SITE', " . ( ( ! empty( $this->meta['blog_id_current_sit
 
 			$new_site_url = null;
 			while ( ! $new_site_url ) {
-				$new_site_url = $this->prompt->readline( 'Site URL (defaults site URL in snapshot: ' . $site['site_url'] . '): ', $site['site_url'], [ $this, 'url_validator' ], '', 'site_mapping' );
+				$new_site_url = $this->prompt->readline( 'Site URL (defaults site URL in snapshot: ' . $site['site_url'] . '): ', $site['site_url'], [ $this, 'url_validator' ] );
 
 				if ( in_array( $new_site_url, $this->used_site_urls, true ) ) {
 					$new_site_url = null;
