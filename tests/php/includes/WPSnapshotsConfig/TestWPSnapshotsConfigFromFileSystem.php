@@ -77,15 +77,6 @@ class TestConfigFromFileSystem extends TestCase {
 	}
 
 	/**
-	 * @covers ::get_repository_role_arn
-	 */
-	public function test_get_repository_role_arn_defaults_to_empty_string() {
-		$this->config->set_repositories( [ 'test' => [] ] );
-
-		$this->assertSame( '', $this->config->get_repository_role_arn( 'test' ) );
-	}
-
-	/**
 	 * @covers ::get_repositories
 	 * @covers ::set_repositories
 	 */

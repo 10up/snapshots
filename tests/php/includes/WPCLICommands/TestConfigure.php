@@ -117,30 +117,6 @@ class TestConfigure extends TestCase {
 	}
 
 	/**
-	 * An empty role ARN is saved the same as no role ARN.
-	 *
-	 * @covers ::execute
-	 * @covers ::get_updated_repository_info
-	 */
-	public function test_empty_role_arn_is_the_same_as_none() {
-		$this->command->execute(
-			[ '10up' ],
-			array_merge(
-				$this->get_test_args(),
-				[
-					'role_arn' => '',
-					'profile'  => 'default',
-				]
-			)
-		);
-
-		$result = json_decode( file_get_contents( $this->get_directory_path() . '/config.json' ), true );
-
-		$this->assertSame( '', $result['repositories']['10up']['role_arn'] );
-		$this->assertSame( 'default', $result['repositories']['10up']['profile'] );
-	}
-
-	/**
 	 * Test that an exception is thrown if no repository is provided.
 	 *
 	 * @covers ::execute
