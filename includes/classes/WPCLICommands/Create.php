@@ -408,6 +408,8 @@ class Create extends WPCLICommand {
 			$this->run_scrubber( $config, $site_id, false );
 		}
 
+		wp_cache_flush();
+
 		return hash( 'sha256', $contents );
 	}
 

@@ -453,9 +453,11 @@ class TestCreate extends TestCase {
 		$file     = (string) tempnam( sys_get_temp_dir(), 'scrub' );
 
 		file_put_contents( $file, $contents ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		get_option( 'blogdescription' );
 
-		$hash  = $this->call_private_method( $this->command, 'scrub_with_config', [ $file ] );
-		$value = $wpdb->get_var( "SELECT option_value FROM {$wpdb->options} WHERE option_name = 'blogdescription'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$hash   = $this->call_private_method( $this->command, 'scrub_with_config', [ $file ] );
+		$value  = $wpdb->get_var( "SELECT option_value FROM {$wpdb->options} WHERE option_name = 'blogdescription'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$cached = get_option( 'blogdescription' );
 
 		$wpdb->update( $wpdb->options, [ 'option_value' => $original ], [ 'option_name' => 'blogdescription' ] ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		wp_cache_flush();
@@ -463,6 +465,7 @@ class TestCreate extends TestCase {
 		remove_all_filters( 'wp_scrubber_allow_on_production' );
 
 		$this->assertSame( 'Scrubbed', $value );
+		$this->assertSame( 'Scrubbed', $cached );
 		$this->assertSame( hash( 'sha256', $contents ), $hash );
 	}
 
