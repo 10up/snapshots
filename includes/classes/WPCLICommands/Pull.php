@@ -429,13 +429,8 @@ final class Pull extends WPCLICommand {
 	private function download_snapshot( bool $include_db = true, bool $include_files = true ) {
 		$command = 'snapshots download ' . $this->get_id() . ' --quiet --repository=' . $this->get_repository_name();
 
-		if ( $include_db ) {
-			$command .= ' --include_db';
-		}
-
-		if ( $include_files ) {
-			$command .= ' --include_files';
-		}
+		$command .= $include_db ? ' --include_db' : ' --include_db=false';
+		$command .= $include_files ? ' --include_files' : ' --include_files=false';
 
 		$this->run_command( $command );
 

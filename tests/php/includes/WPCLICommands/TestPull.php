@@ -343,6 +343,22 @@ class TestPull extends TestCase {
 	}
 
 	/** @covers ::download_snapshot */
+	public function test_download_snapshot_passes_include_flags_explicitly() {
+		$this->command->set_assoc_args(
+			[
+				'region'     => 'test-region',
+				'repository' => 'test-repository',
+			]
+		);
+
+		$this->call_private_method( $this->command, 'download_snapshot', [ false, true ] );
+
+		$calls = $this->get_wp_cli_mock()->assertMethodCalled( 'runcommand', 1 );
+
+		$this->assertStringContainsString( ' --include_db=false --include_files', $calls[0][0] );
+	}
+
+	/** @covers ::download_snapshot */
 	public function test_download_snapshot() {
 		$this->command->set_assoc_args(
 			[
