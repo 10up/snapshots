@@ -225,6 +225,10 @@ class Create extends WPCLICommand {
 			throw new SnapshotsException( 'You must include either the database or files in the snapshot.' );
 		}
 
+		if ( ! $contains_db && ! empty( $this->get_assoc_arg( 'scrub_config' ) ) ) {
+			throw new SnapshotsException( 'The --scrub_config option needs the database in the snapshot.' );
+		}
+
 		$args = $this->get_create_args( $contains_db, $contains_files );
 
 		if ( $contains_db && is_string( $args['scrub_config'] ) && '' !== $args['scrub_config'] ) {

@@ -386,6 +386,25 @@ class TestCreate extends TestCase {
 	}
 
 	/**
+	 * @covers ::run
+	 */
+	public function test_run_throws_when_scrub_config_is_used_without_the_database() {
+		$mock_filesystem = $this->createMock( SnapshotsDirectory::class );
+		$mock_filesystem->expects( $this->never() )->method( 'create_directory' );
+
+		$this->set_private_property( $this->command, 'snapshots_filesystem', $mock_filesystem );
+
+		$this->command->set_assoc_arg( 'include_db', false );
+		$this->command->set_assoc_arg( 'include_files', true );
+		$this->command->set_assoc_arg( 'scrub_config', '/missing/scrub.json' );
+
+		$this->expectException( SnapshotsException::class );
+		$this->expectExceptionMessage( 'The --scrub_config option needs the database in the snapshot.' );
+
+		$this->command->run();
+	}
+
+	/**
 	 * @covers ::scrub_with_config
 	 */
 	public function test_scrub_with_config_runs_on_a_single_site() {
