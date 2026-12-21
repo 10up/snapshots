@@ -7,6 +7,8 @@
 
 namespace TenUp\Snapshots\WPCLICommands;
 
+use TenUp\Snapshots\Exceptions\SnapshotsException;
+
 /**
  * Push command
  *
@@ -27,21 +29,31 @@ final class Push extends Create {
 	 * Runs the command.
 	 *
 	 * @return string
+	 *
+	 * @throws SnapshotsException If the snapshot does not exist locally or belongs to another repository.
 	 */
 	public function run() : string {
-		$id = $this->get_args()[0] ?? null;
+		$id = (string) ( $this->get_args()[0] ?? '' );
 
-		if ( ! $id ) {
+		if ( '' === $id ) {
 			// Run the parent run method.
 			$id = parent::run();
 		}
 
+		$meta = $this->snapshot_meta->get_local( $id, $this->get_repository_name() );
+
+		if ( false === $meta ) {
+			throw new SnapshotsException( sprintf( 'Snapshot %s belongs to a different repository.', $id ) );
+		}
+
+		if ( empty( $meta ) ) {
+			throw new SnapshotsException( sprintf( 'Snapshot %s does not exist locally.', $id ) );
+		}
+
 		$this->log( 'Pushing snapshot to remote repository...' );
 
-		$repository_name = $this->get_repository_name();
-
 		$this->storage_connector->put_snapshot( $id, $this->get_aws_config() );
-		$this->db_connector->insert_snapshot( $id, $this->get_aws_config(), $this->snapshot_meta->get_local( $id, $repository_name ) );
+		$this->db_connector->insert_snapshot( $id, $this->get_aws_config(), $meta );
 
 		return $id;
 	}
