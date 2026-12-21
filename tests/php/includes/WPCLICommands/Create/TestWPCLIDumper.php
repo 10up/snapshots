@@ -183,6 +183,41 @@ class TestWPCLIDBExport extends TestCase {
 	/**
 	 * @covers ::run_command
 	 */
+	public function test_dump_exports_main_site_comments_without_rows_when_url_is_a_subsite() {
+		if ( ! is_multisite() ) {
+			$this->markTestSkipped( 'Multisite only.' );
+		}
+
+		$site_id = wp_insert_site(
+			[
+				'domain' => 'example.org',
+				'path'   => '/url-subsite/',
+			]
+		);
+
+		$this->set_private_property( $this->wpcli_dumper, 'trimmer', $this->createMock( Trimmer::class ) );
+		$this->set_private_property( $this->wpcli_dumper, 'scrubber', $this->createMock( Scrubber::class ) );
+
+		$this->create_file( $this->get_directory_path() . '/test-id/data.sql' );
+		$this->create_file( $this->get_directory_path() . '/test-id/data-empty.sql' );
+
+		switch_to_blog( $site_id );
+
+		$this->wpcli_dumper->dump( 'test-id', [] );
+
+		restore_current_blog();
+		wp_delete_site( $site_id );
+
+		$calls = $this->get_wp_cli_mock()->get_wpcli_mock_calls( 'runcommand' );
+
+		$this->assertStringNotContainsString( 'wp_comments,', $calls[0][0] );
+		$this->assertStringNotContainsString( 'wp_commentmeta,', $calls[0][0] );
+		$this->assertStringContainsString( 'wp_commentmeta,wp_comments,', $calls[1][0] );
+	}
+
+	/**
+	 * @covers ::run_command
+	 */
 	public function test_dump_skips_tables_of_sites_that_do_not_exist() {
 		global $wpdb;
 
