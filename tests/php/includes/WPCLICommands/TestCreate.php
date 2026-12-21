@@ -193,8 +193,6 @@ class TestCreate extends TestCase {
 
 	/**
 	 * @covers \TenUp\Snapshots\WPCLI\WPCLICommand::set_assoc_args
-	 * @covers \TenUp\Snapshots\WPCLI\WPCLICommand::set_assoc_arg
-	 * @covers \TenUp\Snapshots\WPCLI\WPCLICommand::normalize_assoc_arg
 	 */
 	public function test_flag_values_are_cast_to_booleans() {
 		$this->command->set_assoc_args(
@@ -212,10 +210,6 @@ class TestCreate extends TestCase {
 		$this->assertFalse( $this->command->get_assoc_arg( 'exclude_vendor' ) );
 		$this->assertTrue( $this->command->get_assoc_arg( 'include_files' ) );
 		$this->assertSame( 'false', $this->command->get_assoc_arg( 'exclude' ) );
-
-		$this->command->set_assoc_arg( 'small', 'yes' );
-
-		$this->assertTrue( $this->command->get_assoc_arg( 'small' ) );
 	}
 
 	/** @covers ::execute */

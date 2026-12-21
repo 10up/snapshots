@@ -221,7 +221,9 @@ abstract class WPCLICommand implements Conditional, Module {
 	 */
 	public function set_assoc_args( array $assoc_args ) {
 		foreach ( $assoc_args as $key => $value ) {
-			$assoc_args[ $key ] = $this->normalize_assoc_arg( (string) $key, $value );
+			if ( 'flag' === ( $this->get_synopsis_arg( (string) $key )['type'] ?? '' ) ) {
+				$assoc_args[ $key ] = filter_var( $value, FILTER_VALIDATE_BOOLEAN );
+			}
 		}
 
 		$this->assoc_args = $assoc_args;
@@ -234,24 +236,7 @@ abstract class WPCLICommand implements Conditional, Module {
 	 * @param mixed  $value Value.
 	 */
 	public function set_assoc_arg( string $key, $value ) {
-		$this->assoc_args[ $key ] = $this->normalize_assoc_arg( $key, $value );
-	}
-
-	/**
-	 * Casts the value of a flag to a boolean, so that values such as "false", "0" and "no" are false.
-	 *
-	 * @param string $key Key.
-	 * @param mixed  $value Value.
-	 * @return mixed
-	 */
-	private function normalize_assoc_arg( string $key, $value ) {
-		$synopsis_arg = $this->get_synopsis_arg( $key );
-
-		if ( $synopsis_arg && 'flag' === ( $synopsis_arg['type'] ?? '' ) ) {
-			return filter_var( $value, FILTER_VALIDATE_BOOLEAN );
-		}
-
-		return $value;
+		$this->assoc_args[ $key ] = $value;
 	}
 
 	/**
@@ -360,9 +345,7 @@ abstract class WPCLICommand implements Conditional, Module {
 	 * @return mixed
 	 */
 	protected function get_default_arg_value( string $arg ) {
-		$synopsis_arg = $this->get_synopsis_arg( $arg );
-
-		return $synopsis_arg['default'] ?? null;
+		return $this->get_synopsis_arg( $arg )['default'] ?? null;
 	}
 
 	/**
