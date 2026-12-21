@@ -212,20 +212,18 @@ class SnapshotsConfigFromFileSystem implements SnapshotsConfigInterface {
 	 * Loads configuration from a file.
 	 */
 	private function load() {
+		$defaults = $this->get_defaults();
+
 		try {
 			$config = json_decode( $this->snapshots_file_system->get_file_contents( 'config.json' ), true );
 		} catch ( SnapshotsException $e ) {
-			$config = null;
-		}
-
-		$defaults = $this->get_defaults();
-
-		if ( ! is_array( $config ) ) {
-			$config = $defaults;
+			$this->config = $defaults;
 			$this->save();
+
+			return;
 		}
 
-		$this->config = array_merge( $defaults, $config );
+		$this->config = is_array( $config ) ? array_merge( $defaults, $config ) : $defaults;
 	}
 
 	/**

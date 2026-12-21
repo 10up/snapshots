@@ -78,4 +78,27 @@ class TestConfigFromFileSystem extends TestCase {
 
 		$this->assertEquals( [ 'test' => 'test' ], $this->config->get_repository_settings( 'test' ) );
 	}
+
+	/**
+	 * @covers ::get_repositories
+	 */
+	public function test_missing_config_file_is_created_with_defaults() {
+		$this->assertEquals( [], $this->config->get_repositories() );
+
+		$contents = file_get_contents( $this->get_directory_path() . '/config.json' );
+
+		$this->assertSame( [ 'repositories' => [] ], json_decode( $contents, true ) );
+	}
+
+	/**
+	 * @covers ::get_repositories
+	 */
+	public function test_malformed_config_file_is_not_overwritten() {
+		$file = $this->get_directory_path() . '/config.json';
+
+		file_put_contents( $file, '{not json' );
+
+		$this->assertEquals( [], $this->config->get_repositories() );
+		$this->assertSame( '{not json', file_get_contents( $file ) );
+	}
 }
