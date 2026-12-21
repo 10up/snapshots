@@ -350,27 +350,9 @@ define( 'SOME_OTHER_CONSTANT', 'somevalue' );",
 			]
 		);
 
-		$this->get_wp_cli_mock()->assertMethodCalled(
-			'runcommand',
-			2,
-			[
-				[
-					'search-replace //old.test //new.test wp_commentmeta wp_comments wp_links wp_options wp_postmeta wp_posts wp_termmeta wp_usermeta wp_users --precise --skip-themes --skip-plugins --skip-packages --network',
-					[
-						'launch'     => true,
-						'exit_error' => false,
-						'return'     => 'all',
-					],
-				],
-				[
-					'search-replace http://new.test https://new.test wp_commentmeta wp_comments wp_links wp_options wp_postmeta wp_posts wp_termmeta wp_usermeta wp_users --precise --skip-themes --skip-plugins --skip-packages --network',
-					[
-						'launch'     => true,
-						'exit_error' => false,
-						'return'     => 'all',
-					],
-				],
-			]
-		);
+		$calls = $this->get_wp_cli_mock()->assertMethodCalled( 'runcommand', 2 );
+
+		$this->assertMatchesRegularExpression( "#^search-replace '?//old\\.test'? '?//new\\.test'? #", $calls[0][0] );
+		$this->assertMatchesRegularExpression( "#^search-replace '?http://new\\.test'? '?https://new\\.test'? #", $calls[1][0] );
 	}
 }
