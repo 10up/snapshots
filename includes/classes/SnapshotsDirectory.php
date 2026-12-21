@@ -251,7 +251,7 @@ class SnapshotsDirectory implements SharedService {
 		try {
 			$gzipped_tar_file = $this->get_file_path( 'files.tar.gz', $id );
 
-			exec( 'tar -tzf ' . escapeshellarg( $gzipped_tar_file ) . ' > /dev/null', $output, $exit_code ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_exec
+			exec( 'tar -tzf ' . escapeshellarg( $gzipped_tar_file ), $output, $exit_code ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_exec
 
 			if ( 0 !== $exit_code ) {
 				throw new SnapshotsException( 'The files archive is missing or not valid: ' . $gzipped_tar_file );
