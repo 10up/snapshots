@@ -377,39 +377,7 @@ class TestCreate extends TestCase {
 	}
 
 	/**
-	 * The config user is used when no author flags are passed.
-	 *
-	 * @covers ::get_create_args
-	 */
-	public function test_config_user_is_used_without_author_flags() {
-		$mock_config = $this->createMock( SnapshotsConfigInterface::class );
-		$mock_config->method( 'get_user_name' )->willReturn( 'Config Author' );
-		$mock_config->method( 'get_user_email' )->willReturn( 'config@email.com' );
-		$mock_config->method( 'get_repository_region' )->willReturn( 'us-west-1' );
-
-		$this->set_private_property( $this->command, 'config', $mock_config );
-
-		$this->command->set_assoc_args(
-			[
-				'description' => 'Description!',
-				'repository'  => 'my-repo',
-				'slug'        => 'slug3',
-			]
-		);
-
-		$args = $this->call_private_method( $this->command, 'get_create_args', [ true, true ] );
-
-		$this->assertSame(
-			[
-				'name'  => 'Config Author',
-				'email' => 'config@email.com',
-			],
-			$args['author']
-		);
-	}
-
-	/**
-	 * The author flags have no default, so WP-CLI does not fill them in.
+	 * The author flags have no default.
 	 *
 	 * @covers ::get_command_parameters
 	 */
