@@ -58,6 +58,13 @@ final class Pull extends WPCLICommand {
 	private $main_domain;
 
 	/**
+	 * Site mapping with an entry for every site in the snapshot.
+	 *
+	 * @var ?array<mixed>
+	 */
+	private $site_mapping;
+
+	/**
 	 * Class constructor.
 	 *
 	 * @param URLReplacerFactory $url_replacer URLReplacer instance.
@@ -98,8 +105,12 @@ final class Pull extends WPCLICommand {
 				$this->get_site_mapping();
 			}
 
-			if ( ! wp_cli()::get_flag_value( $this->get_assoc_args(), 'confirm' ) ) {
-				wp_cli()::confirm( 'Are you sure you want to pull this snapshot? This is a potentially destructive operation. Please run a backup first.' );
+			if ( ! wp_cli()::get_flag_value( $this->get_assoc_args(), 'confirm' ) && 'y' !== strtolower( $this->prompt->readline( 'Are you sure you want to pull this snapshot? This is a potentially destructive operation. Please run a backup first. [y/n] ', '', null, 'Are you sure you want to pull this snapshot?', 'confirm' ) ) ) {
+				return;
+			}
+
+			if ( $include_db ) {
+				$this->resolve_url_prompts();
 			}
 
 			foreach ( $this->get_pull_actions( $include_db, $include_files ) as $action ) {
@@ -563,11 +574,48 @@ final class Pull extends WPCLICommand {
 		$this->new_home_url = $this->url_replacer_factory->get(
 			$multisite ? 'multi' : 'single',
 			$this->get_meta(),
-			$this->get_site_mapping(),
+			$this->site_mapping ?? $this->get_site_mapping(),
 			$this->get_skip_table_search_replace(),
 			$multisite && $this->prompt->get_flag_or_prompt( $this->get_assoc_args(), 'confirm_ms_constant_update', 'Constants need to be updated in your wp-config.php file. Want Snapshots to do this automatically?', true ),
 			$multisite ? $this->get_main_domain() : null
 		)->replace_urls();
+	}
+
+	/**
+	 * Asks the URL, main domain and constants prompts before the pull changes anything.
+	 */
+	private function resolve_url_prompts() : void {
+		$multisite          = ! empty( $this->get_meta()['multisite'] );
+		$this->site_mapping = $this->get_site_mapping();
+
+		if ( $multisite ) {
+			$this->get_main_domain();
+			$this->set_assoc_arg( 'confirm_ms_constant_update', $this->prompt->get_flag_or_prompt( $this->get_assoc_args(), 'confirm_ms_constant_update', 'Constants need to be updated in your wp-config.php file. Want Snapshots to do this automatically?', true ) );
+		}
+
+		$sites = $this->get_meta()['sites'] ?? [];
+
+		foreach ( is_array( $sites ) ? $sites : [] as $site ) {
+			if ( ! is_array( $site ) || ! is_string( $site['home_url'] ?? null ) || ! is_string( $site['site_url'] ?? null ) ) {
+				continue;
+			}
+
+			$key = $multisite && is_numeric( $site['blog_id'] ?? null ) ? (int) $site['blog_id'] : 0;
+
+			$mapped = $this->site_mapping[ $key ] ?? null;
+
+			if ( ! is_array( $mapped ) || empty( $mapped['home_url'] ) ) {
+				$this->site_mapping[ $key ] = [
+					'blog_id'  => $site['blog_id'] ?? null,
+					'home_url' => $this->prompt->readline( 'Home URL (defaults to home URL in snapshot: ' . $site['home_url'] . '): ', $site['home_url'], null, '', 'site_mapping' ),
+					'site_url' => $this->prompt->readline( 'Site URL (defaults to site URL in snapshot: ' . $site['site_url'] . '): ', $site['site_url'], null, '', 'site_mapping' ),
+				];
+			}
+
+			if ( ! $multisite ) {
+				break;
+			}
+		}
 	}
 
 	/**
@@ -684,7 +732,7 @@ final class Pull extends WPCLICommand {
 				$snapshot_main_domain = ! empty( $this->get_meta()['domain_current_site'] ) ? $this->get_meta()['domain_current_site'] : '';
 
 				if ( ! empty( $snapshot_main_domain ) ) {
-					$this->main_domain = $this->prompt->readline( 'Main domain (defaults to main domain in the snapshot: ' . $snapshot_main_domain . '): ', $snapshot_main_domain, [ $this, 'domain_validator' ] );
+					$this->main_domain = $this->prompt->readline( 'Main domain (defaults to main domain in the snapshot: ' . $snapshot_main_domain . '): ', $snapshot_main_domain, [ $this, 'domain_validator' ], '', 'main_domain' );
 				} else {
 					$example_site = 'mysite.test';
 
@@ -692,7 +740,7 @@ final class Pull extends WPCLICommand {
 						$example_site = wp_parse_url( $this->meta['sites'][0]['home_url'], PHP_URL_HOST );
 					}
 
-					$this->main_domain = $this->prompt->readline( 'Main domain (' . $example_site . ' for example): ', '', [ $this, 'domain_validator' ] );
+					$this->main_domain = $this->prompt->readline( 'Main domain (' . $example_site . ' for example): ', '', [ $this, 'domain_validator' ], '', 'main_domain' );
 				}
 			}
 		}
