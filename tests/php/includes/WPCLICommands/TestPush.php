@@ -112,4 +112,60 @@ class TestPush extends TestCase {
 			end( $lines )
 		);
 	}
+
+	/**
+	 * @covers ::run
+	 */
+	public function test_execute_errors_when_snapshot_does_not_exist_locally() {
+		$mock_storage_connector = $this->createMock( StorageConnectorInterface::class );
+		$mock_storage_connector->expects( $this->never() )->method( 'put_snapshot' );
+		$mock_db_connector = $this->createMock( DBConnectorInterface::class );
+		$mock_db_connector->expects( $this->never() )->method( 'insert_snapshot' );
+		$mock_snapshot_meta = $this->createMock( SnapshotMeta::class );
+		$mock_snapshot_meta->method( 'get_local' )->willReturn( [] );
+
+		$this->set_private_property( $this->command, 'storage_connector', $mock_storage_connector );
+		$this->set_private_property( $this->command, 'db_connector', $mock_db_connector );
+		$this->set_private_property( $this->command, 'snapshot_meta', $mock_snapshot_meta );
+
+		$this->command->execute( [ 'test-id' ], [ 'repository' => 'my-repo' ] );
+
+		$this->get_wp_cli_mock()->assertMethodCalled(
+			'error',
+			1,
+			[
+				[
+					'Snapshot test-id does not exist locally.',
+				],
+			]
+		);
+	}
+
+	/**
+	 * @covers ::run
+	 */
+	public function test_execute_errors_when_snapshot_belongs_to_another_repository() {
+		$mock_storage_connector = $this->createMock( StorageConnectorInterface::class );
+		$mock_storage_connector->expects( $this->never() )->method( 'put_snapshot' );
+		$mock_db_connector = $this->createMock( DBConnectorInterface::class );
+		$mock_db_connector->expects( $this->never() )->method( 'insert_snapshot' );
+		$mock_snapshot_meta = $this->createMock( SnapshotMeta::class );
+		$mock_snapshot_meta->method( 'get_local' )->willReturn( false );
+
+		$this->set_private_property( $this->command, 'storage_connector', $mock_storage_connector );
+		$this->set_private_property( $this->command, 'db_connector', $mock_db_connector );
+		$this->set_private_property( $this->command, 'snapshot_meta', $mock_snapshot_meta );
+
+		$this->command->execute( [ 'test-id' ], [ 'repository' => 'my-repo' ] );
+
+		$this->get_wp_cli_mock()->assertMethodCalled(
+			'error',
+			1,
+			[
+				[
+					'Snapshot test-id belongs to a different repository.',
+				],
+			]
+		);
+	}
 }
