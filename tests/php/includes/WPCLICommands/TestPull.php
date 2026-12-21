@@ -1013,4 +1013,44 @@ class TestPull extends TestCase {
 			end( $lines )
 		);
 	}
+
+	/**
+	 * @covers ::execute
+	 */
+	public function test_execute_fails_when_confirm_prompt_has_no_input() {
+		global $wp_version;
+
+		$this->mock_snapshot_meta(
+			[
+				'contains_files' => true,
+				'contains_db'    => false,
+				'wp_version'     => $wp_version,
+			]
+		);
+
+		$readline_mock = function() {
+			return function() {
+				return false;
+			};
+		};
+
+		add_filter( 'snapshots_readline', $readline_mock );
+
+		$this->command->execute(
+			[ 'test-id' ],
+			[
+				'include_files' => true,
+				'repository'    => 'test-repository',
+			]
+		);
+
+		$this->get_wp_cli_mock()->assertMethodCalled(
+			'error',
+			1,
+			[ [ 'The prompt "Are you sure you want to pull this snapshot?" has no input to read. Pass --confirm instead.' ] ]
+		);
+		$this->get_wp_cli_mock()->assertMethodCalled( 'runcommand', 0 );
+
+		remove_filter( 'snapshots_readline', $readline_mock );
+	}
 }

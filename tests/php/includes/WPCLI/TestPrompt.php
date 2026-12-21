@@ -247,13 +247,13 @@ class TestPrompt extends TestCase {
 	}
 
 	/**
-	 * A prompt with no input uses its default and warns.
+	 * A prompt with no input throws and names the prompt and the flag, even with a default.
 	 *
 	 * @covers ::get_arg_or_prompt
 	 * @covers ::get_flag_or_prompt
 	 * @covers ::readline
 	 */
-	public function test_uses_default_when_prompt_has_no_input() {
+	public function test_throws_when_prompt_has_no_input() {
 		$readline_mock = function() {
 			return function() {
 				return false;
@@ -268,12 +268,52 @@ class TestPrompt extends TestCase {
 			'default' => 'fallback',
 		];
 
+		try {
+			$this->prompt->get_arg_or_prompt( [], $config );
+			$this->fail( 'Expected an exception for a prompt with no input.' );
+		} catch ( SnapshotsException $e ) {
+			$this->assertSame( 'The prompt "Test?" has no input to read. Pass --test instead.', $e->getMessage() );
+		}
+
+		foreach ( [ true, false ] as $default ) {
+			try {
+				$this->prompt->get_flag_or_prompt( [], 'include_files', 'Include files?', $default );
+				$this->fail( 'Expected an exception for a flag prompt with no input.' );
+			} catch ( SnapshotsException $e ) {
+				$this->assertSame( 'The prompt "Include files?" has no input to read. Pass --include_files instead.', $e->getMessage() );
+			}
+		}
+
+		$this->get_wp_cli_mock()->assertMethodCalled( 'warning', 0 );
+
+		remove_filter( 'snapshots_readline', $readline_mock );
+	}
+
+	/**
+	 * An empty answer that is not the end of input uses the default.
+	 *
+	 * @covers ::get_arg_or_prompt
+	 * @covers ::get_flag_or_prompt
+	 * @covers ::readline
+	 */
+	public function test_uses_default_when_answer_is_empty() {
+		$readline_mock = function() {
+			return function() {
+				return '';
+			};
+		};
+
+		add_filter( 'snapshots_readline', $readline_mock );
+
+		$config = [
+			'key'     => 'test',
+			'prompt'  => 'Test?',
+			'default' => 'fallback',
+		];
+
 		$this->assertSame( [ 'test' => 'fallback' ], $this->prompt->get_arg_or_prompt( [], $config ) );
 		$this->assertTrue( $this->prompt->get_flag_or_prompt( [], 'include_files', 'Include files?', true ) );
 		$this->assertFalse( $this->prompt->get_flag_or_prompt( [], 'include_files', 'Include files?', false ) );
-
-		$this->get_wp_cli_mock()->assertMethodCalled( 'warning', 3 );
-		$this->assertSame( [ 'No input for prompt "Test?". Using the default: fallback.' ], $this->get_wp_cli_mock()->get_wpcli_mock_calls( 'warning' )[0] );
 
 		remove_filter( 'snapshots_readline', $readline_mock );
 	}
@@ -294,7 +334,7 @@ class TestPrompt extends TestCase {
 		add_filter( 'snapshots_readline', $readline_mock );
 
 		$this->expectException( SnapshotsException::class );
-		$this->expectExceptionMessage( 'The prompt "Test?" has no input to read and no default.' );
+		$this->expectExceptionMessage( 'The prompt "Test?" has no input to read. Pass --test instead.' );
 
 		$this->prompt->get_arg_or_prompt(
 			[],

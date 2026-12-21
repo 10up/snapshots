@@ -98,8 +98,8 @@ final class Pull extends WPCLICommand {
 				$this->get_site_mapping();
 			}
 
-			if ( ! wp_cli()::get_flag_value( $this->get_assoc_args(), 'confirm' ) ) {
-				wp_cli()::confirm( 'Are you sure you want to pull this snapshot? This is a potentially destructive operation. Please run a backup first.' );
+			if ( ! wp_cli()::get_flag_value( $this->get_assoc_args(), 'confirm' ) && 'y' !== strtolower( $this->prompt->readline( 'Are you sure you want to pull this snapshot? This is a potentially destructive operation. Please run a backup first. [y/n] ', '', null, 'Are you sure you want to pull this snapshot?', 'confirm' ) ) ) {
+				return;
 			}
 
 			foreach ( $this->get_pull_actions( $include_db, $include_files ) as $action ) {
@@ -674,7 +674,7 @@ final class Pull extends WPCLICommand {
 				$snapshot_main_domain = ! empty( $this->get_meta()['domain_current_site'] ) ? $this->get_meta()['domain_current_site'] : '';
 
 				if ( ! empty( $snapshot_main_domain ) ) {
-					$this->main_domain = $this->prompt->readline( 'Main domain (defaults to main domain in the snapshot: ' . $snapshot_main_domain . '): ', $snapshot_main_domain, [ $this, 'domain_validator' ] );
+					$this->main_domain = $this->prompt->readline( 'Main domain (defaults to main domain in the snapshot: ' . $snapshot_main_domain . '): ', $snapshot_main_domain, [ $this, 'domain_validator' ], '', 'main_domain' );
 				} else {
 					$example_site = 'mysite.test';
 
@@ -682,7 +682,7 @@ final class Pull extends WPCLICommand {
 						$example_site = wp_parse_url( $this->meta['sites'][0]['home_url'], PHP_URL_HOST );
 					}
 
-					$this->main_domain = $this->prompt->readline( 'Main domain (' . $example_site . ' for example): ', '', [ $this, 'domain_validator' ] );
+					$this->main_domain = $this->prompt->readline( 'Main domain (' . $example_site . ' for example): ', '', [ $this, 'domain_validator' ], '', 'main_domain' );
 				}
 			}
 		}

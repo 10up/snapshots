@@ -49,7 +49,7 @@ class Prompt implements SharedService {
 			$config
 		);
 
-		$key               = $args['key'];
+		$key               = is_string( $args['key'] ) ? $args['key'] : '';
 		$prompt            = is_string( $args['prompt'] ) ? $args['prompt'] : '';
 		$default           = is_string( $args['default'] ) ? $args['default'] : '';
 		$validate_callback = $args['validate_callback'];
@@ -64,7 +64,7 @@ class Prompt implements SharedService {
 
 		wp_cli()::line( $full_prompt . $append . ':' );
 
-		$result = trim( $this->readline( '', $default, null, $full_prompt ) );
+		$result = trim( $this->readline( '', $default, null, $full_prompt, $key ) );
 
 		if ( ! $result ) {
 			if ( empty( $default ) ) {
@@ -115,7 +115,7 @@ class Prompt implements SharedService {
 		$acceptable_answers = snapshots_apply_filters( 'snapshots_get_flag_or_prompt_answers', [ 'y', 'n', 'Y', 'N', '' ] );
 
 		do {
-			$answer = $this->readline( $prompt . ' ' . ( true === $default ? '[Y/n]:' : '[y/N]:' ) . ' ', true === $default ? 'y' : 'n', null, $prompt );
+			$answer = $this->readline( $prompt . ' ' . ( true === $default ? '[Y/n]:' : '[y/N]:' ) . ' ', true === $default ? 'y' : 'n', null, $prompt, $flag );
 		} while ( is_array( $acceptable_answers ) && ! in_array( $answer, [ 'y', 'n', 'Y', 'N', '' ], true ) );
 
 		if ( '' === $answer ) {
@@ -132,11 +132,12 @@ class Prompt implements SharedService {
 	 * @param string $default Default value.
 	 * @param ?mixed $validator Validator function.
 	 * @param string $label Name of the prompt used in messages. Defaults to the prompt.
+	 * @param string $flag Flag or option to pass instead of answering the prompt.
 	 * @return string
 	 *
-	 * @throws SnapshotsException If there is no input to read and no default.
+	 * @throws SnapshotsException If there is no input to read.
 	 */
-	public function readline( string $prompt = '', $default = '', $validator = null, string $label = '' ) : string {
+	public function readline( string $prompt = '', $default = '', $validator = null, string $label = '', string $flag = '' ) : string {
 
 		/**
 		 * Filters the readline callable.
@@ -149,14 +150,9 @@ class Prompt implements SharedService {
 
 		if ( false === $result ) {
 			$label = '' !== $label ? $label : trim( $prompt );
+			$flag  = '' !== $flag ? '--' . $flag : 'the missing flag or option';
 
-			if ( empty( $default ) ) {
-				throw new SnapshotsException( sprintf( 'The prompt "%s" has no input to read and no default. Pass the missing flag or option instead.', $label ) );
-			}
-
-			wp_cli()::warning( sprintf( 'No input for prompt "%s". Using the default: %s.', $label, $default ) );
-
-			$result = $default;
+			throw new SnapshotsException( sprintf( 'The prompt "%s" has no input to read. Pass %s instead.', $label, $flag ) );
 		}
 
 		if ( empty( trim( $result ) ) ) {

@@ -39,13 +39,17 @@ final class SingleSiteURLReplacer extends URLReplacer {
 			$new_home_url = $this->prompt->readline(
 				'Home URL (defaults to home URL in snapshot: ' . $this->meta['sites'][0]['home_url'] . '): ',
 				$this->meta['sites'][0]['home_url'],
-				[ $this, 'url_validator' ]
+				[ $this, 'url_validator' ],
+				'',
+				'site_mapping'
 			);
 
 			$new_site_url = $this->prompt->readline(
 				'Site URL (defaults to site URL in snapshot: ' . $this->meta['sites'][0]['site_url'] . '): ',
 				$this->meta['sites'][0]['site_url'],
-				[ $this, 'url_validator' ]
+				[ $this, 'url_validator' ],
+				'',
+				'site_mapping'
 			);
 		}
 
