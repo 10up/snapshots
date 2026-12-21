@@ -277,8 +277,6 @@ class Create extends WPCLICommand {
 				}
 			}
 
-			$this->log( 'Saving database...' );
-
 			/**
 			 * Fires right before the database is dumped.
 			 *
@@ -286,6 +284,8 @@ class Create extends WPCLICommand {
 			 * @param array  $args Snapshot arguments.
 			 */
 			do_action( 'snapshots_before_dump', $id, $args );
+
+			$this->log( 'Saving database...' );
 
 			$args['db_size'] = $this->dumper->dump( $id, $args );
 		}
