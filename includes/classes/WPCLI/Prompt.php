@@ -200,7 +200,7 @@ class Prompt implements SharedService {
 			try {
 				$result = call_user_func( $validator, $result );
 			} catch ( SnapshotsInputValidationException $e ) {
-				$this->line( $e->getMessage() );
+				wp_cli()::line( $e->getMessage() );
 				return $this->readline( $prompt, $validator );
 			}
 		}

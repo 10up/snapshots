@@ -1059,7 +1059,7 @@ parameters:
 		-
 			rawMessage: 'Call to an undefined static method object::line().'
 			identifier: staticMethod.notFound
-			count: 1
+			count: 2
 			path: includes/classes/WPCLI/Prompt.php
 
 		-
