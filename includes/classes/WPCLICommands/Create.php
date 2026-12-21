@@ -23,6 +23,9 @@ use function TenUp\Snapshots\Utils\wp_cli;
  * Create command
  *
  * @package TenUp\Snapshots\WPCLI
+ *
+ * @phpstan-import-type Config from JSONScrubber
+ * @phpstan-import-type PlanRow from JSONScrubber
  */
 class Create extends WPCLICommand {
 
@@ -306,7 +309,7 @@ class Create extends WPCLICommand {
 	 *
 	 * @param string $file Path to the config file.
 	 *
-	 * @return array{0: object, 1: string} The config object and the file contents.
+	 * @return array{0: Config, 1: string} The config object and the file contents.
 	 *
 	 * @throws SnapshotsException If the config cannot be loaded or is invalid.
 	 */
@@ -329,18 +332,23 @@ class Create extends WPCLICommand {
 			throw new SnapshotsException( sprintf( 'Scrub config file %s cannot be read.', $file ) );
 		}
 
-		$config   = json_decode( $contents );
+		$config = json_decode( $contents );
 
-		if ( ! is_object( $config ) ) {
+		if ( ! $config instanceof \stdClass ) {
 			throw new SnapshotsException( 'Scrub config file is not valid JSON.' );
 		}
 
 		$errors = ( new JSONValidation( $config ) )->get_errors();
 
-		if ( is_array( $errors ) && ! empty( $errors ) ) {
-			throw new SnapshotsException( 'Errors found in scrub config: ' . implode( ' ', array_filter( $errors, 'is_string' ) ) );
+		if ( ! empty( $errors ) ) {
+			throw new SnapshotsException( 'Errors found in scrub config: ' . implode( ' ', $errors ) );
 		}
 
+		/**
+		 * Validated config.
+		 *
+		 * @var Config $config
+		 */
 		return [ $config, $contents ];
 	}
 
@@ -354,6 +362,11 @@ class Create extends WPCLICommand {
 	 * @throws SnapshotsException If the config cannot be loaded or is invalid.
 	 */
 	protected function scrub_with_config( string $file ) : string {
+		/**
+		 * WordPress database object.
+		 *
+		 * @var \wpdb $wpdb
+		 */
 		global $wpdb;
 
 		list( $config, $contents ) = $this->load_scrub_config( $file );
@@ -371,11 +384,11 @@ class Create extends WPCLICommand {
 		}
 
 		$scrubber = new JSONScrubber( $config );
-		$tables   = array_map( 'strtolower', $wpdb->get_col( 'SHOW TABLES' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$tables   = array_map( 'strtolower', array_filter( $wpdb->get_col( 'SHOW TABLES' ), 'is_string' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$names    = array_merge( array_column( $config->custom_tables ?? [], 'name' ), $config->truncate_tables ?? [] );
 		$missing  = array_filter(
 			$names,
-			function ( $name ) use ( $scrubber, $site_ids, $tables, $wpdb ) {
+			function ( string $name ) use ( $scrubber, $site_ids, $tables, $wpdb ) : bool {
 				foreach ( $site_ids as $site_id ) {
 					if ( in_array( strtolower( $scrubber->get_table_name( $name, $wpdb->get_blog_prefix( $site_id ) ) ), $tables, true ) ) {
 						return false;
@@ -413,10 +426,11 @@ class Create extends WPCLICommand {
 	 * Runs a wp-scrubber JSON config on one site.
 	 *
 	 * @param object $config  The config object.
+	 * @phpstan-param Config $config
 	 * @param int    $site_id The site ID.
 	 * @param bool   $dry_run Whether to count the rows instead of changing them.
 	 *
-	 * @return array The dry run rows.
+	 * @return list<PlanRow> The dry run rows.
 	 */
 	protected function run_scrubber( object $config, int $site_id, bool $dry_run ) : array {
 		if ( is_multisite() ) {
