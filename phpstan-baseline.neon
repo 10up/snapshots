@@ -1059,7 +1059,7 @@ parameters:
 		-
 			rawMessage: 'Call to an undefined static method object::line().'
 			identifier: staticMethod.notFound
-			count: 3
+			count: 2
 			path: includes/classes/WPCLI/Prompt.php
 
 		-
@@ -2630,6 +2630,12 @@ parameters:
 
 		-
 			rawMessage: 'Call to an undefined static method object::format_items().'
+			identifier: staticMethod.notFound
+			count: 1
+			path: includes/classes/WPCLICommands/Search.php
+
+		-
+			rawMessage: 'Call to an undefined static method object::line().'
 			identifier: staticMethod.notFound
 			count: 1
 			path: includes/classes/WPCLICommands/Search.php

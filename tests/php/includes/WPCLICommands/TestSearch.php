@@ -262,4 +262,18 @@ class TestSearch extends TestCase {
 				[ [ 'No snapshots found.' ] ]
 			);
 	}
+
+	/** @covers ::display_results */
+	public function test_display_results_prints_empty_json_array_if_no_results() {
+		$this->command->set_assoc_arg( 'format', 'json' );
+
+		$this->call_private_method( $this->command, 'display_results', [ [] ] );
+
+		$this->get_wp_cli_mock()
+			->assertMethodCalled(
+				'line',
+				1,
+				[ [ '[]' ] ]
+			);
+	}
 }

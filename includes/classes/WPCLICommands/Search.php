@@ -109,6 +109,11 @@ final class Search extends WPCLICommand {
 	 * @param array $results Search results.
 	 */
 	private function display_results( array $results ) {
+		if ( empty( $results ) && 'json' === $this->get_output_format() ) {
+			wp_cli()::line( '[]' );
+			return;
+		}
+
 		if ( empty( $results ) ) {
 			$this->log( 'No snapshots found.' );
 			return;

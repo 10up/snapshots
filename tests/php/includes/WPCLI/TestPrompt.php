@@ -10,6 +10,7 @@ namespace TenUp\Snapshots\Tests\WPCLI;
 use TenUp\Snapshots\Exceptions\SnapshotsException;
 use TenUp\Snapshots\Exceptions\SnapshotsInputValidationException;
 use TenUp\Snapshots\Snapshots;
+use TenUp\Snapshots\Tests\Fixtures\PrivateAccess;
 use TenUp\Snapshots\Tests\Fixtures\WPCLIMocking;
 use TenUp\Snapshots\WPCLI\Prompt;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
@@ -24,6 +25,7 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 class TestPrompt extends TestCase {
 
+	use PrivateAccess;
 	use WPCLIMocking;
 
 	/**
@@ -303,5 +305,47 @@ class TestPrompt extends TestCase {
 				'prompt' => 'Test?',
 			]
 		);
+	}
+
+	/**
+	 * Prompts go to the stream, not stdout, after use_stderr.
+	 *
+	 * @covers ::use_stderr
+	 * @covers ::get_arg_or_prompt
+	 * @covers ::get_flag_or_prompt
+	 * @covers ::readline
+	 */
+	public function test_prompts_are_written_to_the_stream() {
+		$stream = fopen( 'php://memory', 'w+' );
+
+		$this->set_private_property( $this->prompt, 'stream', $stream );
+
+		$received_prompts = [];
+
+		$readline_mock = function() use ( &$received_prompts ) {
+			return function( $prompt ) use ( &$received_prompts ) {
+				$received_prompts[] = $prompt;
+				return 'y';
+			};
+		};
+
+		add_filter( 'snapshots_readline', $readline_mock );
+
+		$this->prompt->get_arg_or_prompt(
+			[],
+			[
+				'key'    => 'test',
+				'prompt' => 'Test?',
+			]
+		);
+		$this->prompt->get_flag_or_prompt( [], 'include_files', 'Include files?', true );
+
+		rewind( $stream );
+
+		$this->assertSame( [ '', '' ], $received_prompts );
+		$this->assertStringContainsString( 'Test?:', stream_get_contents( $stream ) );
+		$this->get_wp_cli_mock()->assertMethodCalled( 'line', 0 );
+
+		remove_filter( 'snapshots_readline', $readline_mock );
 	}
 }
