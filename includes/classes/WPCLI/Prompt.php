@@ -175,10 +175,9 @@ class Prompt implements SharedService {
 
 		if ( $this->stream && '' !== $prompt ) {
 			fwrite( $this->stream, $prompt ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
-			$prompt = '';
 		}
 
-		$result = $readline( $prompt );
+		$result = $readline( $this->stream ? '' : $prompt );
 
 		if ( false === $result ) {
 			$label = '' !== $label ? $label : trim( $prompt );

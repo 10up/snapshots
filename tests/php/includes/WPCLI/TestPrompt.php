@@ -348,4 +348,27 @@ class TestPrompt extends TestCase {
 
 		remove_filter( 'snapshots_readline', $readline_mock );
 	}
+
+	/**
+	 * A prompt written to the stream is still named when it has no input.
+	 *
+	 * @covers ::readline
+	 */
+	public function test_stream_prompt_with_no_input_is_named() {
+		$this->set_private_property( $this->prompt, 'stream', fopen( 'php://memory', 'w+' ) );
+
+		$readline_mock = function() {
+			return function() {
+				return false;
+			};
+		};
+
+		add_filter( 'snapshots_readline', $readline_mock );
+
+		$this->prompt->readline( 'Home URL: ', 'https://example.test' );
+
+		$this->assertSame( [ 'No input for prompt "Home URL:". Using the default: https://example.test.' ], $this->get_wp_cli_mock()->get_wpcli_mock_calls( 'warning' )[0] );
+
+		remove_filter( 'snapshots_readline', $readline_mock );
+	}
 }
