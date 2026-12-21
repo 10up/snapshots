@@ -13,7 +13,7 @@ use TenUp\Snapshots\FileSystem;
 use TenUp\Snapshots\Snapshots;
 use TenUp\Snapshots\Snapshots\SnapshotMeta;
 use TenUp\Snapshots\SnapshotsDirectory;
-use TenUp\Snapshots\Tests\Fixtures\{CommandTests, DirectoryFiltering, PrivateAccess, WPCLIMocking};
+use TenUp\Snapshots\Tests\Fixtures\{CommandTests, DirectoryFiltering, PrivateAccess, WPCLIMock, WPCLIMocking};
 use TenUp\Snapshots\WordPress\Database;
 use TenUp\Snapshots\WPCLI\WPCLICommand;
 use TenUp\Snapshots\WPCLICommands\Pull;
@@ -358,7 +358,7 @@ class TestPull extends TestCase {
 			1,
 			[
 				[
-					'snapshots download test-id --quiet --repository=test-repository --include_db --include_files',
+					"snapshots download 'test-id' --quiet --repository='test-repository' --include_db --include_files",
 					[
 						'launch'     => true,
 						'exit_error' => false,
@@ -375,6 +375,150 @@ class TestPull extends TestCase {
 				[ 'Snapshot downloaded.' ],
 			]
 		);
+	}
+
+	/**
+	 * @covers ::download_snapshot
+	 * @covers ::run_command
+	 */
+	public function test_download_snapshot_throws_when_the_download_fails() {
+		$this->wpcli_mock = $this->get_runcommand_result_mock( 1, 'Error: Access denied.' );
+
+		$this->command->set_assoc_args( [ 'repository' => 'test-repository' ] );
+
+		try {
+			$this->call_private_method( $this->command, 'download_snapshot' );
+			$this->fail( 'Expected a SnapshotsException.' );
+		} catch ( SnapshotsException $e ) {
+			$this->assertStringContainsString( 'Error: Access denied.', $e->getMessage() );
+		}
+
+		$this->get_wp_cli_mock()->assertMethodCalled( 'line', 0 );
+	}
+
+	/**
+	 * @covers ::update_wp
+	 * @covers ::run_command
+	 */
+	public function test_update_wp_throws_when_the_update_fails() {
+		$this->wpcli_mock = $this->get_runcommand_result_mock( 1, 'Error: Version not found.' );
+
+		$this->expectException( SnapshotsException::class );
+		$this->expectExceptionMessage( 'Error: Version not found.' );
+
+		$this->call_private_method( $this->command, 'update_wp', [ '4.9.8' ] );
+	}
+
+	/**
+	 * @covers ::pull_db
+	 * @covers ::run_command
+	 */
+	public function test_pull_db_throws_when_the_import_fails() {
+		$this->wpcli_mock = $this->get_runcommand_result_mock( 1, 'ERROR 1064 (42000)' );
+
+		$snapshots_filesystem_mock = $this->createMock( SnapshotsDirectory::class );
+		$snapshots_filesystem_mock->method( 'get_file_path' )->willReturn( 'test' );
+
+		$this->set_private_property( $this->command, 'snapshots_filesystem', $snapshots_filesystem_mock );
+
+		$filesystem = $this->createMock( FileSystem::class );
+		$filesystem->expects( $this->never() )->method( 'get_wp_filesystem' );
+
+		$this->set_private_property( $this->command, 'filesystem', $filesystem );
+
+		$this->expectException( SnapshotsException::class );
+		$this->expectExceptionMessage( 'ERROR 1064 (42000)' );
+
+		$this->call_private_method( $this->command, 'pull_db' );
+	}
+
+	/**
+	 * @covers ::execute
+	 */
+	public function test_execute_errors_and_does_not_report_success_when_a_step_fails() {
+		global $wp_version;
+
+		$this->wpcli_mock = $this->get_runcommand_result_mock( 1, 'Error: Access denied.' );
+
+		$snapshot_meta_mock = $this->createMock( SnapshotMeta::class );
+		$snapshot_meta_mock->method( 'get_remote' )->willReturn(
+			[
+				'contains_files' => true,
+				'contains_db'    => false,
+				'wp_version'     => $wp_version,
+			]
+		);
+		$snapshot_meta_mock->method( 'get_local' )->willReturn( [] );
+
+		$snapshots_filesystem_mock = $this->createMock( SnapshotsDirectory::class );
+		$snapshots_filesystem_mock->expects( $this->never() )->method( 'unzip_snapshot_files' );
+
+		$this->set_private_property( $this->command, 'snapshot_meta', $snapshot_meta_mock );
+		$this->set_private_property( $this->command, 'snapshots_filesystem', $snapshots_filesystem_mock );
+
+		$this->command->execute(
+			[ 'test-id' ],
+			[
+				'confirm'       => true,
+				'include_files' => true,
+				'repository'    => 'test-repository',
+			]
+		);
+
+		$errors = $this->get_wp_cli_mock()->assertMethodCalled( 'error', 1 );
+
+		$this->assertStringContainsString( 'Error: Access denied.', $errors[0][0] );
+		$this->assertNotContains( [ 'Snapshot pulled successfully.' ], $this->get_wp_cli_mock()->get_wpcli_mock_calls( 'line' ) );
+	}
+
+	/**
+	 * Gets a WP-CLI mock whose runcommand returns a result.
+	 *
+	 * @param int    $return_code Return code.
+	 * @param string $stderr Error output.
+	 *
+	 * @return WPCLIMock
+	 */
+	private function get_runcommand_result_mock( int $return_code, string $stderr ) : WPCLIMock {
+		return new class( $this, $return_code, $stderr ) extends WPCLIMock {
+			/**
+			 * Result returned by runcommand.
+			 *
+			 * @var object
+			 */
+			public static $result;
+
+			/**
+			 * Constructor.
+			 *
+			 * @param object $test_case Test case.
+			 * @param int    $return_code Return code.
+			 * @param string $stderr Error output.
+			 */
+			public function __construct( $test_case, int $return_code, string $stderr ) {
+				parent::__construct( $test_case );
+
+				self::$result = (object) [
+					'stdout'      => '',
+					'stderr'      => $stderr,
+					'return_code' => $return_code,
+				];
+			}
+
+			/**
+			 * Records the call and returns the result for runcommand.
+			 *
+			 * @param string $name Method name.
+			 * @param array  $arguments Method arguments.
+			 *
+			 * @return mixed
+			 */
+			public static function __callStatic( $name, $arguments ) {
+				$return = parent::__callStatic( $name, $arguments );
+
+				return 'runcommand' === $name ? self::$result : $return;
+			}
+		};
 	}
 
 	/** @covers ::pull_db */
@@ -420,7 +564,7 @@ class TestPull extends TestCase {
 			1,
 			[
 				[
-					'db import test --quiet --skip-themes --skip-plugins --skip-packages',
+					"db import 'test' --quiet --skip-themes --skip-plugins --skip-packages",
 					[
 						'launch'     => true,
 						'return'     => 'all',
@@ -489,7 +633,7 @@ class TestPull extends TestCase {
 			1,
 			[
 				[
-					'core update --version=4.9.8 --force --quiet --skip-themes --skip-plugins --skip-packages',
+					"core update --version='4.9.8' --force --quiet --skip-themes --skip-plugins --skip-packages",
 					[
 						'launch'     => true,
 						'return'     => 'all',
@@ -551,18 +695,10 @@ class TestPull extends TestCase {
 
 		$this->set_private_property( $this->command, 'snapshots_filesystem', $snapshots_filesystem_mock );
 
-		$this->call_private_method( $this->command, 'pull_files' );
+		$this->expectException( SnapshotsException::class );
+		$this->expectExceptionMessage( 'There were errors pulling files: test-error' );
 
-		$this->get_wp_cli_mock()->assertMethodCalled(
-			'line',
-			4,
-			[
-				[ 'Pulling files and replacing /wp-content. This could take a while...' ],
-				[ 'There were errors pulling files:' ],
-				[ 'test-error' ],
-				[ 'Files pulled.' ],
-			]
-		);
+		$this->call_private_method( $this->command, 'pull_files' );
 	}
 
 	/** @covers ::activate_this_plugin */

@@ -1953,7 +1953,7 @@ parameters:
 		-
 			rawMessage: 'Call to an undefined static method object::runcommand().'
 			identifier: staticMethod.notFound
-			count: 4
+			count: 2
 			path: includes/classes/WPCLICommands/Pull.php
 
 		-
