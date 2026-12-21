@@ -59,6 +59,24 @@ class TestConfigFromFileSystem extends TestCase {
 	}
 
 	/**
+	 * @covers ::get_repository_role_arn
+	 */
+	public function test_get_repository_role_arn_reads_role_arn_key() {
+		$this->config->set_repositories( [ 'test' => [ 'role_arn' => 'arn:aws:iam::1:role/new' ] ] );
+
+		$this->assertSame( 'arn:aws:iam::1:role/new', $this->config->get_repository_role_arn( 'test' ) );
+	}
+
+	/**
+	 * @covers ::get_repository_role_arn
+	 */
+	public function test_get_repository_role_arn_reads_legacy_role_arn_key() {
+		$this->config->set_repositories( [ 'test' => [ 'roleArn' => 'arn:aws:iam::1:role/old' ] ] );
+
+		$this->assertSame( 'arn:aws:iam::1:role/old', $this->config->get_repository_role_arn( 'test' ) );
+	}
+
+	/**
 	 * @covers ::get_repositories
 	 * @covers ::set_repositories
 	 */

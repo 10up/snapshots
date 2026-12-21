@@ -137,7 +137,7 @@ class SnapshotsConfigFromFileSystem implements SnapshotsConfigInterface {
 	}
 
 	/**
-	 * Gets the roleArn property from a repository. Defaults to ''.
+	 * Gets the role_arn property from a repository. Defaults to ''.
 	 *
 	 * @param string $repository Repository name.
 	 * @return string $profile Profile name.
@@ -146,7 +146,7 @@ class SnapshotsConfigFromFileSystem implements SnapshotsConfigInterface {
 		$settings = $this->get_repository_settings( $repository );
 
 		if ( is_array( $settings ) ) {
-			return $settings['roleArn'] ?? '';
+			return $settings['role_arn'] ?? $settings['roleArn'] ?? '';
 		}
 
 		return '';
