@@ -59,27 +59,6 @@ class TestConfigFromFileSystem extends TestCase {
 	}
 
 	/**
-	 * @covers ::get_repositories
-	 * @covers ::set_repositories
-	 */
-	public function test_get_repositories_method_returns_default_value() {
-		$this->assertEquals( [], $this->config->get_repositories() );
-
-		$this->config->set_repositories( [ 'test' => [] ] );
-
-		$this->assertEquals( [ 'test' => [] ], $this->config->get_repositories() );
-	}
-
-	/**
-	 * @covers ::get_repository_settings
-	 */
-	public function test_get_repository_settings_method_returns_default_value() {
-		$this->config->set_repositories( [ 'test' => [ 'test' => 'test' ] ] );
-
-		$this->assertEquals( [ 'test' => 'test' ], $this->config->get_repository_settings( 'test' ) );
-	}
-
-	/**
 	 * @covers ::get_repository_role_arn
 	 */
 	public function test_get_repository_role_arn_reads_role_arn_key() {
@@ -104,5 +83,26 @@ class TestConfigFromFileSystem extends TestCase {
 		$this->config->set_repositories( [ 'test' => [] ] );
 
 		$this->assertSame( '', $this->config->get_repository_role_arn( 'test' ) );
+	}
+
+	/**
+	 * @covers ::get_repositories
+	 * @covers ::set_repositories
+	 */
+	public function test_get_repositories_method_returns_default_value() {
+		$this->assertEquals( [], $this->config->get_repositories() );
+
+		$this->config->set_repositories( [ 'test' => [] ] );
+
+		$this->assertEquals( [ 'test' => [] ], $this->config->get_repositories() );
+	}
+
+	/**
+	 * @covers ::get_repository_settings
+	 */
+	public function test_get_repository_settings_method_returns_default_value() {
+		$this->config->set_repositories( [ 'test' => [ 'test' => 'test' ] ] );
+
+		$this->assertEquals( [ 'test' => 'test' ], $this->config->get_repository_settings( 'test' ) );
 	}
 }
