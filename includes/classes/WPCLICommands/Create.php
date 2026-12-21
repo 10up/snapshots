@@ -165,14 +165,12 @@ class Create extends WPCLICommand {
 					'name'        => 'author_name',
 					'description' => 'Snapshot creator name.',
 					'optional'    => true,
-					'default'     => '',
 				],
 				[
 					'type'        => 'assoc',
 					'name'        => 'author_email',
 					'description' => 'Snapshot creator email.',
 					'optional'    => true,
-					'default'     => '',
 				],
 				[
 					'type'        => 'flag',
@@ -286,14 +284,14 @@ class Create extends WPCLICommand {
 
 		return [
 			'author'               => [
-				'name'  => $this->config->get_user_name() ?? $this->get_assoc_arg(
+				'name'  => $this->get_assoc_args()['author_name'] ?? $this->config->get_user_name() ?? $this->get_assoc_arg(
 					'author_name',
 					[
 						'key'    => 'author_name',
 						'prompt' => 'Your name',
 					]
 				),
-				'email' => $this->config->get_user_email() ?? $this->get_assoc_arg(
+				'email' => $this->get_assoc_args()['author_email'] ?? $this->config->get_user_email() ?? $this->get_assoc_arg(
 					'author_email',
 					[
 						'key'    => 'author_email',

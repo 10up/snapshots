@@ -10,6 +10,7 @@ namespace TenUp\Snapshots\Tests\Commands;
 use PHPUnit\Framework\MockObject\MockObject;
 use TenUp\Snapshots\Exceptions\SnapshotsException;
 use TenUp\Snapshots\Snapshots;
+use TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigInterface;
 use TenUp\Snapshots\Snapshots\FileZipper;
 use TenUp\Snapshots\Snapshots\SnapshotMeta;
 use TenUp\Snapshots\Tests\Fixtures\{CommandTests, PrivateAccess, WPCLIMocking};
@@ -339,5 +340,49 @@ class TestCreate extends TestCase {
 			],
 			$data
 		);
+	}
+
+	/**
+	 * Author flags win over the user in the config file.
+	 *
+	 * @covers ::get_create_args
+	 */
+	public function test_author_flags_override_config() {
+		$mock_config = $this->createMock( SnapshotsConfigInterface::class );
+		$mock_config->method( 'get_user_name' )->willReturn( 'Config Author' );
+		$mock_config->method( 'get_user_email' )->willReturn( 'config@email.com' );
+		$mock_config->method( 'get_repository_region' )->willReturn( 'us-west-1' );
+
+		$this->set_private_property( $this->command, 'config', $mock_config );
+
+		$this->command->set_assoc_args(
+			[
+				'author_name'  => 'Flag Author',
+				'author_email' => 'flag@email.com',
+				'description'  => 'Description!',
+				'repository'   => 'my-repo',
+				'slug'         => 'slug3',
+			]
+		);
+
+		$args = $this->call_private_method( $this->command, 'get_create_args', [ true, true ] );
+
+		$this->assertSame(
+			[
+				'name'  => 'Flag Author',
+				'email' => 'flag@email.com',
+			],
+			$args['author']
+		);
+	}
+
+	/**
+	 * The author flags have no default.
+	 *
+	 * @covers ::get_command_parameters
+	 */
+	public function test_author_flags_have_no_default() {
+		$this->assertNull( $this->call_private_method( $this->command, 'get_default_arg_value', [ 'author_name' ] ) );
+		$this->assertNull( $this->call_private_method( $this->command, 'get_default_arg_value', [ 'author_email' ] ) );
 	}
 }
