@@ -189,7 +189,7 @@ class S3StorageConnector implements StorageConnectorInterface {
 		}
 
 		if ( $meta['contains_files'] && file_exists( $this->snapshots_file_system->get_file_path( 'files.tar.gz', $id ) ) ) {
-			$filesize = filesize( $this->snapshots_file_system->get_file_path( 'files.sql.gz', $id ) );
+			$filesize = filesize( $this->snapshots_file_system->get_file_path( 'files.tar.gz', $id ) );
 			$this->progress_bar->create_progress_bar(
 				'files_ul',
 				sprintf( 'Uploading Files (%s)', $this->format_bytes( $filesize ) ),

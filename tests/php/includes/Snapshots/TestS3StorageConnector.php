@@ -12,6 +12,7 @@ use TenUp\Snapshots\Exceptions\SnapshotsException;
 use TenUp\Snapshots\ProgressBar\ProgressBarInterface;
 use TenUp\Snapshots\Snapshots;
 use TenUp\Snapshots\Snapshots\S3StorageConnector;
+use TenUp\Snapshots\Snapshots\SnapshotMetaInterface;
 use TenUp\Snapshots\Tests\Fixtures\DirectoryFiltering;
 use TenUp\Snapshots\Tests\Fixtures\PrivateAccess;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
@@ -163,6 +164,50 @@ class TestS3StorageConnector extends TestCase {
 				'project'        => 'test-project',
 				'db_size'        => 1024,
 				'files_size'     => 1024,
+			]
+		);
+	}
+
+	/** @covers ::put_snapshot */
+	public function test_put_snapshot_uploads_files_archive() {
+		mkdir( $this->get_directory_path() . '/test-id', 0777, true );
+		file_put_contents( $this->get_directory_path() . '/test-id/files.tar.gz', 'files' );
+
+		$mock_snapshot_meta = $this->createMock( SnapshotMetaInterface::class );
+		$mock_snapshot_meta->method( 'get_local' )->willReturn(
+			[
+				'contains_db'    => false,
+				'contains_files' => true,
+				'project'        => 'test-project',
+			]
+		);
+		$this->set_private_property( $this->connector, 'snapshot_meta', $mock_snapshot_meta );
+
+		$client = $this->getMockBuilder( S3Client::class )
+			->disableOriginalConstructor()
+			->addMethods( [ 'putObject', 'waitUntil' ] )
+			->getMock();
+
+		$client->expects( $this->once() )
+			->method( 'putObject' )
+			->with(
+				$this->callback(
+					function( $args ) {
+						return 'test-project/test-id/files.tar.gz' === $args['Key']
+							&& realpath( $this->get_directory_path() . '/test-id/files.tar.gz' ) === $args['SourceFile'];
+					}
+				)
+			);
+
+		$this->set_private_property( $this->connector, 'clients', [ 'default_test-region' => $client ] );
+
+		$this->connector->put_snapshot(
+			'test-id',
+			[
+				'profile'    => 'default',
+				'repository' => 'test-repo',
+				'region'     => 'test-region',
+				'role_arn'   => '',
 			]
 		);
 	}
