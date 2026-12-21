@@ -354,13 +354,13 @@ class Create extends WPCLICommand {
 	 * @throws SnapshotsException If the config cannot be loaded or is invalid.
 	 */
 	protected function scrub_with_config( string $file ) : string {
+		global $wpdb;
+
 		list( $config, $contents ) = $this->load_scrub_config( $file );
 
 		if ( ! class_exists( JSONScrubber::class ) ) {
 			throw new SnapshotsException( 'The --scrub_config option needs wp-scrubber 1.1 or newer.' );
 		}
-
-		$this->log( 'Scrubbing database...' );
 
 		$site_ids = [ get_current_blog_id() ];
 
@@ -374,25 +374,70 @@ class Create extends WPCLICommand {
 			}
 		}
 
-		foreach ( $site_ids as $site_id ) {
-			if ( is_multisite() ) {
-				switch_to_blog( $site_id );
+		$scrubber = new JSONScrubber( $config );
+		$tables   = array_map( 'strtolower', $wpdb->get_col( 'SHOW TABLES' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$names    = array_merge( array_column( $config->custom_tables ?? [], 'name' ), $config->truncate_tables ?? [] );
+		$missing  = array_filter(
+			$names,
+			function ( $name ) use ( $scrubber, $site_ids, $tables, $wpdb ) {
+				foreach ( $site_ids as $site_id ) {
+					if ( in_array( strtolower( $scrubber->get_table_name( $name, $wpdb->get_blog_prefix( $site_id ) ) ), $tables, true ) ) {
+						return false;
+					}
+				}
+
+				return true;
 			}
+		);
 
-			$scrubber = new JSONScrubber( $config );
-			$scrubber->scrub_users();
-			$scrubber->scrub_post_types();
-			$scrubber->scrub_taxonomies();
-			$scrubber->scrub_options();
-			$scrubber->scrub_custom_tables();
-			$scrubber->truncate_tables();
+		if ( ! empty( $missing ) ) {
+			throw new SnapshotsException( 'Could not find these scrub config tables on any site: ' . implode( ', ', $missing ) . '. Nothing was scrubbed.' );
+		}
 
-			if ( is_multisite() ) {
-				restore_current_blog();
+		foreach ( $site_ids as $site_id ) {
+			foreach ( $this->run_scrubber( $config, $site_id, true ) as $row ) {
+				if ( 'error' === $row['rows'] ) {
+					throw new SnapshotsException( sprintf( 'Scrub config rule %1$s on %2$s failed. Nothing was scrubbed.', $row['name'], $row['table'] ) );
+				}
 			}
 		}
 
+		$this->log( 'Scrubbing database...' );
+
+		foreach ( $site_ids as $site_id ) {
+			$this->run_scrubber( $config, $site_id, false );
+		}
+
 		return hash( 'sha256', $contents );
+	}
+
+	/**
+	 * Runs a wp-scrubber JSON config on one site.
+	 *
+	 * @param object $config  The config object.
+	 * @param int    $site_id The site ID.
+	 * @param bool   $dry_run Whether to count the rows instead of changing them.
+	 *
+	 * @return array The dry run rows.
+	 */
+	protected function run_scrubber( object $config, int $site_id, bool $dry_run ) : array {
+		if ( is_multisite() ) {
+			switch_to_blog( $site_id );
+		}
+
+		$scrubber = new JSONScrubber( $config, true, $dry_run );
+		$scrubber->scrub_users();
+		$scrubber->scrub_post_types();
+		$scrubber->scrub_taxonomies();
+		$scrubber->scrub_options();
+		$scrubber->scrub_custom_tables();
+		$scrubber->truncate_tables();
+
+		if ( is_multisite() ) {
+			restore_current_blog();
+		}
+
+		return $scrubber->get_plan();
 	}
 
 	/**

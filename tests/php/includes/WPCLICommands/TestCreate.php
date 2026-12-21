@@ -467,6 +467,58 @@ class TestCreate extends TestCase {
 	}
 
 	/**
+	 * @covers ::scrub_with_config
+	 * @covers ::run_scrubber
+	 * @dataProvider data_scrub_configs_that_fail
+	 *
+	 * @param string $contents Config file contents.
+	 * @param string $message  Expected error message.
+	 */
+	public function test_scrub_with_config_changes_nothing_when_a_rule_fails( string $contents, string $message ) {
+		global $wpdb;
+
+		add_filter( 'wp_scrubber_allow_on_production', '__return_true' );
+
+		$original = $wpdb->get_var( "SELECT option_value FROM {$wpdb->options} WHERE option_name = 'blogdescription'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$file     = (string) tempnam( sys_get_temp_dir(), 'scrub' );
+		$error    = '';
+
+		file_put_contents( $file, $contents ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+
+		try {
+			$this->call_private_method( $this->command, 'scrub_with_config', [ $file ] );
+		} catch ( SnapshotsException $e ) {
+			$error = $e->getMessage();
+		}
+
+		$value = $wpdb->get_var( "SELECT option_value FROM {$wpdb->options} WHERE option_name = 'blogdescription'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+		unlink( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
+		remove_all_filters( 'wp_scrubber_allow_on_production' );
+
+		$this->assertStringContainsString( $message, $error );
+		$this->assertSame( $original, $value );
+	}
+
+	/**
+	 * Configs whose last rule fails.
+	 *
+	 * @return array
+	 */
+	public static function data_scrub_configs_that_fail() {
+		return [
+			'missing table'  => [
+				'{"options":[{"name":"blogdescription","action":"replace","value":"Scrubbed"}],"truncate_tables":["wp_no_such_table"]}',
+				'Could not find these scrub config tables on any site: wp_no_such_table. Nothing was scrubbed.',
+			],
+			'missing column' => [
+				'{"options":[{"name":"blogdescription","action":"replace","value":"Scrubbed"}],"custom_tables":[{"name":"wp_options","primary_key":"option_id","columns":[{"name":"no_such_column","action":"replace","value":"x"}]}]}',
+				'Scrub config rule no_such_column on ',
+			],
+		];
+	}
+
+	/**
 	 * @covers ::create
 	 */
 	public function test_create_removes_the_directory_when_the_scrub_fails() {
