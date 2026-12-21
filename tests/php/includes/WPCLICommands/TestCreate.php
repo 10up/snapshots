@@ -408,6 +408,10 @@ class TestCreate extends TestCase {
 	 * @covers ::load_scrub_config
 	 */
 	public function test_load_scrub_config_refuses_production() {
+		if ( ! class_exists( 'TenUpWPScrubber\\JSONScrubber' ) ) {
+			$this->markTestSkipped( 'This test needs wp-scrubber 1.1 or newer.' );
+		}
+
 		if ( 'production' !== wp_get_environment_type() ) {
 			$this->markTestSkipped( 'This test needs the production environment type.' );
 		}
@@ -422,6 +426,10 @@ class TestCreate extends TestCase {
 	 * @covers ::load_scrub_config
 	 */
 	public function test_load_scrub_config_runs_on_production_when_the_filter_allows_it() {
+		if ( ! class_exists( 'TenUpWPScrubber\\JSONScrubber' ) ) {
+			$this->markTestSkipped( 'This test needs wp-scrubber 1.1 or newer.' );
+		}
+
 		add_filter( 'wp_scrubber_allow_on_production', '__return_true' );
 
 		$file = (string) tempnam( sys_get_temp_dir(), 'scrub' );
@@ -441,6 +449,10 @@ class TestCreate extends TestCase {
 	 */
 	public function test_scrub_with_config_runs_on_a_single_site() {
 		global $wpdb;
+
+		if ( ! class_exists( 'TenUpWPScrubber\\JSONScrubber' ) ) {
+			$this->markTestSkipped( 'This test needs wp-scrubber 1.1 or newer.' );
+		}
 
 		if ( is_multisite() ) {
 			$this->markTestSkipped( 'This test needs a single site.' );
@@ -479,6 +491,10 @@ class TestCreate extends TestCase {
 	 */
 	public function test_scrub_with_config_changes_nothing_when_a_rule_fails( string $contents, string $message ) {
 		global $wpdb;
+
+		if ( ! class_exists( 'TenUpWPScrubber\\JSONScrubber' ) ) {
+			$this->markTestSkipped( 'This test needs wp-scrubber 1.1 or newer.' );
+		}
 
 		add_filter( 'wp_scrubber_allow_on_production', '__return_true' );
 
