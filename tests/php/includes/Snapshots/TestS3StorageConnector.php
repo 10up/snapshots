@@ -185,7 +185,8 @@ class TestS3StorageConnector extends TestCase {
 
 		$client = $this->getMockBuilder( S3Client::class )
 			->disableOriginalConstructor()
-			->addMethods( [ 'putObject', 'waitUntil' ] )
+			->addMethods( [ 'putObject' ] )
+			->onlyMethods( [ 'waitUntil' ] )
 			->getMock();
 
 		$client->expects( $this->once() )
