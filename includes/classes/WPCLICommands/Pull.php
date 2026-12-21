@@ -418,8 +418,8 @@ final class Pull extends WPCLICommand {
 	private function download_snapshot( bool $include_db = true, bool $include_files = true ) {
 		$command = 'snapshots download ' . $this->get_id() . ' --quiet --repository=' . $this->get_repository_name();
 
-		$command .= ' --include_db=' . ( $include_db ? 'true' : 'false' );
-		$command .= ' --include_files=' . ( $include_files ? 'true' : 'false' );
+		$command .= $include_db ? ' --include_db' : ' --include_db=false';
+		$command .= $include_files ? ' --include_files' : ' --include_files=false';
 
 		wp_cli()::runcommand(
 			$command,
