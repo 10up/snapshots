@@ -366,4 +366,31 @@ define( 'SOME_OTHER_CONSTANT', 'somevalue' );",
 			$this->call_private_method( $this->url_replacer, 'get_tables_to_update', [ [ 'blog_id' => 2 ], 'wp_', [ 'options' ] ] )
 		);
 	}
+
+	/** @covers ::replace_urls_for_site */
+	public function test_replace_urls_for_site_keeps_mapping_scheme() : void {
+		global $wpdb;
+
+		$this->mock_core_tables();
+
+		$this->call_private_method(
+			$this->url_replacer,
+			'replace_urls_for_site',
+			[
+				[
+					'blog_id'  => 1,
+					'home_url' => 'http://old.test',
+					'site_url' => 'http://old.test',
+				],
+				[ 1 => [ 'home_url' => 'https://new.test' ] ],
+				[ 'terms', 'term_relationships', 'term_taxonomy', 'site', 'blogs' ],
+				$wpdb->prefix,
+			]
+		);
+
+		$calls = $this->get_wp_cli_mock()->assertMethodCalled( 'runcommand', 2 );
+
+		$this->assertMatchesRegularExpression( "#^search-replace '?//old\\.test'? '?//new\\.test'? #", $calls[0][0] );
+		$this->assertMatchesRegularExpression( "#^search-replace '?http://new\\.test'? '?https://new\\.test'? #", $calls[1][0] );
+	}
 }
