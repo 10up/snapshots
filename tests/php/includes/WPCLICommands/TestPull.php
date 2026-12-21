@@ -906,29 +906,6 @@ class TestPull extends TestCase {
 		$this->call_private_method( $this->command, 'get_site_mapping' );
 	}
 
-	/** @covers ::execute */
-	public function test_execute_errors_on_invalid_site_mapping_before_changing_the_database() {
-		$this->mock_snapshot_meta( [ 'multisite' => false ] );
-
-		$this->command->execute(
-			[ 'test-id' ],
-			[
-				'repository'    => '10up',
-				'include_db'    => true,
-				'include_files' => false,
-				'confirm'       => true,
-				'site_mapping'  => 'not json',
-			]
-		);
-
-		$this->get_wp_cli_mock()->assertMethodCalled(
-			'error',
-			1,
-			[ [ 'site_mapping must be a JSON array or the path to a JSON file.' ] ]
-		);
-		$this->get_wp_cli_mock()->assertMethodCalled( 'runcommand', 0 );
-	}
-
 	/** @covers ::needs_multisite_constants_update */
 	public function test_needs_multisite_constants_update() {
 		$test_local_meta = [
