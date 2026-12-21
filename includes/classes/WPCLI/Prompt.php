@@ -22,6 +22,34 @@ use function TenUp\Snapshots\Utils\wp_cli;
 class Prompt implements SharedService {
 
 	/**
+	 * Stream to write prompts to instead of stdout.
+	 *
+	 * @var ?resource
+	 */
+	protected $stream;
+
+	/**
+	 * Writes prompts to stderr instead of stdout.
+	 */
+	public function use_stderr() : void {
+		$this->stream = STDERR;
+	}
+
+	/**
+	 * Writes a line to the prompt stream or stdout.
+	 *
+	 * @param string $message Message to write.
+	 */
+	private function line( string $message ) : void {
+		if ( $this->stream ) {
+			fwrite( $this->stream, $message . PHP_EOL ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
+			return;
+		}
+
+		wp_cli()::line( $message );
+	}
+
+	/**
 	 * Gets an argument from associative args or prompts for it if it is not set.
 	 *
 	 * @param array $assoc_args Associative arguments passed to the command.
@@ -62,7 +90,7 @@ class Prompt implements SharedService {
 			$append = " (default \"$default\")";
 		}
 
-		wp_cli()::line( $full_prompt . $append . ':' );
+		$this->line( $full_prompt . $append . ':' );
 
 		$result = trim( $this->readline( '', $default, null, $full_prompt ) );
 
@@ -82,7 +110,7 @@ class Prompt implements SharedService {
 			try {
 				call_user_func( $validate_callback, $result );
 			} catch ( SnapshotsInputValidationException $e ) {
-				wp_cli()::line( $e->getMessage() );
+				$this->line( $e->getMessage() );
 				return $this->get_arg_or_prompt( $assoc_args, $args );
 			}
 		}
@@ -145,6 +173,11 @@ class Prompt implements SharedService {
 		 */
 		$readline = snapshots_apply_filters( 'snapshots_readline', 'readline' );
 
+		if ( $this->stream && '' !== $prompt ) {
+			fwrite( $this->stream, $prompt ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
+			$prompt = '';
+		}
+
 		$result = $readline( $prompt );
 
 		if ( false === $result ) {
@@ -167,7 +200,7 @@ class Prompt implements SharedService {
 			try {
 				$result = call_user_func( $validator, $result );
 			} catch ( SnapshotsInputValidationException $e ) {
-				wp_cli()::line( $e->getMessage() );
+				$this->line( $e->getMessage() );
 				return $this->readline( $prompt, $validator );
 			}
 		}
