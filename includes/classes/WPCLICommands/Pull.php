@@ -609,7 +609,7 @@ final class Pull extends WPCLICommand {
 	 *
 	 * @return array
 	 *
-	 * @throws SnapshotsException If a multisite snapshot has a site mapping entry without a blog_id.
+	 * @throws SnapshotsException If the site mapping is not valid.
 	 */
 	protected function get_site_mapping() : array {
 		$site_mapping     = [];
@@ -622,7 +622,19 @@ final class Pull extends WPCLICommand {
 
 			$site_mapping_raw = json_decode( $site_mapping_raw, true );
 
+			if ( ! is_array( $site_mapping_raw ) ) {
+				throw new SnapshotsException( 'site_mapping must be a JSON array or the path to a JSON file.' );
+			}
+
 			foreach ( $site_mapping_raw as $site ) {
+				if ( ! is_array( $site ) ) {
+					throw new SnapshotsException( 'Every site_mapping entry must be a JSON object.' );
+				}
+
+				if ( empty( $this->get_meta()['multisite'] ) && ( empty( $site['home_url'] ) || empty( $site['site_url'] ) ) ) {
+					throw new SnapshotsException( 'Every site_mapping entry needs a home_url and a site_url for a single-site snapshot.' );
+				}
+
 				if ( ! empty( $site['blog_id'] ) ) {
 					$site_mapping[ (int) $site['blog_id'] ] = $site;
 				} elseif ( ! empty( $this->get_meta()['multisite'] ) ) {

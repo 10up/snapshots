@@ -848,9 +848,9 @@ class TestPull extends TestCase {
 
 		$to_encode = [
 			[
-				'old_url' => 'http://old-url.com',
-				'new_url' => 'http://new-url.com',
-				'blog_id' => 77,
+				'home_url' => 'http://new-url.com',
+				'site_url' => 'http://new-url.com',
+				'blog_id'  => 77,
 			],
 		];
 
@@ -865,6 +865,68 @@ class TestPull extends TestCase {
 			],
 			$this->call_private_method( $this->command, 'get_site_mapping' )
 		);
+	}
+
+	/** @covers ::get_site_mapping */
+	public function test_get_site_mapping_throws_when_not_json() {
+		$this->mock_snapshot_meta( [ 'multisite' => false ] );
+
+		$this->command->set_assoc_arg( 'site_mapping', 'not json' );
+		$this->command->set_assoc_arg( 'repository', '10up' );
+
+		$this->expectException( SnapshotsException::class );
+		$this->expectExceptionMessage( 'site_mapping must be a JSON array or the path to a JSON file.' );
+
+		$this->call_private_method( $this->command, 'get_site_mapping' );
+	}
+
+	/** @covers ::get_site_mapping */
+	public function test_get_site_mapping_throws_when_entry_is_not_an_object() {
+		$this->mock_snapshot_meta( [ 'multisite' => false ] );
+
+		$this->command->set_assoc_arg( 'site_mapping', wp_json_encode( [ 'http://new-url.com' ] ) );
+		$this->command->set_assoc_arg( 'repository', '10up' );
+
+		$this->expectException( SnapshotsException::class );
+		$this->expectExceptionMessage( 'Every site_mapping entry must be a JSON object.' );
+
+		$this->call_private_method( $this->command, 'get_site_mapping' );
+	}
+
+	/** @covers ::get_site_mapping */
+	public function test_get_site_mapping_throws_for_single_site_entry_without_site_url() {
+		$this->mock_snapshot_meta( [ 'multisite' => false ] );
+
+		$this->command->set_assoc_arg( 'site_mapping', wp_json_encode( [ [ 'home_url' => 'http://new-url.com' ] ] ) );
+		$this->command->set_assoc_arg( 'repository', '10up' );
+
+		$this->expectException( SnapshotsException::class );
+		$this->expectExceptionMessage( 'Every site_mapping entry needs a home_url and a site_url for a single-site snapshot.' );
+
+		$this->call_private_method( $this->command, 'get_site_mapping' );
+	}
+
+	/** @covers ::execute */
+	public function test_execute_errors_on_invalid_site_mapping_before_changing_the_database() {
+		$this->mock_snapshot_meta( [ 'multisite' => false ] );
+
+		$this->command->execute(
+			[ 'test-id' ],
+			[
+				'repository'    => '10up',
+				'include_db'    => true,
+				'include_files' => false,
+				'confirm'       => true,
+				'site_mapping'  => 'not json',
+			]
+		);
+
+		$this->get_wp_cli_mock()->assertMethodCalled(
+			'error',
+			1,
+			[ [ 'site_mapping must be a JSON array or the path to a JSON file.' ] ]
+		);
+		$this->get_wp_cli_mock()->assertMethodCalled( 'runcommand', 0 );
 	}
 
 	/** @covers ::needs_multisite_constants_update */
