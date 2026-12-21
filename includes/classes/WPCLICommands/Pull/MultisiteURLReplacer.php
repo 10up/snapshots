@@ -232,10 +232,8 @@ define('BLOG_ID_CURRENT_SITE', " . ( ( ! empty( $this->meta['blog_id_current_sit
 
 		$this->log( 'Updating blogs table...' );
 
-		$blog_path = trailingslashit( wp_parse_url( $new_home_url, PHP_URL_PATH ) );
-		if ( empty( $blog_path ) ) {
-			$blog_path = '/';
-		}
+		$blog_path = wp_parse_url( $new_home_url, PHP_URL_PATH );
+		$blog_path = is_string( $blog_path ) ? trailingslashit( $blog_path ) : '/';
 
 		$blog_url = wp_parse_url( $new_home_url, PHP_URL_HOST );
 

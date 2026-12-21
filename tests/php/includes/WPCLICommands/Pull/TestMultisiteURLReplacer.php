@@ -203,6 +203,44 @@ class TestMultisiteURLReplacer extends TestCase {
 		);
 	}
 
+	/** @covers ::replace_urls_for_site */
+	public function test_replace_urls_for_site_home_url_without_path() : void {
+		global $wpdb;
+
+		$this->mock_core_tables();
+
+		$wpdb->insert(
+			$wpdb->prefix . 'blogs',
+			[
+				'blog_id' => 99,
+				'domain'  => 'old.test',
+				'path'    => '/old/',
+			]
+		);
+
+		$this->call_private_method(
+			$this->url_replacer,
+			'replace_urls_for_site',
+			[
+				[
+					'blog_id'  => 99,
+					'home_url' => 'http://old.test',
+					'site_url' => 'http://old.test',
+				],
+				[ 99 => [ 'home_url' => 'https://new.test' ] ],
+				[],
+				$wpdb->prefix,
+			]
+		);
+
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT domain, path FROM ' . $wpdb->prefix . 'blogs WHERE blog_id = %d', 99 ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+
+		$wpdb->delete( $wpdb->prefix . 'blogs', [ 'blog_id' => 99 ] );
+
+		$this->assertSame( 'new.test', $row->domain );
+		$this->assertSame( '/', $row->path );
+	}
+
 	/** @covers ::domain_validator */
 	public function test_domain_validator() {
 		$invalid_domain = 'http://example.com';
