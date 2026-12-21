@@ -358,10 +358,6 @@ class Create extends WPCLICommand {
 
 		list( $config, $contents ) = $this->load_scrub_config( $file );
 
-		if ( ! class_exists( JSONScrubber::class ) ) {
-			throw new SnapshotsException( 'The --scrub_config option needs wp-scrubber 1.1 or newer.' );
-		}
-
 		$site_ids = [ get_current_blog_id() ];
 
 		if ( is_multisite() ) {
