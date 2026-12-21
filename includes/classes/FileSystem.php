@@ -34,7 +34,7 @@ class FileSystem implements SharedService {
 	 */
 	public function get_wp_filesystem() {
 		if ( ! $this->wp_filesystem ) {
-			if ( defined( 'ABSPATH' ) && file_exists( ABSPATH . 'wp-admin/includes/class-wp-filesystem-direct.php' ) ) {
+			if ( function_exists( 'WP_Filesystem' ) ) {
 				require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-base.php';
 				require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-direct.php';
 
