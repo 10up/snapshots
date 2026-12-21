@@ -191,6 +191,33 @@ class TestCreate extends TestCase {
 		);
 	}
 
+	/**
+	 * @covers \TenUp\Snapshots\WPCLI\WPCLICommand::set_assoc_args
+	 * @covers \TenUp\Snapshots\WPCLI\WPCLICommand::set_assoc_arg
+	 * @covers \TenUp\Snapshots\WPCLI\WPCLICommand::normalize_assoc_arg
+	 */
+	public function test_flag_values_are_cast_to_booleans() {
+		$this->command->set_assoc_args(
+			[
+				'small'           => 'false',
+				'exclude_uploads' => '0',
+				'exclude_vendor'  => 'no',
+				'include_files'   => 'true',
+				'exclude'         => 'false',
+			]
+		);
+
+		$this->assertFalse( $this->command->get_assoc_arg( 'small' ) );
+		$this->assertFalse( $this->command->get_assoc_arg( 'exclude_uploads' ) );
+		$this->assertFalse( $this->command->get_assoc_arg( 'exclude_vendor' ) );
+		$this->assertTrue( $this->command->get_assoc_arg( 'include_files' ) );
+		$this->assertSame( 'false', $this->command->get_assoc_arg( 'exclude' ) );
+
+		$this->command->set_assoc_arg( 'small', 'yes' );
+
+		$this->assertTrue( $this->command->get_assoc_arg( 'small' ) );
+	}
+
 	/** @covers ::execute */
 	public function test_execute_throws_when_db_and_files_not_included() {
 		$this->command->execute(
