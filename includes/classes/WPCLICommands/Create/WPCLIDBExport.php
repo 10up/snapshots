@@ -121,6 +121,8 @@ class WPCLIDBExport implements DBExportInterface {
 	 * Runs the WP-CLI command to dump the database.
 	 *
 	 * @param string $id The snapshot ID.
+	 *
+	 * @throws SnapshotsException If the export fails.
 	 */
 	private function run_command( string $id ) {
 		/** @var \wpdb $wpdb */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort
@@ -175,13 +177,15 @@ class WPCLIDBExport implements DBExportInterface {
 
 		$this->log( 'Exporting database...' );
 
-		wp_cli()::runcommand(
-			$command,
-			[
-				'launch'     => true,
-				'return'     => 'all',
-				'exit_error' => false,
-			]
+		$this->assert_export_succeeded(
+			wp_cli()::runcommand(
+				$command,
+				[
+					'launch'     => true,
+					'return'     => 'all',
+					'exit_error' => false,
+				]
+			)
 		);
 
 		if ( empty( $empty_tables ) ) {
@@ -190,17 +194,38 @@ class WPCLIDBExport implements DBExportInterface {
 
 		$empty_file = $this->snapshot_files->get_file_path( 'data-empty.sql', $id );
 
-		wp_cli()::runcommand(
-			"db export {$empty_file} --no-data=true --tables=" . implode( ',', $empty_tables ),
-			[
-				'launch'     => true,
-				'return'     => 'all',
-				'exit_error' => false,
-			]
+		$this->assert_export_succeeded(
+			wp_cli()::runcommand(
+				"db export {$empty_file} --no-data=true --tables=" . implode( ',', $empty_tables ),
+				[
+					'launch'     => true,
+					'return'     => 'all',
+					'exit_error' => false,
+				]
+			)
 		);
 
 		file_put_contents( $result_file, $this->snapshot_files->get_file_contents( 'data-empty.sql', $id ), FILE_APPEND ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read_file_put_contents
 		$this->snapshot_files->delete_file( 'data-empty.sql', $id );
+	}
+
+	/**
+	 * Throws if a WP-CLI command result reports a failure.
+	 *
+	 * @param mixed $result The result of WP_CLI::runcommand() with return set to all.
+	 *
+	 * @throws SnapshotsException If the command failed.
+	 */
+	private function assert_export_succeeded( $result ) : void {
+		$result = (array) $result;
+
+		if ( 0 === ( $result['return_code'] ?? 0 ) ) {
+			return;
+		}
+
+		$stderr = $result['stderr'] ?? '';
+
+		throw new SnapshotsException( 'Database export failed: ' . ( is_string( $stderr ) ? trim( $stderr ) : '' ) );
 	}
 
 	/**

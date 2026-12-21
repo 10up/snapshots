@@ -28,6 +28,13 @@ class WPCLIMock {
 	protected static $wpcli_mock_calls = [];
 
 	/**
+	 * Value returned by the mocked runcommand method.
+	 *
+	 * @var mixed
+	 */
+	protected static $runcommand_result = null;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param object $test_case Test case.
@@ -39,7 +46,7 @@ class WPCLIMock {
 	public static function __callStatic( $name, $arguments ) {
 		if ( in_array( $name, [ 'success', 'warning', 'error', 'confirm', 'halt', 'line', 'readline', 'add_command', 'format_items', 'prompt', 'runcommand' ] ) ) {
 			self::$wpcli_mock_calls[ $name ][] = $arguments;
-			return;
+			return 'runcommand' === $name ? self::$runcommand_result : null;
 		}
 
 		if ( method_exists( 'WP_CLI', $name ) ) {
@@ -70,7 +77,17 @@ class WPCLIMock {
 	 * Reset the mock method calls.
 	 */
 	public function reset_wpcli_mock_calls() {
-		self::$wpcli_mock_calls = [];
+		self::$wpcli_mock_calls  = [];
+		self::$runcommand_result = null;
+	}
+
+	/**
+	 * Sets the value returned by the mocked runcommand method.
+	 *
+	 * @param mixed $result Result.
+	 */
+	public function set_runcommand_result( $result ) {
+		self::$runcommand_result = $result;
 	}
 
 	/**

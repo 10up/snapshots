@@ -8,6 +8,7 @@
 namespace TenUp\Snapshots\Tests\WPCLICommands\Create;
 
 use PHPUnit\Framework\MockObject\MockObject;
+use TenUp\Snapshots\Exceptions\SnapshotsException;
 use TenUp\Snapshots\Log\LoggerInterface;
 use TenUp\Snapshots\Snapshots;
 use TenUp\Snapshots\Tests\Fixtures\DirectoryFiltering;
@@ -212,6 +213,32 @@ class TestWPCLIDBExport extends TestCase {
 		$this->assertStringNotContainsString( 'wp_99_users', $command );
 		$this->assertStringContainsString( 'wp_2fa_test,', $command );
 		$this->assertContains( [ 'Skipped table wp_99_users: site 99 does not exist in this install.', 'warning' ], $logged );
+	}
+
+	/**
+	 * @covers ::dump
+	 * @covers ::run_command
+	 * @covers ::assert_export_succeeded
+	 */
+	public function test_dump_throws_when_the_export_command_fails() {
+		$this->set_private_property( $this->wpcli_dumper, 'trimmer', $this->createMock( Trimmer::class ) );
+
+		$scrubber = $this->createMock( Scrubber::class );
+		$scrubber->expects( $this->never() )->method( 'scrub' );
+		$this->set_private_property( $this->wpcli_dumper, 'scrubber', $scrubber );
+
+		$this->get_wp_cli_mock()->set_runcommand_result(
+			(object) [
+				'stdout'      => '',
+				'stderr'      => 'mysqldump: Got error',
+				'return_code' => 2,
+			]
+		);
+
+		$this->expectException( SnapshotsException::class );
+		$this->expectExceptionMessage( 'Database export failed: mysqldump: Got error' );
+
+		$this->wpcli_dumper->dump( 'test-id', [] );
 	}
 
 	/**
