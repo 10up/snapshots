@@ -358,7 +358,7 @@ class TestPull extends TestCase {
 			1,
 			[
 				[
-					'snapshots download test-id --quiet --repository=test-repository --include_db --include_files',
+					'snapshots download test-id --quiet --repository=test-repository --include_db=true --include_files=true',
 					[
 						'launch'     => true,
 						'exit_error' => false,
@@ -373,6 +373,33 @@ class TestPull extends TestCase {
 			1,
 			[
 				[ 'Snapshot downloaded.' ],
+			]
+		);
+	}
+
+	/** @covers ::download_snapshot */
+	public function test_download_snapshot_passes_include_flags_explicitly() {
+		$this->command->set_assoc_args(
+			[
+				'region'     => 'test-region',
+				'repository' => 'test-repository',
+			]
+		);
+
+		$this->call_private_method( $this->command, 'download_snapshot', [ false, true ] );
+
+		$this->get_wp_cli_mock()->assertMethodCalled(
+			'runcommand',
+			1,
+			[
+				[
+					'snapshots download test-id --quiet --repository=test-repository --include_db=false --include_files=true',
+					[
+						'launch'     => true,
+						'exit_error' => false,
+						'return'     => 'all',
+					],
+				],
 			]
 		);
 	}
