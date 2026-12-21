@@ -165,14 +165,12 @@ class Create extends WPCLICommand {
 					'name'        => 'author_name',
 					'description' => 'Snapshot creator name.',
 					'optional'    => true,
-					'default'     => '',
 				],
 				[
 					'type'        => 'assoc',
 					'name'        => 'author_email',
 					'description' => 'Snapshot creator email.',
 					'optional'    => true,
-					'default'     => '',
 				],
 				[
 					'type'        => 'flag',

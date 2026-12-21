@@ -407,4 +407,14 @@ class TestCreate extends TestCase {
 			$args['author']
 		);
 	}
+
+	/**
+	 * The author flags have no default, so WP-CLI does not fill them in.
+	 *
+	 * @covers ::get_command_parameters
+	 */
+	public function test_author_flags_have_no_default() {
+		$this->assertNull( $this->call_private_method( $this->command, 'get_default_arg_value', [ 'author_name' ] ) );
+		$this->assertNull( $this->call_private_method( $this->command, 'get_default_arg_value', [ 'author_email' ] ) );
+	}
 }
