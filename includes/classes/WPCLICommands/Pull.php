@@ -426,7 +426,20 @@ final class Pull extends WPCLICommand {
 			$command .= ' --include_files';
 		}
 
-		wp_cli()::runcommand(
+		$this->run_command( $command );
+
+		$this->log( 'Snapshot downloaded.', 'success' );
+	}
+
+	/**
+	 * Runs a WP-CLI command in a new process.
+	 *
+	 * @param string $command The command to run.
+	 *
+	 * @throws SnapshotsException If the command fails.
+	 */
+	private function run_command( string $command ) : void {
+		$result = (array) wp_cli()::runcommand(
 			$command,
 			[
 				'launch'     => true,
@@ -435,7 +448,10 @@ final class Pull extends WPCLICommand {
 			]
 		);
 
-		$this->log( 'Snapshot downloaded.', 'success' );
+		if ( ! empty( $result['return_code'] ) ) {
+			$stderr = $result['stderr'] ?? '';
+			throw new SnapshotsException( sprintf( 'Command "wp %s" failed: %s', $command, trim( is_string( $stderr ) ? $stderr : '' ) ) );
+		}
 	}
 
 
@@ -450,14 +466,7 @@ final class Pull extends WPCLICommand {
 
 		$command = 'db import ' . $this->snapshots_filesystem->get_file_path( 'data.sql', $this->get_id() ) . ' --quiet --skip-themes --skip-plugins --skip-packages';
 
-		wp_cli()::runcommand(
-			$command,
-			[
-				'launch'     => true,
-				'return'     => 'all',
-				'exit_error' => false,
-			]
-		);
+		$this->run_command( $command );
 
 		$this->filesystem->get_wp_filesystem()->delete( $this->snapshots_filesystem->get_file_path( 'data.sql', $this->get_id() ) );
 
@@ -499,14 +508,7 @@ final class Pull extends WPCLICommand {
 
 		$command = 'core update --version=' . $wp_version . ' --force --quiet --skip-themes --skip-plugins --skip-packages';
 
-		wp_cli()::runcommand(
-			$command,
-			[
-				'launch'     => true,
-				'return'     => 'all',
-				'exit_error' => false,
-			]
-		);
+		$this->run_command( $command );
 
 		$this->log( 'WordPress updated.', 'success' );
 	}
@@ -514,7 +516,7 @@ final class Pull extends WPCLICommand {
 	/**
 	 * Pulls files from the snapshot into the environment.
 	 *
-	 * @throws SnapshotsException If WP_CONTENT_DIR is not defined.
+	 * @throws SnapshotsException If the files could not be pulled.
 	 */
 	private function pull_files() {
 		$this->log( 'Pulling files and replacing /wp-content. This could take a while...' );
@@ -522,11 +524,7 @@ final class Pull extends WPCLICommand {
 		$errors = $this->snapshots_filesystem->unzip_snapshot_files( $this->get_id(), snapshots_wp_content_dir() );
 
 		if ( ! empty( $errors ) ) {
-			$this->log( 'There were errors pulling files:', 'error' );
-
-			foreach ( $errors as $error ) {
-				$this->log( $error, 'error' );
-			}
+			throw new SnapshotsException( 'There were errors pulling files: ' . implode( ' ', $errors ) );
 		}
 
 		$this->log( 'Files pulled.', 'success' );

@@ -271,4 +271,22 @@ class TestSnapshotsDirectory extends TestCase {
 			$this->assertEquals( 'This is a test file. ' . $i, $this->snapshots_fs->get_wp_filesystem()->get_contents( $destination ) );
 		}
 	}
+
+	/** @covers ::unzip_snapshot_files */
+	public function test_unzip_snapshot_files_keeps_destination_when_archive_is_corrupt() {
+		$snapshot_id           = 'test-snapshot-id';
+		$destination_directory = $this->get_directory_path() . '/destination';
+
+		mkdir( $destination_directory );
+		file_put_contents( $destination_directory . '/keep.txt', 'keep' );
+
+		$this->snapshots_fs->create_directory( $snapshot_id );
+		$this->snapshots_fs->update_file_contents( 'files.tar.gz', 'not an archive', false, $snapshot_id );
+
+		$errors = $this->snapshots_fs->unzip_snapshot_files( $snapshot_id, $destination_directory );
+
+		$this->assertCount( 1, $errors );
+		$this->assertStringContainsString( 'The files archive is missing or not valid', $errors[0] );
+		$this->assertFileExists( $destination_directory . '/keep.txt' );
+	}
 }

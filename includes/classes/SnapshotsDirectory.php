@@ -249,11 +249,22 @@ class SnapshotsDirectory implements SharedService {
 		$errors = [];
 
 		try {
+			$gzipped_tar_file = $this->get_file_path( 'files.tar.gz', $id );
+
+			exec( 'tar -tzf ' . escapeshellarg( $gzipped_tar_file ), $output, $exit_code ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_exec
+
+			if ( 0 !== $exit_code ) {
+				throw new SnapshotsException( 'The files archive is missing or not valid: ' . $gzipped_tar_file );
+			}
+
 			// Recursively delete everything in the wp-content directory except plugins/snapshots.
 			$this->file_system->delete_directory_contents( $destination, false, [ TENUP_SNAPSHOTS_DIR ] );
 
-			$gzipped_tar_file = $this->get_file_path( 'files.tar.gz', $id );
-			exec( 'tar -C "' . $destination . '" -xf "' . $gzipped_tar_file . '"' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_exec -- exec is required because using PharData->extractTo results in a 'Cannot extract ".", internal error' error that is not fixable.
+			exec( 'tar -C "' . $destination . '" -xf "' . $gzipped_tar_file . '"', $output, $exit_code ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_exec -- exec is required because using PharData->extractTo results in a 'Cannot extract ".", internal error' error that is not fixable.
+
+			if ( 0 !== $exit_code ) {
+				throw new SnapshotsException( 'Unable to extract the files archive: ' . $gzipped_tar_file );
+			}
 		} catch ( Exception $e ) {
 			$errors[] = $e->getMessage();
 		}
