@@ -13,7 +13,7 @@ use TenUp\Snapshots\Snapshots;
 use TenUp\Snapshots\SnapshotsConfig\SnapshotsConfigInterface;
 use TenUp\Snapshots\Snapshots\FileZipper;
 use TenUp\Snapshots\Snapshots\SnapshotMeta;
-use TenUp\Snapshots\Tests\Fixtures\{CommandTests, PrivateAccess, WPCLIMocking};
+use TenUp\Snapshots\Tests\Fixtures\{CommandTests, DirectoryFiltering, PrivateAccess, WPCLIMocking};
 use TenUp\Snapshots\WPCLI\WPCLICommand;
 use TenUp\Snapshots\WPCLICommands\Create;
 use TenUp\Snapshots\WPCLICommands\Create\WPCLIDBExport;
@@ -31,6 +31,7 @@ class TestCreate extends TestCase {
 	use PrivateAccess;
 	use WPCLIMocking;
 	use CommandTests;
+	use DirectoryFiltering;
 
 	/**
 	 * Create instance.
@@ -290,6 +291,42 @@ class TestCreate extends TestCase {
 		$this->expectExceptionMessage( 'Snapshot must contain either database or files.' );
 
 		$this->command->create( [], 'test-id' );
+	}
+
+	/**
+	 * @covers ::execute
+	 * @covers ::create
+	 */
+	public function test_execute_errors_and_removes_snapshot_directory_when_db_export_fails() {
+		$this->set_up_directory_filtering();
+
+		$mock_dumper = $this->createMock( WPCLIDBExport::class );
+		$mock_dumper->method( 'dump' )->willThrowException( new SnapshotsException( 'Database export failed: boom' ) );
+
+		$mock_snapshot_meta = $this->createMock( SnapshotMeta::class );
+		$mock_snapshot_meta->expects( $this->never() )->method( 'generate' );
+
+		$this->set_private_property( $this->command, 'dumper', $mock_dumper );
+		$this->set_private_property( $this->command, 'snapshot_meta', $mock_snapshot_meta );
+
+		$this->command->execute(
+			[],
+			[
+				'author_name'   => 'Test Author',
+				'description'   => 'Description!',
+				'author_email'  => 'email@email.com',
+				'include_db'    => true,
+				'include_files' => false,
+				'repository'    => 'my-repo',
+				'slug'          => 'slug3',
+			]
+		);
+
+		$this->get_wp_cli_mock()->assertMethodCalled( 'error', 1, [ [ 'Database export failed: boom' ] ] );
+		$this->get_wp_cli_mock()->assertMethodCalled( 'success', 0 );
+		$this->assertSame( [], glob( $this->get_directory_path() . '/*', GLOB_ONLYDIR ) );
+
+		$this->tear_down_directory_filtering();
 	}
 
 	/**

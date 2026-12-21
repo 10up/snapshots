@@ -244,7 +244,13 @@ class Create extends WPCLICommand {
 		if ( $args['contains_db'] ) {
 			$this->log( 'Saving database...' );
 
-			$args['db_size'] = $this->dumper->dump( $id, $args );
+			try {
+				$args['db_size'] = $this->dumper->dump( $id, $args );
+			} catch ( SnapshotsException $e ) {
+				$this->filesystem->delete_directory_contents( untrailingslashit( $this->snapshots_filesystem->get_file_path( '', $id ) ) );
+
+				throw $e;
+			}
 		}
 
 		if ( $args['contains_files'] ) {
