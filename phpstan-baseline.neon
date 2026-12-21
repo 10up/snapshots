@@ -2371,12 +2371,6 @@ parameters:
 			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
 
 		-
-			rawMessage: 'Parameter #1 $value of function trailingslashit expects string, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
-
-		-
 			rawMessage: 'Parameter #2 $default of method TenUp\Snapshots\WPCLI\Prompt::readline() expects string, mixed given.'
 			identifier: argument.type
 			count: 2
