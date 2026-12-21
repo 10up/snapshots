@@ -1879,12 +1879,6 @@ parameters:
 			path: includes/classes/WPCLICommands/Download.php
 
 		-
-			rawMessage: 'Argument of an invalid type mixed supplied for foreach, only iterables are supported.'
-			identifier: foreach.nonIterable
-			count: 1
-			path: includes/classes/WPCLICommands/Pull.php
-
-		-
 			rawMessage: Binary operation "." between '/^' and mixed results in an error.
 			identifier: binaryOp.invalid
 			count: 1
@@ -1954,12 +1948,6 @@ parameters:
 			rawMessage: 'Call to an undefined static method object::runcommand().'
 			identifier: staticMethod.notFound
 			count: 4
-			path: includes/classes/WPCLICommands/Pull.php
-
-		-
-			rawMessage: Cannot access offset 'blog_id' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
 			path: includes/classes/WPCLICommands/Pull.php
 
 		-
