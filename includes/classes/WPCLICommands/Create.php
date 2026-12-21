@@ -315,6 +315,10 @@ class Create extends WPCLICommand {
 			throw new SnapshotsException( 'The --scrub_config option needs wp-scrubber 1.1 or newer.' );
 		}
 
+		if ( 'production' === wp_get_environment_type() && ! apply_filters( 'wp_scrubber_allow_on_production', false ) ) {
+			throw new SnapshotsException( 'The --scrub_config option cannot be run on a production environment.' );
+		}
+
 		if ( ! is_readable( $file ) ) {
 			throw new SnapshotsException( sprintf( 'Scrub config file %s cannot be read.', $file ) );
 		}

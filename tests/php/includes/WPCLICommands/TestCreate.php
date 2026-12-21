@@ -405,6 +405,38 @@ class TestCreate extends TestCase {
 	}
 
 	/**
+	 * @covers ::load_scrub_config
+	 */
+	public function test_load_scrub_config_refuses_production() {
+		if ( 'production' !== wp_get_environment_type() ) {
+			$this->markTestSkipped( 'This test needs the production environment type.' );
+		}
+
+		$this->expectException( SnapshotsException::class );
+		$this->expectExceptionMessage( 'The --scrub_config option cannot be run on a production environment.' );
+
+		$this->call_private_method( $this->command, 'load_scrub_config', [ '/missing/scrub.json' ] );
+	}
+
+	/**
+	 * @covers ::load_scrub_config
+	 */
+	public function test_load_scrub_config_runs_on_production_when_the_filter_allows_it() {
+		add_filter( 'wp_scrubber_allow_on_production', '__return_true' );
+
+		$file = (string) tempnam( sys_get_temp_dir(), 'scrub' );
+
+		file_put_contents( $file, '{"options":[{"name":"blogdescription","action":"replace","value":"Scrubbed"}]}' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+
+		list( $config ) = $this->call_private_method( $this->command, 'load_scrub_config', [ $file ] );
+
+		unlink( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
+		remove_all_filters( 'wp_scrubber_allow_on_production' );
+
+		$this->assertSame( 'blogdescription', $config->options[0]->name );
+	}
+
+	/**
 	 * @covers ::scrub_with_config
 	 */
 	public function test_scrub_with_config_runs_on_a_single_site() {
