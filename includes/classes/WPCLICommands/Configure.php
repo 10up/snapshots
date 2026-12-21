@@ -209,6 +209,10 @@ final class Configure extends WPCLICommand {
 	 * @return string
 	 */
 	private function get_role_arn_arg() : ?string {
+		if ( '' === ( $this->get_assoc_args()['role_arn'] ?? null ) ) {
+			return 'none';
+		}
+
 		return $this->get_assoc_arg(
 			'role_arn',
 			[
