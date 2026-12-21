@@ -1135,12 +1135,6 @@ parameters:
 			path: includes/classes/WPCLI/WPCLICommand.php
 
 		-
-			rawMessage: Cannot access offset 'default' on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: includes/classes/WPCLI/WPCLICommand.php
-
-		-
 			rawMessage: Cannot access offset 'name' on mixed.
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
