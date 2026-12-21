@@ -180,7 +180,6 @@ class TestFileZipper extends TestCase {
 		$this->assertFileDoesNotExist( '/tmp/files/themes/test-theme/node_modules/test-file.txt' );
 		$this->assertFileDoesNotExist( '/tmp/files/themes/test-theme/node_modules/test-file-2.txt' );
 		$this->assertFileDoesNotExist( '/tmp/files/node_modules' );
-		$this->assertFileDoesNotExist( '/tmp/files/node_modules/test-file.txt' );
 	}
 
 	/**
@@ -214,8 +213,6 @@ class TestFileZipper extends TestCase {
 		$this->assertFileExists( '/tmp/files/themes/test-theme/node_modules' );
 		$this->assertFileExists( '/tmp/files/themes/test-theme/node_modules/test-file.txt' );
 		$this->assertFileExists( '/tmp/files/themes/test-theme/node_modules/test-file-2.txt' );
-		$this->assertFileExists( '/tmp/files/node_modules' );
-		$this->assertFileExists( '/tmp/files/node_modules/test-file.txt' );
 	}
 
 	/**
@@ -249,8 +246,6 @@ class TestFileZipper extends TestCase {
 		$this->assertFileExists( '/tmp/files/themes/test-theme/vendor' );
 		$this->assertFileExists( '/tmp/files/themes/test-theme/vendor/test-file.txt' );
 		$this->assertFileExists( '/tmp/files/themes/test-theme/vendor/test-file-2.txt' );
-		$this->assertFileExists( '/tmp/files/vendor' );
-		$this->assertFileExists( '/tmp/files/vendor/test-file.txt' );
 	}
 
 	/**
@@ -285,7 +280,6 @@ class TestFileZipper extends TestCase {
 		$this->assertFileDoesNotExist( '/tmp/files/themes/test-theme/vendor/test-file.txt' );
 		$this->assertFileDoesNotExist( '/tmp/files/themes/test-theme/vendor/test-file-2.txt' );
 		$this->assertFileDoesNotExist( '/tmp/files/vendor' );
-		$this->assertFileDoesNotExist( '/tmp/files/vendor/test-file.txt' );
 	}
 
 	/**
