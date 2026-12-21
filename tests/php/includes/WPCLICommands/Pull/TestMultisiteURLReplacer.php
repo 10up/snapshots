@@ -203,51 +203,6 @@ class TestMultisiteURLReplacer extends TestCase {
 		);
 	}
 
-	/** @covers ::replace_urls_for_site */
-	public function test_replace_urls_for_site_keeps_mapping_scheme() : void {
-		global $wpdb;
-
-		$this->mock_core_tables();
-
-		$this->call_private_method(
-			$this->url_replacer,
-			'replace_urls_for_site',
-			[
-				[
-					'blog_id'  => 1,
-					'home_url' => 'http://old.test',
-					'site_url' => 'http://old.test',
-				],
-				[ 1 => [ 'home_url' => 'https://new.test' ] ],
-				[ 'terms', 'term_relationships', 'term_taxonomy', 'site', 'blogs' ],
-				$wpdb->prefix,
-			]
-		);
-
-		$this->get_wp_cli_mock()->assertMethodCalled(
-			'runcommand',
-			2,
-			[
-				[
-					'search-replace //old.test //new.test wp_commentmeta wp_comments wp_links wp_options wp_postmeta wp_posts wp_termmeta wp_usermeta wp_users --precise --skip-themes --skip-plugins --skip-packages --network',
-					[
-						'launch'     => true,
-						'exit_error' => false,
-						'return'     => 'all',
-					],
-				],
-				[
-					'search-replace http://new.test https://new.test wp_commentmeta wp_comments wp_links wp_options wp_postmeta wp_posts wp_termmeta wp_usermeta wp_users --precise --skip-themes --skip-plugins --skip-packages --network',
-					[
-						'launch'     => true,
-						'exit_error' => false,
-						'return'     => 'all',
-					],
-				],
-			]
-		);
-	}
-
 	/** @covers ::domain_validator */
 	public function test_domain_validator() {
 		$invalid_domain = 'http://example.com';
@@ -371,6 +326,51 @@ define( 'SOME_OTHER_CONSTANT', 'somevalue' );",
 				'wp_2_comments',
 			],
 			$this->call_private_method( $this->url_replacer, 'get_tables_to_update', [ [ 'blog_id' => 2 ], 'wp_', [ 'options' ] ] )
+		);
+	}
+
+	/** @covers ::replace_urls_for_site */
+	public function test_replace_urls_for_site_keeps_mapping_scheme() : void {
+		global $wpdb;
+
+		$this->mock_core_tables();
+
+		$this->call_private_method(
+			$this->url_replacer,
+			'replace_urls_for_site',
+			[
+				[
+					'blog_id'  => 1,
+					'home_url' => 'http://old.test',
+					'site_url' => 'http://old.test',
+				],
+				[ 1 => [ 'home_url' => 'https://new.test' ] ],
+				[ 'terms', 'term_relationships', 'term_taxonomy', 'site', 'blogs' ],
+				$wpdb->prefix,
+			]
+		);
+
+		$this->get_wp_cli_mock()->assertMethodCalled(
+			'runcommand',
+			2,
+			[
+				[
+					'search-replace //old.test //new.test wp_commentmeta wp_comments wp_links wp_options wp_postmeta wp_posts wp_termmeta wp_usermeta wp_users --precise --skip-themes --skip-plugins --skip-packages --network',
+					[
+						'launch'     => true,
+						'exit_error' => false,
+						'return'     => 'all',
+					],
+				],
+				[
+					'search-replace http://new.test https://new.test wp_commentmeta wp_comments wp_links wp_options wp_postmeta wp_posts wp_termmeta wp_usermeta wp_users --precise --skip-themes --skip-plugins --skip-packages --network',
+					[
+						'launch'     => true,
+						'exit_error' => false,
+						'return'     => 'all',
+					],
+				],
+			]
 		);
 	}
 }
