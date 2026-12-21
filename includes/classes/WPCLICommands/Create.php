@@ -234,7 +234,7 @@ class Create extends WPCLICommand {
 
 		$args = $this->get_create_args( $contains_db, $contains_files );
 
-		if ( $contains_db && is_string( $args['scrub_config'] ) && '' !== $args['scrub_config'] ) {
+		if ( is_string( $args['scrub_config'] ) && '' !== $args['scrub_config'] ) {
 			$this->load_scrub_config( $args['scrub_config'] );
 		}
 
@@ -277,12 +277,6 @@ class Create extends WPCLICommand {
 				}
 			}
 
-			/**
-			 * Fires right before the database is dumped.
-			 *
-			 * @param string $id   Snapshot ID.
-			 * @param array  $args Snapshot arguments.
-			 */
 			do_action( 'snapshots_before_dump', $id, $args );
 
 			$this->log( 'Saving database...' );
