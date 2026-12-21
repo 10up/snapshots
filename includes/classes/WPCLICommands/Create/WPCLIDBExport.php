@@ -165,7 +165,7 @@ class WPCLIDBExport implements DBExportInterface {
 				continue;
 			}
 
-			if ( in_array( $table, [ $wpdb->signups, $wpdb->registration_log ], true ) || preg_match( '/^' . preg_quote( $wpdb->base_prefix, '/' ) . '\d+_comment(s|meta)$/', $table ) ) {
+			if ( in_array( $table, [ $wpdb->signups, $wpdb->registration_log, $wpdb->base_prefix . 'comments', $wpdb->base_prefix . 'commentmeta' ], true ) || preg_match( '/^' . preg_quote( $wpdb->base_prefix, '/' ) . '\d+_comment(s|meta)$/', $table ) ) {
 				$empty_tables[] = $table;
 				continue;
 			}
