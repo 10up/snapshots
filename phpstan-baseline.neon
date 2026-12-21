@@ -2371,6 +2371,18 @@ parameters:
 			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
 
 		-
+			rawMessage: 'Parameter #1 $old_url of method TenUp\Snapshots\WPCLICommands\Pull\MultisiteURLReplacer::replace_url_in_tables() expects string, mixed given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
+			rawMessage: 'Parameter #2 $new_url of method TenUp\Snapshots\WPCLICommands\Pull\MultisiteURLReplacer::replace_url_in_tables() expects string, mixed given.'
+			identifier: argument.type
+			count: 2
+			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
+
+		-
 			rawMessage: 'Parameter #1 $site of method TenUp\Snapshots\WPCLICommands\Pull\MultisiteURLReplacer::replace_urls_for_site() expects array, mixed given.'
 			identifier: argument.type
 			count: 1
@@ -2421,7 +2433,7 @@ parameters:
 		-
 			rawMessage: 'Parameter #3 $subject of function str_replace expects array<string>|string, mixed given.'
 			identifier: argument.type
-			count: 6
+			count: 2
 			path: includes/classes/WPCLICommands/Pull/MultisiteURLReplacer.php
 
 		-

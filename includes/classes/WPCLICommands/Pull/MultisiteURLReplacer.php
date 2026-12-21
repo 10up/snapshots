@@ -248,17 +248,32 @@ define('BLOG_ID_CURRENT_SITE', " . ( ( ! empty( $this->meta['blog_id_current_sit
 		$tables_to_update = $this->get_tables_to_update( $site, $current_table_prefix, $skip_table_search_replace );
 
 		if ( ! empty( $tables_to_update ) ) {
-			$search_home_url     = str_replace( [ 'http://', 'https://' ], '//', $site['home_url'] );
-			$search_new_home_url = str_replace( [ 'http://', 'https://' ], '//', $new_home_url );
-
-			$this->run_search_and_replace( $search_home_url, $search_new_home_url, $tables_to_update, true );
+			$this->replace_url_in_tables( $site['home_url'], $new_home_url, $tables_to_update );
 
 			if ( $site['home_url'] !== $site['site_url'] ) {
-				$search_site_url     = str_replace( [ 'http://', 'https://' ], '//', $site['site_url'] );
-				$search_new_site_url = str_replace( [ 'http://', 'https://' ], '//', $new_site_url );
-
-				$this->run_search_and_replace( $search_site_url, $search_new_site_url, $tables_to_update, true );
+				$this->replace_url_in_tables( $site['site_url'], $new_site_url, $tables_to_update );
 			}
+		}
+	}
+
+	/**
+	 * Replaces a URL in the given tables, keeping the scheme of the new URL.
+	 *
+	 * @param string       $old_url Old URL.
+	 * @param string       $new_url New URL.
+	 * @param array<mixed> $tables_to_update Tables to update.
+	 */
+	private function replace_url_in_tables( string $old_url, string $new_url, array $tables_to_update ) : void {
+		$search  = str_replace( [ 'http://', 'https://' ], '//', $old_url );
+		$replace = str_replace( [ 'http://', 'https://' ], '//', $new_url );
+
+		$this->run_search_and_replace( $search, $replace, $tables_to_update, true );
+
+		$old_scheme = wp_parse_url( $old_url, PHP_URL_SCHEME );
+		$new_scheme = wp_parse_url( $new_url, PHP_URL_SCHEME );
+
+		if ( is_string( $old_scheme ) && is_string( $new_scheme ) && $old_scheme !== $new_scheme ) {
+			$this->run_search_and_replace( $old_scheme . ':' . $replace, $new_scheme . ':' . $replace, $tables_to_update, true );
 		}
 	}
 
