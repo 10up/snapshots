@@ -66,6 +66,8 @@ final class Push extends Create {
 	protected function get_command_parameters() : array {
 		$parameters = parent::get_command_parameters();
 
+		$parameters['shortdesc'] = 'Push a snapshot to the remote repository.';
+
 		// Add anid parameter to push a snapshot that already exists locally.
 		$parameters['synopsis'][] = [
 			'type'        => 'positional',
