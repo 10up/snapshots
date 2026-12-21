@@ -120,6 +120,10 @@ class SnapshotMetaFromFileSystem extends SnapshotMeta {
 			'blog_id_current_site' => false,
 		];
 
+		if ( ! empty( $args['scrub_config_hash'] ) ) {
+			$meta['scrub_config_hash'] = $args['scrub_config_hash'];
+		}
+
 		$meta['wp_version'] = ! empty( $wp_version ) ? $wp_version : '';
 		if ( ! empty( $args['wp_version'] ) ) {
 			$meta['wp_version'] = $args['wp_version'];

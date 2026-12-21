@@ -8,6 +8,9 @@
 namespace TenUp\Snapshots\WPCLICommands;
 
 use Exception;
+use Throwable;
+use TenUpWPScrubber\JSONScrubber;
+use TenUpWPScrubber\JSONValidation;
 use TenUp\Snapshots\Exceptions\SnapshotsException;
 use TenUp\Snapshots\Infrastructure\Service;
 use TenUp\Snapshots\Snapshots\DBExportInterface;
@@ -20,6 +23,9 @@ use function TenUp\Snapshots\Utils\wp_cli;
  * Create command
  *
  * @package TenUp\Snapshots\WPCLI
+ *
+ * @phpstan-import-type Config from JSONScrubber
+ * @phpstan-import-type PlanRow from JSONScrubber
  */
 class Create extends WPCLICommand {
 
@@ -196,6 +202,12 @@ class Create extends WPCLICommand {
 					'default'     => 'text',
 					'options'     => [ 'text', 'json' ],
 				],
+				[
+					'type'        => 'assoc',
+					'name'        => 'scrub_config',
+					'description' => 'Path to a wp-scrubber JSON config file to run before the database dump. Note that this action will modify your local.',
+					'optional'    => true,
+				],
 			],
 			'when'      => 'after_wp_load',
 		];
@@ -216,9 +228,19 @@ class Create extends WPCLICommand {
 			throw new SnapshotsException( 'You must include either the database or files in the snapshot.' );
 		}
 
+		if ( ! $contains_db && ! empty( $this->get_assoc_arg( 'scrub_config' ) ) ) {
+			throw new SnapshotsException( 'The --scrub_config option needs the database in the snapshot.' );
+		}
+
+		$args = $this->get_create_args( $contains_db, $contains_files );
+
+		if ( is_string( $args['scrub_config'] ) && '' !== $args['scrub_config'] ) {
+			$this->load_scrub_config( $args['scrub_config'] );
+		}
+
 		$id = md5( time() . wp_rand() );
 		$this->snapshots_filesystem->create_directory( $id );
-		return $this->create( $this->get_create_args( $contains_db, $contains_files ), $id );
+		return $this->create( $args, $id );
 	}
 
 	/**
@@ -230,6 +252,7 @@ class Create extends WPCLICommand {
 	 * @return string Snapshot ID
 	 *
 	 * @throws SnapshotsException Throw exception if snapshot can't be created.
+	 * @throws Throwable If the scrub fails.
 	 */
 	public function create( array $args, ?string $id = null ) : string {
 		if ( empty( $args['contains_db'] ) && empty( $args['contains_files'] ) ) {
@@ -244,6 +267,18 @@ class Create extends WPCLICommand {
 		}
 
 		if ( $args['contains_db'] ) {
+			if ( is_string( $args['scrub_config'] ?? null ) && '' !== $args['scrub_config'] ) {
+				try {
+					$args['scrub_config_hash'] = $this->scrub_with_config( $args['scrub_config'] );
+				} catch ( Throwable $e ) {
+					$this->snapshots_filesystem->get_wp_filesystem()->rmdir( $this->snapshots_filesystem->get_file_path( '', $id ), true );
+
+					throw $e;
+				}
+			}
+
+			do_action( 'snapshots_before_dump', $id, $args );
+
 			$this->log( 'Saving database...' );
 
 			$args['db_size'] = $this->dumper->dump( $id, $args );
@@ -261,6 +296,154 @@ class Create extends WPCLICommand {
 		$this->snapshot_meta->generate( $id, $args );
 
 		return $id;
+	}
+
+	/**
+	 * Loads and validates a wp-scrubber JSON config.
+	 *
+	 * @param string $file Path to the config file.
+	 *
+	 * @return array{0: Config, 1: string} The config object and the file contents.
+	 *
+	 * @throws SnapshotsException If the config cannot be loaded or is invalid.
+	 */
+	protected function load_scrub_config( string $file ) : array {
+		if ( ! class_exists( JSONValidation::class ) || ! class_exists( JSONScrubber::class ) ) {
+			throw new SnapshotsException( 'The --scrub_config option needs wp-scrubber 1.1 or newer.' );
+		}
+
+		if ( 'production' === wp_get_environment_type() && ! apply_filters( 'wp_scrubber_allow_on_production', false ) ) {
+			throw new SnapshotsException( 'The --scrub_config option cannot be run on a production environment.' );
+		}
+
+		if ( ! is_readable( $file ) ) {
+			throw new SnapshotsException( sprintf( 'Scrub config file %s cannot be read.', $file ) );
+		}
+
+		$contents = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+
+		if ( false === $contents ) {
+			throw new SnapshotsException( sprintf( 'Scrub config file %s cannot be read.', $file ) );
+		}
+
+		$config = json_decode( $contents );
+
+		if ( ! $config instanceof \stdClass ) {
+			throw new SnapshotsException( 'Scrub config file is not valid JSON.' );
+		}
+
+		$errors = ( new JSONValidation( $config ) )->get_errors();
+
+		if ( ! empty( $errors ) ) {
+			throw new SnapshotsException( 'Errors found in scrub config: ' . implode( ' ', $errors ) );
+		}
+
+		/**
+		 * Validated config.
+		 *
+		 * @var Config $config
+		 */
+		return [ $config, $contents ];
+	}
+
+	/**
+	 * Runs a wp-scrubber JSON config against the local database.
+	 *
+	 * @param string $file Path to the config file.
+	 *
+	 * @return string SHA-256 hash of the config file contents.
+	 *
+	 * @throws SnapshotsException If the config cannot be loaded or is invalid.
+	 */
+	protected function scrub_with_config( string $file ) : string {
+		/**
+		 * WordPress database object.
+		 *
+		 * @var \wpdb $wpdb
+		 */
+		global $wpdb;
+
+		list( $config, $contents ) = $this->load_scrub_config( $file );
+
+		$site_ids = [ get_current_blog_id() ];
+
+		if ( is_multisite() ) {
+			$site_ids = [];
+
+			foreach ( (array) get_sites( [ 'number' => 0 ] ) as $site ) {
+				if ( $site instanceof \WP_Site ) {
+					$site_ids[] = (int) $site->blog_id;
+				}
+			}
+		}
+
+		$scrubber = new JSONScrubber( $config );
+		$tables   = array_map( 'strtolower', array_filter( $wpdb->get_col( 'SHOW TABLES' ), 'is_string' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$names    = array_merge( array_column( $config->custom_tables ?? [], 'name' ), $config->truncate_tables ?? [] );
+		$missing  = array_filter(
+			$names,
+			function ( string $name ) use ( $scrubber, $site_ids, $tables, $wpdb ) : bool {
+				foreach ( $site_ids as $site_id ) {
+					if ( in_array( strtolower( $scrubber->get_table_name( $name, $wpdb->get_blog_prefix( $site_id ) ) ), $tables, true ) ) {
+						return false;
+					}
+				}
+
+				return true;
+			}
+		);
+
+		if ( ! empty( $missing ) ) {
+			throw new SnapshotsException( 'Could not find these scrub config tables on any site: ' . implode( ', ', $missing ) . '. Nothing was scrubbed.' );
+		}
+
+		foreach ( $site_ids as $site_id ) {
+			foreach ( $this->run_scrubber( $config, $site_id, true ) as $row ) {
+				if ( 'error' === $row['rows'] ) {
+					throw new SnapshotsException( sprintf( 'Scrub config rule %1$s on %2$s failed. Nothing was scrubbed.', $row['name'], $row['table'] ) );
+				}
+			}
+		}
+
+		$this->log( 'Scrubbing database...' );
+
+		foreach ( $site_ids as $site_id ) {
+			$this->run_scrubber( $config, $site_id, false );
+		}
+
+		wp_cache_flush();
+
+		return hash( 'sha256', $contents );
+	}
+
+	/**
+	 * Runs a wp-scrubber JSON config on one site.
+	 *
+	 * @param object $config  The config object.
+	 * @phpstan-param Config $config
+	 * @param int    $site_id The site ID.
+	 * @param bool   $dry_run Whether to count the rows instead of changing them.
+	 *
+	 * @return list<PlanRow> The dry run rows.
+	 */
+	protected function run_scrubber( object $config, int $site_id, bool $dry_run ) : array {
+		if ( is_multisite() ) {
+			switch_to_blog( $site_id );
+		}
+
+		$scrubber = new JSONScrubber( $config, true, $dry_run );
+		$scrubber->scrub_users();
+		$scrubber->scrub_post_types();
+		$scrubber->scrub_taxonomies();
+		$scrubber->scrub_options();
+		$scrubber->scrub_custom_tables();
+		$scrubber->truncate_tables();
+
+		if ( is_multisite() ) {
+			restore_current_blog();
+		}
+
+		return $scrubber->get_plan();
 	}
 
 	/**
@@ -325,6 +508,7 @@ class Create extends WPCLICommand {
 			),
 			'region'               => $this->get_region( $repository ),
 			'repository'           => $repository,
+			'scrub_config'         => $this->get_assoc_arg( 'scrub_config' ),
 			'small'                => $this->get_assoc_arg( 'small' ),
 			'wp_version'           => $this->get_assoc_arg( 'wp_version' ),
 		];
