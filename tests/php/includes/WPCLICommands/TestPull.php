@@ -1053,4 +1053,99 @@ class TestPull extends TestCase {
 
 		remove_filter( 'snapshots_readline', $readline_mock );
 	}
+
+	/**
+	 * @covers ::execute
+	 * @covers ::resolve_url_prompts
+	 */
+	public function test_execute_fails_on_url_prompt_before_the_import() {
+		global $wp_version;
+
+		$this->mock_snapshot_meta(
+			[
+				'contains_files' => false,
+				'contains_db'    => true,
+				'multisite'      => false,
+				'table_prefix'   => 'wp_',
+				'wp_version'     => $wp_version,
+				'sites'          => [
+					[
+						'home_url' => 'https://snapshot.test',
+						'site_url' => 'https://snapshot.test',
+					],
+				],
+			]
+		);
+
+		$readline_mock = function() {
+			return function() {
+				return false;
+			};
+		};
+
+		add_filter( 'snapshots_readline', $readline_mock );
+
+		$this->command->execute(
+			[ 'test-id' ],
+			[
+				'confirm'    => true,
+				'include_db' => true,
+				'repository' => 'test-repository',
+			]
+		);
+
+		$this->get_wp_cli_mock()->assertMethodCalled(
+			'error',
+			1,
+			[ [ 'The prompt "Home URL (defaults to home URL in snapshot: https://snapshot.test):" has no input to read. Pass --site_mapping instead.' ] ]
+		);
+		$this->get_wp_cli_mock()->assertMethodCalled( 'runcommand', 0 );
+
+		remove_filter( 'snapshots_readline', $readline_mock );
+	}
+
+	/**
+	 * @covers ::execute
+	 * @covers ::resolve_url_prompts
+	 */
+	public function test_execute_fails_on_main_domain_prompt_before_the_import() {
+		global $wp_version;
+
+		$this->mock_snapshot_meta(
+			[
+				'contains_files'      => false,
+				'contains_db'         => true,
+				'multisite'           => true,
+				'domain_current_site' => 'snapshot.test',
+				'table_prefix'        => 'wp_',
+				'wp_version'          => $wp_version,
+			]
+		);
+
+		$readline_mock = function() {
+			return function() {
+				return false;
+			};
+		};
+
+		add_filter( 'snapshots_readline', $readline_mock );
+
+		$this->command->execute(
+			[ 'test-id' ],
+			[
+				'confirm'    => true,
+				'include_db' => true,
+				'repository' => 'test-repository',
+			]
+		);
+
+		$this->get_wp_cli_mock()->assertMethodCalled(
+			'error',
+			1,
+			[ [ 'The prompt "Main domain (defaults to main domain in the snapshot: snapshot.test):" has no input to read. Pass --main_domain instead.' ] ]
+		);
+		$this->get_wp_cli_mock()->assertMethodCalled( 'runcommand', 0 );
+
+		remove_filter( 'snapshots_readline', $readline_mock );
+	}
 }
