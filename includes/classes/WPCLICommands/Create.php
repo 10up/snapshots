@@ -359,7 +359,9 @@ class Create extends WPCLICommand {
 		}
 
 		foreach ( $site_ids as $site_id ) {
-			switch_to_blog( $site_id );
+			if ( is_multisite() ) {
+				switch_to_blog( $site_id );
+			}
 
 			$scrubber = new JSONScrubber( $config );
 			$scrubber->scrub_users();
@@ -369,7 +371,9 @@ class Create extends WPCLICommand {
 			$scrubber->scrub_custom_tables();
 			$scrubber->truncate_tables();
 
-			restore_current_blog();
+			if ( is_multisite() ) {
+				restore_current_blog();
+			}
 		}
 
 		return hash( 'sha256', $contents );

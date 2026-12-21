@@ -386,6 +386,36 @@ class TestCreate extends TestCase {
 	}
 
 	/**
+	 * @covers ::scrub_with_config
+	 */
+	public function test_scrub_with_config_runs_on_a_single_site() {
+		global $wpdb;
+
+		if ( is_multisite() ) {
+			$this->markTestSkipped( 'This test needs a single site.' );
+		}
+
+		add_filter( 'wp_scrubber_allow_on_production', '__return_true' );
+
+		$original = $wpdb->get_var( "SELECT option_value FROM {$wpdb->options} WHERE option_name = 'blogdescription'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$contents = '{"options":[{"name":"blogdescription","action":"replace","value":"Scrubbed"}]}';
+		$file     = (string) tempnam( sys_get_temp_dir(), 'scrub' );
+
+		file_put_contents( $file, $contents ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+
+		$hash  = $this->call_private_method( $this->command, 'scrub_with_config', [ $file ] );
+		$value = $wpdb->get_var( "SELECT option_value FROM {$wpdb->options} WHERE option_name = 'blogdescription'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+		$wpdb->update( $wpdb->options, [ 'option_value' => $original ], [ 'option_name' => 'blogdescription' ] ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		wp_cache_flush();
+		unlink( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
+		remove_all_filters( 'wp_scrubber_allow_on_production' );
+
+		$this->assertSame( 'Scrubbed', $value );
+		$this->assertSame( hash( 'sha256', $contents ), $hash );
+	}
+
+	/**
 	 * @covers ::create
 	 */
 	public function test_create_fires_before_dump_action() {
