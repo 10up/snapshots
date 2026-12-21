@@ -171,7 +171,7 @@ class TestMultisiteURLReplacer extends TestCase {
 			2,
 			[
 				[
-					'search-replace //home-url.com readline0 wp_commentmeta wp_comments wp_links wp_options wp_postmeta wp_posts wp_termmeta wp_usermeta wp_users --precise --all-tables-with-prefix --skip-themes --skip-plugins --skip-packages --network',
+					"search-replace '//home-url.com' 'readline0' wp_commentmeta wp_comments wp_links wp_options wp_postmeta wp_posts wp_termmeta wp_usermeta wp_users --precise --all-tables-with-prefix --skip-themes --skip-plugins --skip-packages --network",
 					[
 						'launch'     => true,
 						'exit_error' => false,
@@ -179,7 +179,7 @@ class TestMultisiteURLReplacer extends TestCase {
 					],
 				],
 				[
-					'search-replace //site-url.com readline1 wp_commentmeta wp_comments wp_links wp_options wp_postmeta wp_posts wp_termmeta wp_usermeta wp_users --precise --all-tables-with-prefix --skip-themes --skip-plugins --skip-packages --network',
+					"search-replace '//site-url.com' 'readline1' wp_commentmeta wp_comments wp_links wp_options wp_postmeta wp_posts wp_termmeta wp_usermeta wp_users --precise --all-tables-with-prefix --skip-themes --skip-plugins --skip-packages --network",
 					[
 						'launch'     => true,
 						'exit_error' => false,

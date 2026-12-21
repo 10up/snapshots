@@ -99,7 +99,7 @@ class TestSingleSiteURLReplacer extends TestCase {
 			1,
 			[
 				[
-					'search-replace http://search.com http://replace.com table1 table2 --precise --all-tables-with-prefix --skip-themes --skip-plugins --skip-packages',
+					"search-replace 'http://search.com' 'http://replace.com' table1 table2 --precise --all-tables-with-prefix --skip-themes --skip-plugins --skip-packages",
 					[
 						'launch'     => true,
 						'exit_error' => false,
@@ -213,7 +213,7 @@ class TestSingleSiteURLReplacer extends TestCase {
 			2,
 			[
 				[
-					'search-replace http://home-url.com readline2 ' . $tables . ' --precise --all-tables-with-prefix --skip-themes --skip-plugins --skip-packages',
+					"search-replace 'http://home-url.com' 'readline2' " . $tables . ' --precise --all-tables-with-prefix --skip-themes --skip-plugins --skip-packages',
 					[
 						'launch'     => true,
 						'exit_error' => false,
@@ -221,7 +221,7 @@ class TestSingleSiteURLReplacer extends TestCase {
 					],
 				],
 				[
-					'search-replace http://site-url.com readline3 ' . $tables . ' --precise --all-tables-with-prefix --skip-themes --skip-plugins --skip-packages',
+					"search-replace 'http://site-url.com' 'readline3' " . $tables . ' --precise --all-tables-with-prefix --skip-themes --skip-plugins --skip-packages',
 					[
 						'launch'     => true,
 						'exit_error' => false,
