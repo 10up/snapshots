@@ -179,6 +179,8 @@ class TestFileZipper extends TestCase {
 		$this->assertFileDoesNotExist( '/tmp/files/themes/test-theme/node_modules' );
 		$this->assertFileDoesNotExist( '/tmp/files/themes/test-theme/node_modules/test-file.txt' );
 		$this->assertFileDoesNotExist( '/tmp/files/themes/test-theme/node_modules/test-file-2.txt' );
+		$this->assertFileDoesNotExist( '/tmp/files/node_modules' );
+		$this->assertFileDoesNotExist( '/tmp/files/node_modules/test-file.txt' );
 	}
 
 	/**
@@ -212,6 +214,8 @@ class TestFileZipper extends TestCase {
 		$this->assertFileExists( '/tmp/files/themes/test-theme/node_modules' );
 		$this->assertFileExists( '/tmp/files/themes/test-theme/node_modules/test-file.txt' );
 		$this->assertFileExists( '/tmp/files/themes/test-theme/node_modules/test-file-2.txt' );
+		$this->assertFileExists( '/tmp/files/node_modules' );
+		$this->assertFileExists( '/tmp/files/node_modules/test-file.txt' );
 	}
 
 	/**
@@ -245,6 +249,8 @@ class TestFileZipper extends TestCase {
 		$this->assertFileExists( '/tmp/files/themes/test-theme/vendor' );
 		$this->assertFileExists( '/tmp/files/themes/test-theme/vendor/test-file.txt' );
 		$this->assertFileExists( '/tmp/files/themes/test-theme/vendor/test-file-2.txt' );
+		$this->assertFileExists( '/tmp/files/vendor' );
+		$this->assertFileExists( '/tmp/files/vendor/test-file.txt' );
 	}
 
 	/**
@@ -278,6 +284,8 @@ class TestFileZipper extends TestCase {
 		$this->assertFileDoesNotExist( '/tmp/files/themes/test-theme/vendor' );
 		$this->assertFileDoesNotExist( '/tmp/files/themes/test-theme/vendor/test-file.txt' );
 		$this->assertFileDoesNotExist( '/tmp/files/themes/test-theme/vendor/test-file-2.txt' );
+		$this->assertFileDoesNotExist( '/tmp/files/vendor' );
+		$this->assertFileDoesNotExist( '/tmp/files/vendor/test-file.txt' );
 	}
 
 	/**
@@ -468,6 +476,16 @@ class TestFileZipper extends TestCase {
 		$node_modules_file = $node_modules . '/test-file-2.txt';
 
 		file_put_contents( $node_modules_file, 'test' );
+
+		foreach ( [ 'vendor', 'node_modules' ] as $root_directory ) {
+			$root_path = $path . '/' . $root_directory;
+
+			if ( ! file_exists( $root_path ) ) {
+				mkdir( $root_path );
+			}
+
+			file_put_contents( $root_path . '/test-file.txt', 'test' );
+		}
 
 		// Add a file with a 100-character file name.
 		$file_name = $this->get_100_character_file_name();
