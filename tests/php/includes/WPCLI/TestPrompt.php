@@ -151,7 +151,7 @@ class TestPrompt extends TestCase {
 
 		$readline_mock = function() use ( &$calls ) {
 			return function() use ( &$calls ) {
-				return 'value' . ( $calls++ );
+				return 0 === $calls++ ? 'bad' : '';
 			};
 		};
 
@@ -159,9 +159,9 @@ class TestPrompt extends TestCase {
 
 		$result = $this->prompt->readline(
 			'Prompt?',
-			'',
+			'fallback',
 			function( $value ) {
-				if ( 'value2' !== $value ) {
+				if ( 'fallback' !== $value ) {
 					throw new SnapshotsInputValidationException( 'Invalid value' );
 				}
 
@@ -169,9 +169,43 @@ class TestPrompt extends TestCase {
 			}
 		);
 
-		$this->assertEquals( 'value1', $result );
+		$this->assertEquals( 'fallback', $result );
+		$this->assertSame( 2, $calls );
 
 		remove_filter( 'snapshots_readline', $readline_mock );
+	}
+
+	/**
+	 * @covers ::readline
+	 */
+	public function test_readline_retry_keeps_flag() {
+		$calls = 0;
+
+		$readline_mock = function() use ( &$calls ) {
+			return function() use ( &$calls ) {
+				return 0 === $calls++ ? 'bad' : false;
+			};
+		};
+
+		add_filter( 'snapshots_readline', $readline_mock );
+
+		try {
+			$this->prompt->readline(
+				'Prompt?',
+				'',
+				function() {
+					throw new SnapshotsInputValidationException( 'Invalid value' );
+				},
+				'Label',
+				'my-flag'
+			);
+			$this->fail( 'Expected exception was not thrown.' );
+		} catch ( SnapshotsException $e ) {
+			$this->assertStringContainsString( '--my-flag', $e->getMessage() );
+			$this->assertStringContainsString( 'Label', $e->getMessage() );
+		} finally {
+			remove_filter( 'snapshots_readline', $readline_mock );
+		}
 	}
 
 	/**

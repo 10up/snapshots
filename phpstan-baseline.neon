@@ -1105,12 +1105,6 @@ parameters:
 			path: includes/classes/WPCLI/Prompt.php
 
 		-
-			rawMessage: 'Parameter #2 $default of method TenUp\Snapshots\WPCLI\Prompt::readline() expects string, callable given.'
-			identifier: argument.type
-			count: 1
-			path: includes/classes/WPCLI/Prompt.php
-
-		-
 			rawMessage: Possibly invalid array key type mixed.
 			identifier: offsetAccess.invalidOffset
 			count: 4
