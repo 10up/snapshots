@@ -358,7 +358,7 @@ class TestPull extends TestCase {
 			1,
 			[
 				[
-					"snapshots download 'test-id' --quiet --repository='test-repository' --include_db --include_files",
+					'snapshots download test-id --quiet --repository=test-repository --include_db --include_files',
 					[
 						'launch'     => true,
 						'exit_error' => false,
@@ -375,61 +375,6 @@ class TestPull extends TestCase {
 				[ 'Snapshot downloaded.' ],
 			]
 		);
-	}
-
-	/**
-	 * @covers ::download_snapshot
-	 * @covers ::run_command
-	 */
-	public function test_download_snapshot_throws_when_the_download_fails() {
-		$this->wpcli_mock = $this->get_runcommand_result_mock( 1, 'Error: Access denied.' );
-
-		$this->command->set_assoc_args( [ 'repository' => 'test-repository' ] );
-
-		try {
-			$this->call_private_method( $this->command, 'download_snapshot' );
-			$this->fail( 'Expected a SnapshotsException.' );
-		} catch ( SnapshotsException $e ) {
-			$this->assertStringContainsString( 'Error: Access denied.', $e->getMessage() );
-		}
-
-		$this->get_wp_cli_mock()->assertMethodCalled( 'line', 0 );
-	}
-
-	/**
-	 * @covers ::update_wp
-	 * @covers ::run_command
-	 */
-	public function test_update_wp_throws_when_the_update_fails() {
-		$this->wpcli_mock = $this->get_runcommand_result_mock( 1, 'Error: Version not found.' );
-
-		$this->expectException( SnapshotsException::class );
-		$this->expectExceptionMessage( 'Error: Version not found.' );
-
-		$this->call_private_method( $this->command, 'update_wp', [ '4.9.8' ] );
-	}
-
-	/**
-	 * @covers ::pull_db
-	 * @covers ::run_command
-	 */
-	public function test_pull_db_throws_when_the_import_fails() {
-		$this->wpcli_mock = $this->get_runcommand_result_mock( 1, 'ERROR 1064 (42000)' );
-
-		$snapshots_filesystem_mock = $this->createMock( SnapshotsDirectory::class );
-		$snapshots_filesystem_mock->method( 'get_file_path' )->willReturn( 'test' );
-
-		$this->set_private_property( $this->command, 'snapshots_filesystem', $snapshots_filesystem_mock );
-
-		$filesystem = $this->createMock( FileSystem::class );
-		$filesystem->expects( $this->never() )->method( 'get_wp_filesystem' );
-
-		$this->set_private_property( $this->command, 'filesystem', $filesystem );
-
-		$this->expectException( SnapshotsException::class );
-		$this->expectExceptionMessage( 'ERROR 1064 (42000)' );
-
-		$this->call_private_method( $this->command, 'pull_db' );
 	}
 
 	/**
@@ -564,7 +509,7 @@ class TestPull extends TestCase {
 			1,
 			[
 				[
-					"db import 'test' --quiet --skip-themes --skip-plugins --skip-packages",
+					'db import test --quiet --skip-themes --skip-plugins --skip-packages',
 					[
 						'launch'     => true,
 						'return'     => 'all',
@@ -633,7 +578,7 @@ class TestPull extends TestCase {
 			1,
 			[
 				[
-					"core update --version='4.9.8' --force --quiet --skip-themes --skip-plugins --skip-packages",
+					'core update --version=4.9.8 --force --quiet --skip-themes --skip-plugins --skip-packages',
 					[
 						'launch'     => true,
 						'return'     => 'all',

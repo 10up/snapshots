@@ -416,7 +416,7 @@ final class Pull extends WPCLICommand {
 	 * @throws SnapshotsException If the snapshot does not exist or is not valid.
 	 */
 	private function download_snapshot( bool $include_db = true, bool $include_files = true ) {
-		$command = 'snapshots download ' . escapeshellarg( $this->get_id() ) . ' --quiet --repository=' . escapeshellarg( $this->get_repository_name() );
+		$command = 'snapshots download ' . $this->get_id() . ' --quiet --repository=' . $this->get_repository_name();
 
 		if ( $include_db ) {
 			$command .= ' --include_db';
@@ -454,6 +454,7 @@ final class Pull extends WPCLICommand {
 		}
 	}
 
+
 	/**
 	 * Pulls the DB.
 	 */
@@ -463,7 +464,7 @@ final class Pull extends WPCLICommand {
 		// Unzip data.sql.gz
 		$this->filesystem->unzip_file( $this->snapshots_filesystem->get_file_path( 'data.sql.gz', $this->get_id() ), $this->snapshots_filesystem->get_file_path( '', $this->get_id() ) );
 
-		$command = 'db import ' . escapeshellarg( $this->snapshots_filesystem->get_file_path( 'data.sql', $this->get_id() ) ) . ' --quiet --skip-themes --skip-plugins --skip-packages';
+		$command = 'db import ' . $this->snapshots_filesystem->get_file_path( 'data.sql', $this->get_id() ) . ' --quiet --skip-themes --skip-plugins --skip-packages';
 
 		$this->run_command( $command );
 
@@ -505,7 +506,7 @@ final class Pull extends WPCLICommand {
 	private function update_wp( string $wp_version ) {
 		$this->log( 'Updating WordPress to version ' . $wp_version . '...' );
 
-		$command = 'core update --version=' . escapeshellarg( $wp_version ) . ' --force --quiet --skip-themes --skip-plugins --skip-packages';
+		$command = 'core update --version=' . $wp_version . ' --force --quiet --skip-themes --skip-plugins --skip-packages';
 
 		$this->run_command( $command );
 
