@@ -8,6 +8,7 @@
 namespace TenUp\Snapshots\WPCLICommands;
 
 use Exception;
+use Throwable;
 use TenUpWPScrubber\JSONScrubber;
 use TenUpWPScrubber\JSONValidation;
 use TenUp\Snapshots\Exceptions\SnapshotsException;
@@ -244,6 +245,7 @@ class Create extends WPCLICommand {
 	 * @return string Snapshot ID
 	 *
 	 * @throws SnapshotsException Throw exception if snapshot can't be created.
+	 * @throws Throwable If the scrub fails.
 	 */
 	public function create( array $args, ?string $id = null ) : string {
 		if ( empty( $args['contains_db'] ) && empty( $args['contains_files'] ) ) {
@@ -259,7 +261,13 @@ class Create extends WPCLICommand {
 
 		if ( $args['contains_db'] ) {
 			if ( is_string( $args['scrub_config'] ?? null ) && '' !== $args['scrub_config'] ) {
-				$args['scrub_config_hash'] = $this->scrub_with_config( $args['scrub_config'] );
+				try {
+					$args['scrub_config_hash'] = $this->scrub_with_config( $args['scrub_config'] );
+				} catch ( Throwable $e ) {
+					$this->snapshots_filesystem->get_wp_filesystem()->rmdir( $this->snapshots_filesystem->get_file_path( '', $id ), true );
+
+					throw $e;
+				}
 			}
 
 			$this->log( 'Saving database...' );

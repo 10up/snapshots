@@ -418,6 +418,30 @@ class TestCreate extends TestCase {
 	/**
 	 * @covers ::create
 	 */
+	public function test_create_removes_the_directory_when_the_scrub_fails() {
+		$filesystem = $this->get_private_property( $this->command, 'snapshots_filesystem' );
+		$filesystem->create_directory( 'test-scrub-fails' );
+
+		$this->set_private_property( $this->command, 'dumper', $this->createMock( WPCLIDBExport::class ) );
+
+		try {
+			$this->command->create(
+				[
+					'contains_db'    => true,
+					'contains_files' => false,
+					'scrub_config'   => '/missing/scrub.json',
+				],
+				'test-scrub-fails'
+			);
+			$this->fail( 'The scrub did not fail.' );
+		} catch ( SnapshotsException $e ) {
+			$this->assertFalse( $filesystem->directory_exists( 'test-scrub-fails' ) );
+		}
+	}
+
+	/**
+	 * @covers ::create
+	 */
 	public function test_create_fires_before_dump_action() {
 		$mock_dumper = $this->createMock( WPCLIDBExport::class );
 
